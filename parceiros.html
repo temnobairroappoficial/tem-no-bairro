@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 <html lang="pt-BR" class="overflow-x-hidden">
 <head>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=GTM-5XW55R4D"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'GTM-5XW55R4D');
+</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Parceiros, Lojistas e Espaços para Alugar - TEM NO BAIRRO</title>
@@ -80,10 +89,10 @@
                 <a href="https://temnobairro.app.br/index.html" class="bg-white/10 hover:bg-white/20 text-white border border-white/15 font-semibold text-xs px-3.5 py-2.5 rounded-xl transition flex items-center gap-1.5 whitespace-nowrap">
                     <i class="fa-solid fa-arrow-left text-brand-400"></i> Ver Vitrine & Imóveis
                 </a>
-                <a href="#secaoGrupoB" class="bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold text-xs px-3.5 py-2.5 rounded-xl shadow transition flex items-center gap-1.5 whitespace-nowrap">
+                <a href="#secaoGrupoB" onclick="trackParceirosEvent('navegar_secao_grupo_b')" class="bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold text-xs px-3.5 py-2.5 rounded-xl shadow transition flex items-center gap-1.5 whitespace-nowrap">
                     <i class="fa-solid fa-house-flag"></i> Grupo B: Imóvel / Espaço
                 </a>
-                <a href="#secaoGrupoA" class="bg-brand-500 hover:bg-brand-600 text-navy-950 font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-lg transition flex items-center gap-1.5 whitespace-nowrap">
+                <a href="#secaoGrupoA" onclick="trackParceirosEvent('navegar_secao_grupo_a')" class="bg-brand-500 hover:bg-brand-600 text-navy-950 font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-lg transition flex items-center gap-1.5 whitespace-nowrap">
                     <i class="fa-solid fa-store"></i> Grupo A: Comércio
                 </a>
             </nav>
@@ -104,10 +113,10 @@
                     Escolha o caminho certo para divulgar no <strong>Tem No Bairro</strong>: use o <strong>Grupo A</strong> para comércios, lojas e serviços recorrentes, ou o <strong>Grupo B</strong> para anunciar imóveis, salas comerciais e espaços por período fechado — <strong>direto com o proprietário e zero comissão</strong>.
                 </p>
                 <div class="pt-2 flex flex-wrap gap-3">
-                    <a href="#secaoGrupoB" class="bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-lg transition flex items-center gap-2">
+                    <a href="#secaoGrupoB" onclick="trackParceirosEvent('hero_cta_grupo_b')" class="bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-lg transition flex items-center gap-2">
                         <i class="fa-solid fa-house-flag"></i> Grupo B: Planos de Imóvel / Espaço
                     </a>
-                    <a href="#secaoGrupoA" class="bg-brand-500 hover:bg-brand-600 text-navy-950 font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-lg transition flex items-center gap-2">
+                    <a href="#secaoGrupoA" onclick="trackParceirosEvent('hero_cta_grupo_a')" class="bg-brand-500 hover:bg-brand-600 text-navy-950 font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-lg transition flex items-center gap-2">
                         <i class="fa-solid fa-store"></i> Grupo A: Planos de Comércio
                     </a>
                 </div>
@@ -208,7 +217,7 @@
                             <li class="flex items-start gap-2.5 text-slate-400"><i class="fa-solid fa-circle-xmark text-slate-300 mt-0.5"></i> Sem divulgação extra no Instagram oficial</li>
                         </ul>
                     </div>
-                    <a href="https://tally.so/r/VpjbRy" target="_blank" rel="noopener noreferrer" class="mt-8 w-full text-center bg-navy-900 hover:bg-navy-800 text-white font-bold py-3.5 px-4 rounded-xl transition text-xs sm:text-sm block">
+                    <a href="https://tally.so/r/VpjbRy" target="_blank" rel="noopener noreferrer" onclick="trackParceirosEvent('clique_plano_grupo_b', { plano: '30_dias_essencial', valor: '34.90' })" class="mt-8 w-full text-center bg-navy-900 hover:bg-navy-800 text-white font-bold py-3.5 px-4 rounded-xl transition text-xs sm:text-sm block">
                         Anunciar por 30 Dias (Grupo B)
                     </a>
                 </div>
@@ -240,7 +249,7 @@
                             <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-emerald-400 mt-0.5"></i> Zero comissão sobre aluguel ou venda</li>
                         </ul>
                     </div>
-                    <a href="https://tally.so/r/VpjbRy" target="_blank" rel="noopener noreferrer" class="mt-8 w-full text-center bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold py-4 px-4 rounded-xl shadow-xl transition text-xs sm:text-sm block">
+                    <a href="https://tally.so/r/VpjbRy" target="_blank" rel="noopener noreferrer" onclick="trackParceirosEvent('clique_plano_grupo_b', { plano: '60_dias_destaque', valor: '49.90' })" class="mt-8 w-full text-center bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold py-4 px-4 rounded-xl shadow-xl transition text-xs sm:text-sm block">
                         Quero o Plano de 60 Dias (Grupo B)
                     </a>
                 </div>
@@ -273,7 +282,7 @@
                             <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-brand-600 mt-0.5"></i> Zero comissão sobre aluguel ou venda</li>
                         </ul>
                     </div>
-                    <a href="https://tally.so/r/VpjbRy" target="_blank" rel="noopener noreferrer" class="mt-8 w-full text-center bg-brand-500 hover:bg-brand-600 text-navy-950 font-extrabold py-3.5 px-4 rounded-xl shadow transition text-xs sm:text-sm block">
+                    <a href="https://tally.so/r/VpjbRy" target="_blank" rel="noopener noreferrer" onclick="trackParceirosEvent('clique_plano_grupo_b', { plano: '90_dias_vitrine_total', valor: '79.90' })" class="mt-8 w-full text-center bg-brand-500 hover:bg-brand-600 text-navy-950 font-extrabold py-3.5 px-4 rounded-xl shadow transition text-xs sm:text-sm block">
                         Anunciar por 90 Dias (Grupo B)
                     </a>
                 </div>
@@ -289,7 +298,7 @@
                         <p class="text-emerald-900 mt-0.5">Clique no plano desejado acima, selecione <strong>GRUPO B - Quero anunciar meu Imóvel, Sala ou Espaço para Aluguel</strong> na primeira pergunta do formulário, envie os dados e fotos do espaço e finalize a ativação direto no WhatsApp.</p>
                     </div>
                 </div>
-                <a href="https://tally.so/r/VpjbRy" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-4 py-2.5 rounded-xl whitespace-nowrap transition">
+                <a href="https://tally.so/r/VpjbRy" target="_blank" rel="noopener noreferrer" onclick="trackParceirosEvent('abrir_formulario_grupo_b')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-4 py-2.5 rounded-xl whitespace-nowrap transition">
                     Abrir Formulário <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
                 </a>
             </div>
@@ -333,7 +342,7 @@
                             <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-brand-500"></i> Zero comissão sobre vendas</li>
                         </ul>
                     </div>
-                    <a href="https://tally.so/r/VpjbRy" target="_blank" rel="noopener noreferrer" class="mt-8 w-full text-center bg-brand-500 hover:bg-brand-600 text-navy-950 font-extrabold py-3.5 rounded-xl shadow-lg text-xs sm:text-sm transition block">
+                    <a href="https://tally.so/r/VpjbRy" target="_blank" rel="noopener noreferrer" onclick="trackParceirosEvent('clique_plano_grupo_a', { plano: 'parceiro_fundador', valor: '39.90' })" class="mt-8 w-full text-center bg-brand-500 hover:bg-brand-600 text-navy-950 font-extrabold py-3.5 rounded-xl shadow-lg text-xs sm:text-sm transition block">
                         Cadastrar Comércio (Grupo A)
                     </a>
                 </div>
@@ -356,7 +365,7 @@
                             <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i> Zero comissão sobre vendas</li>
                         </ul>
                     </div>
-                    <a href="https://tally.so/r/VpjbRy" target="_blank" rel="noopener noreferrer" class="mt-8 w-full text-center bg-navy-900 hover:bg-navy-800 text-white font-bold py-3.5 rounded-xl transition text-xs sm:text-sm block">
+                    <a href="https://tally.so/r/VpjbRy" target="_blank" rel="noopener noreferrer" onclick="trackParceirosEvent('clique_plano_grupo_a', { plano: 'plano_regular', valor: '59.90' })" class="mt-8 w-full text-center bg-navy-900 hover:bg-navy-800 text-white font-bold py-3.5 rounded-xl transition text-xs sm:text-sm block">
                         Escolher Plano Regular (Grupo A)
                     </a>
                 </div>
@@ -379,7 +388,7 @@
                             <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i> Zero comissão sobre vendas</li>
                         </ul>
                     </div>
-                    <a href="https://tally.so/r/VpjbRy" target="_blank" rel="noopener noreferrer" class="mt-8 w-full text-center bg-navy-900 hover:bg-navy-800 text-white font-bold py-3.5 rounded-xl transition text-xs sm:text-sm block">
+                    <a href="https://tally.so/r/VpjbRy" target="_blank" rel="noopener noreferrer" onclick="trackParceirosEvent('clique_plano_grupo_a', { plano: 'plano_premium', valor: '97.00' })" class="mt-8 w-full text-center bg-navy-900 hover:bg-navy-800 text-white font-bold py-3.5 rounded-xl transition text-xs sm:text-sm block">
                         Escolher Plano Premium (Grupo A)
                     </a>
                 </div>
@@ -397,10 +406,24 @@
             <div class="flex flex-wrap items-center justify-center gap-4 font-semibold text-slate-300">
                 <a href="https://temnobairro.app.br/index.html" class="hover:text-brand-400 transition">Início</a>
                 <a href="https://instagram.com/temnobairro_oficial" target="_blank" rel="noopener noreferrer" class="hover:text-brand-400 transition">@temnobairro_oficial</a>
-                <a href="https://wa.me/5585921033841?text=Olá%20Robinson!%20Gostaria%20de%20tirar%20uma%20dúvida%20sobre%20parcerias%20e%20divulgação%20no%20Tem%20No%20Bairro." target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 transition">WhatsApp Oficial</a>
+                <a href="https://wa.me/5585921033841?text=Olá%20Robinson!%20Gostaria%20de%20tirar%20uma%20dúvida%20sobre%20parcerias%20e%20divulgação%20no%20Tem%20No%20Bairro." target="_blank" rel="noopener noreferrer" onclick="trackParceirosEvent('clique_whatsapp_parcerias')" class="text-emerald-400 hover:text-emerald-300 transition">WhatsApp Oficial</a>
             </div>
         </div>
     </footer>
 
+    <script>
+        function trackParceirosEvent(eventName, params = {}) {
+            const payload = {
+                event: eventName,
+                pagina: 'parceiros.html',
+                ...params
+            };
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push(payload);
+            if (typeof window.gtag === 'function') {
+                window.gtag('event', eventName, payload);
+            }
+        }
+    </script>
 </body>
 </html>
