@@ -370,7 +370,765 @@
             </div>
         </div>
     </section>
+<!-- =========================================================
+     TEM NO BAIRRO — MÓDULO: MOTORISTAS DE APP, DELIVERY E TAXISTAS
+     ========================================================= -->
+<section id="tnb-mobilidade-section" class="tnb-mob-wrapper" aria-label="Motoristas de App, Delivery e Taxistas">
+  <style>
+    .tnb-mob-wrapper {
+      --tnb-primary: #ff6a00;
+      --tnb-primary-dark: #e05a00;
+      --tnb-bg: #fff9f5;
+      --tnb-card-bg: #ffffff;
+      --tnb-text: #1f2937;
+      --tnb-muted: #6b7280;
+      --tnb-border: #fed7aa;
+      --tnb-success-bg: #dcfce7;
+      --tnb-success-text: #166534;
+      --tnb-warn-bg: #fef3c7;
+      --tnb-warn-text: #92400e;
+      --tnb-radius: 14px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--tnb-bg);
+      border: 1px solid var(--tnb-border);
+      border-radius: 18px;
+      padding: 24px;
+      margin: 24px 0;
+      color: var(--tnb-text);
+      box-sizing: border-box;
+    }
 
+    .tnb-mob-wrapper *,
+    .tnb-mob-wrapper *::before,
+    .tnb-mob-wrapper *::after {
+      box-sizing: border-box;
+    }
+
+    .tnb-mob-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .tnb-mob-badge {
+      display: inline-block;
+      background: #ffedd5;
+      color: var(--tnb-primary-dark);
+      font-weight: 700;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .tnb-mob-title {
+      margin: 0 0 6px;
+      font-size: 22px;
+      line-height: 1.25;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .tnb-mob-subtitle {
+      margin: 0;
+      font-size: 14px;
+      color: var(--tnb-muted);
+      max-width: 680px;
+    }
+
+    .tnb-mob-btn-register {
+      background: var(--tnb-primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease, transform 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .tnb-mob-btn-register:hover {
+      background: var(--tnb-primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .tnb-mob-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tnb-mob-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tnb-mob-tab {
+      background: #ffffff;
+      color: var(--tnb-text);
+      border: 1px solid #e5e7eb;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .tnb-mob-tab.is-active {
+      background: var(--tnb-primary);
+      color: #ffffff;
+      border-color: var(--tnb-primary);
+    }
+
+    .tnb-mob-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      flex: 1 1 260px;
+      justify-content: flex-end;
+    }
+
+    .tnb-mob-select,
+    .tnb-mob-search {
+      background: #ffffff;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      color: var(--tnb-text);
+      outline: none;
+    }
+
+    .tnb-mob-select:focus,
+    .tnb-mob-search:focus {
+      border-color: var(--tnb-primary);
+    }
+
+    .tnb-mob-search {
+      min-width: 190px;
+      flex: 1 1 190px;
+      max-width: 280px;
+    }
+
+    .tnb-mob-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 16px;
+    }
+
+    .tnb-mob-card {
+      background: var(--tnb-card-bg);
+      border: 1px solid #e5e7eb;
+      border-radius: var(--tnb-radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .tnb-mob-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+
+    .tnb-mob-name {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .tnb-mob-role {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--tnb-primary-dark);
+      margin-top: 2px;
+    }
+
+    .tnb-mob-status {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .tnb-mob-status.is-disponivel {
+      background: var(--tnb-success-bg);
+      color: var(--tnb-success-text);
+    }
+
+    .tnb-mob-status.is-agenda {
+      background: var(--tnb-warn-bg);
+      color: var(--tnb-warn-text);
+    }
+
+    .tnb-mob-meta {
+      font-size: 13px;
+      color: #374151;
+      display: grid;
+      gap: 5px;
+    }
+
+    .tnb-mob-meta span {
+      display: block;
+    }
+
+    .tnb-mob-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .tnb-mob-btn-wa {
+      flex: 1;
+      background: #16a34a;
+      color: #ffffff;
+      text-decoration: none;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 9px 12px;
+      border-radius: 9px;
+      transition: background 0.18s ease;
+    }
+
+    .tnb-mob-btn-wa:hover {
+      background: #15803d;
+    }
+
+    .tnb-mob-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 32px 16px;
+      background: #ffffff;
+      border: 1px dashed #d1d5db;
+      border-radius: var(--tnb-radius);
+      color: var(--tnb-muted);
+      font-size: 14px;
+    }
+
+    /* Modal de Cadastro */
+    .tnb-mob-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17, 24, 39, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+    }
+
+    .tnb-mob-modal-backdrop.is-open {
+      display: flex;
+    }
+
+    .tnb-mob-modal {
+      background: #ffffff;
+      width: 100%;
+      max-width: 460px;
+      border-radius: 16px;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .tnb-mob-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .tnb-mob-modal-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: #111827;
+    }
+
+    .tnb-mob-modal-close {
+      background: #f3f4f6;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+      color: #374151;
+    }
+
+    .tnb-mob-form {
+      display: grid;
+      gap: 12px;
+    }
+
+    .tnb-mob-field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #374151;
+    }
+
+    .tnb-mob-field input,
+    .tnb-mob-field select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #d1d5db;
+      border-radius: 9px;
+      font-size: 14px;
+      color: #111827;
+    }
+
+    .tnb-mob-form-submit {
+      background: var(--tnb-primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .tnb-mob-form-submit:hover {
+      background: var(--tnb-primary-dark);
+    }
+
+    @media (max-width: 640px) {
+      .tnb-mob-wrapper {
+        padding: 16px;
+      }
+
+      .tnb-mob-title {
+        font-size: 19px;
+      }
+
+      .tnb-mob-controls {
+        justify-content: stretch;
+      }
+
+      .tnb-mob-search {
+        max-width: none;
+      }
+    }
+  </style>
+
+  <div class="tnb-mob-header">
+    <div>
+      <span class="tnb-mob-badge">Mobilidade &amp; Entregas • Tem No Bairro</span>
+      <h2 class="tnb-mob-title">Motoristas de App, Delivery e Taxistas</h2>
+      <p class="tnb-mob-subtitle">
+        Chame profissionais da região em Maracanaú, Pacatuba e Maranguape direto no WhatsApp, sem atravessadores.
+      </p>
+    </div>
+    <button type="button" id="tnbMobOpenModalBtn" class="tnb-mob-btn-register">
+      + Cadastrar como Motorista / Entregador
+    </button>
+  </div>
+
+  <div class="tnb-mob-filters">
+    <div id="tnbMobTabs" class="tnb-mob-tabs" role="tablist" aria-label="Filtrar por categoria">
+      <button type="button" class="tnb-mob-tab is-active" data-categoria="todos">Todos</button>
+      <button type="button" class="tnb-mob-tab" data-categoria="app">Motorista de App</button>
+      <button type="button" class="tnb-mob-tab" data-categoria="delivery">Delivery / Moto</button>
+      <button type="button" class="tnb-mob-tab" data-categoria="taxi">Taxista</button>
+    </div>
+
+    <div class="tnb-mob-controls">
+      <select id="tnbMobCidadeSelect" class="tnb-mob-select" aria-label="Filtrar por cidade">
+        <option value="todas">Todas as cidades</option>
+        <option value="Maracanaú">Maracanaú</option>
+        <option value="Pacatuba">Pacatuba</option>
+        <option value="Maranguape">Maranguape</option>
+      </select>
+
+      <input
+        type="search"
+        id="tnbMobSearchInput"
+        class="tnb-mob-search"
+        placeholder="Buscar bairro, veículo ou nome..."
+        aria-label="Buscar motorista ou entregador"
+      />
+    </div>
+  </div>
+
+  <div id="tnbMobGrid" class="tnb-mob-grid" aria-live="polite"></div>
+
+  <!-- Modal de Cadastro -->
+  <div id="tnbMobModalBackdrop" class="tnb-mob-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tnbMobModalTitle">
+    <div class="tnb-mob-modal">
+      <div class="tnb-mob-modal-header">
+        <h3 id="tnbMobModalTitle" class="tnb-mob-modal-title">Cadastrar Motorista / Entregador</h3>
+        <button type="button" id="tnbMobCloseModalBtn" class="tnb-mob-modal-close" aria-label="Fechar janela">&times;</button>
+      </div>
+
+      <form id="tnbMobRegisterForm" class="tnb-mob-form">
+        <div class="tnb-mob-field">
+          <label for="tnbMobNome">Nome completo ou apelido *</label>
+          <input type="text" id="tnbMobNome" name="nome" required placeholder="Ex.: Carlos Henrique" />
+        </div>
+
+        <div class="tnb-mob-field">
+          <label for="tnbMobCategoria">Modalidade *</label>
+          <select id="tnbMobCategoria" name="categoria" required>
+            <option value="app">Motorista de App</option>
+            <option value="delivery">Delivery / Moto</option>
+            <option value="taxi">Taxista</option>
+          </select>
+        </div>
+
+        <div class="tnb-mob-field">
+          <label for="tnbMobCidade">Cidade *</label>
+          <select id="tnbMobCidade" name="cidade" required>
+            <option value="Maracanaú">Maracanaú</option>
+            <option value="Pacatuba">Pacatuba</option>
+            <option value="Maranguape">Maranguape</option>
+          </select>
+        </div>
+
+        <div class="tnb-mob-field">
+          <label for="tnbMobBairro">Bairro / Região de atuação *</label>
+          <input type="text" id="tnbMobBairro" name="bairro" required placeholder="Ex.: Timbó, Centro, Jereissati" />
+        </div>
+
+        <div class="tnb-mob-field">
+          <label for="tnbMobVeiculo">Veículo *</label>
+          <input type="text" id="tnbMobVeiculo" name="veiculo" required placeholder="Ex.: Sedan Ar-Condicionado ou Moto 160cc" />
+        </div>
+
+        <div class="tnb-mob-field">
+          <label for="tnbMobWhatsapp">WhatsApp (com DDD) *</label>
+          <input type="tel" id="tnbMobWhatsapp" name="whatsapp" required placeholder="Ex.: 85999999999" />
+        </div>
+
+        <button type="submit" class="tnb-mob-form-submit">
+          Enviar Cadastro via WhatsApp do Tem No Bairro
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const STORAGE_KEY = "tnb_mobilidade_profissionais_v1";
+      const CENTRAL_WHATSAPP = "5585921033841";
+
+      const DADOS_INICIAIS = [
+        {
+          id: "mob-1",
+          nome: "Marcos Almeida",
+          categoria: "app",
+          categoriaLabel: "Motorista de App",
+          cidade: "Maracanaú",
+          bairro: "Timbó e Centro",
+          veiculo: "Carro Sedan • Ar-condicionado",
+          horario: "Seg a Sáb • 06h às 22h",
+          status: "Disponível",
+          whatsapp: "5585921033841"
+        },
+        {
+          id: "mob-2",
+          nome: "Diego Silva",
+          categoria: "delivery",
+          categoriaLabel: "Delivery / Moto",
+          cidade: "Maracanaú",
+          bairro: "Jereissati I e II",
+          veiculo: "Moto 160cc • Baú térmico",
+          horario: "Todos os dias • 11h às 23h",
+          status: "Disponível",
+          whatsapp: "5585921033841"
+        },
+        {
+          id: "mob-3",
+          nome: "Raimundo Nonato",
+          categoria: "taxi",
+          categoriaLabel: "Taxista",
+          cidade: "Maranguape",
+          bairro: "Centro e adjacências",
+          veiculo: "Táxi Executivo • 4 portas",
+          horario: "24h sob agendamento",
+          status: "Agenda / Sob consulta",
+          whatsapp: "5585921033841"
+        },
+        {
+          id: "mob-4",
+          nome: "Lucas Ferreira",
+          categoria: "delivery",
+          categoriaLabel: "Delivery / Moto",
+          cidade: "Pacatuba",
+          bairro: "Centro e Jutaí",
+          veiculo: "Moto 150cc • Entregas rápidas",
+          horario: "Seg a Dom • 08h às 21h",
+          status: "Disponível",
+          whatsapp: "5585921033841"
+        }
+      ];
+
+      function sanitizarTelefone(fone) {
+        const digitos = String(fone || "").replace(/\D+/g, "");
+        if (!digitos) return CENTRAL_WHATSAPP;
+        return digitos.startsWith("55") ? digitos : "55" + digitos;
+      }
+
+      function escaparHtml(texto) {
+        return String(texto || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function carregarProfissionais() {
+        try {
+          const bruto = localStorage.getItem(STORAGE_KEY);
+          if (!bruto) return DADOS_INICIAIS.slice();
+          const parsed = JSON.parse(bruto);
+          return Array.isArray(parsed) && parsed.length > 0 ? parsed : DADOS_INICIAIS.slice();
+        } catch (err) {
+          return DADOS_INICIAIS.slice();
+        }
+      }
+
+      function salvarProfissionais(lista) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
+        } catch (err) {
+          // Ignora erro de armazenamento privado/cheio sem quebrar a UI
+        }
+      }
+
+      let profissionais = carregarProfissionais();
+      let filtroCategoria = "todos";
+      let filtroCidade = "todas";
+      let termoBusca = "";
+
+      const gridEl = document.getElementById("tnbMobGrid");
+      const tabsEl = document.getElementById("tnbMobTabs");
+      const cidadeSelectEl = document.getElementById("tnbMobCidadeSelect");
+      const searchInputEl = document.getElementById("tnbMobSearchInput");
+      const modalBackdropEl = document.getElementById("tnbMobModalBackdrop");
+      const openModalBtn = document.getElementById("tnbMobOpenModalBtn");
+      const closeModalBtn = document.getElementById("tnbMobCloseModalBtn");
+      const registerFormEl = document.getElementById("tnbMobRegisterForm");
+
+      function montarLinkWhatsApp(item) {
+        const fone = sanitizarTelefone(item.whatsapp);
+        const msg =
+          "Olá! Vi o perfil de " +
+          item.nome +
+          " (" +
+          item.categoriaLabel +
+          " - " +
+          item.cidade +
+          "/" +
+          item.bairro +
+          ") no app Tem No Bairro e gostaria de solicitar atendimento.";
+        return "https://wa.me/" + fone + "?text=" + encodeURIComponent(msg);
+      }
+
+      function renderizarCards() {
+        if (!gridEl) return;
+
+        const buscaNormalizada = termoBusca.trim().toLowerCase();
+        const filtrados = profissionais.filter((item) => {
+          const matchCategoria = filtroCategoria === "todos" || item.categoria === filtroCategoria;
+          const matchCidade = filtroCidade === "todas" || item.cidade === filtroCidade;
+          const textoAlvo = (
+            item.nome +
+            " " +
+            item.categoriaLabel +
+            " " +
+            item.cidade +
+            " " +
+            item.bairro +
+            " " +
+            item.veiculo
+          ).toLowerCase();
+          const matchBusca = !buscaNormalizada || textoAlvo.includes(buscaNormalizada);
+          return matchCategoria && matchCidade && matchBusca;
+        });
+
+        if (filtrados.length === 0) {
+          gridEl.innerHTML =
+            '<div class="tnb-mob-empty">Nenhum motorista ou entregador encontrado com esses filtros. Tente limpar a busca ou cadastrar um profissional.</div>';
+          return;
+        }
+
+        gridEl.innerHTML = filtrados
+          .map((item) => {
+            const isDisponivel = String(item.status || "").toLowerCase().includes("dispon");
+            const statusClass = isDisponivel ? "is-disponivel" : "is-agenda";
+            const waUrl = montarLinkWhatsApp(item);
+
+            return (
+              '<article class="tnb-mob-card">' +
+              '  <div>' +
+              '    <div class="tnb-mob-card-top">' +
+              '      <div>' +
+              '        <h3 class="tnb-mob-name">' + escaparHtml(item.nome) + "</h3>" +
+              '        <div class="tnb-mob-role">' + escaparHtml(item.categoriaLabel) + "</div>" +
+              "      </div>" +
+              '      <span class="tnb-mob-status ' + statusClass + '">' + escaparHtml(item.status) + "</span>" +
+              "    </div>" +
+              '    <div class="tnb-mob-meta" style="margin-top: 10px;">' +
+              "      <span><strong>Região:</strong> " + escaparHtml(item.cidade) + " — " + escaparHtml(item.bairro) + "</span>" +
+              "      <span><strong>Veículo:</strong> " + escaparHtml(item.veiculo) + "</span>" +
+              "      <span><strong>Atendimento:</strong> " + escaparHtml(item.horario) + "</span>" +
+              "    </div>" +
+              "  </div>" +
+              '  <div class="tnb-mob-actions">' +
+              '    <a class="tnb-mob-btn-wa" href="' + escaparHtml(waUrl) + '" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>' +
+              "  </div>" +
+              "</article>"
+            );
+          })
+          .join("");
+      }
+
+      if (tabsEl) {
+        tabsEl.addEventListener("click", function (event) {
+          const btn = event.target.closest(".tnb-mob-tab");
+          if (!btn) return;
+
+          filtroCategoria = btn.getAttribute("data-categoria") || "todos";
+          tabsEl.querySelectorAll(".tnb-mob-tab").forEach((el) => {
+            el.classList.toggle("is-active", el === btn);
+          });
+          renderizarCards();
+        });
+      }
+
+      if (cidadeSelectEl) {
+        cidadeSelectEl.addEventListener("change", function (event) {
+          filtroCidade = event.target.value || "todas";
+          renderizarCards();
+        });
+      }
+
+      if (searchInputEl) {
+        searchInputEl.addEventListener("input", function (event) {
+          termoBusca = event.target.value || "";
+          renderizarCards();
+        });
+      }
+
+      function abrirModal() {
+        if (!modalBackdropEl) return;
+        modalBackdropEl.classList.add("is-open");
+        const nomeInput = document.getElementById("tnbMobNome");
+        if (nomeInput) nomeInput.focus();
+      }
+
+      function fecharModal() {
+        if (!modalBackdropEl) return;
+        modalBackdropEl.classList.remove("is-open");
+      }
+
+      if (openModalBtn) openModalBtn.addEventListener("click", abrirModal);
+      if (closeModalBtn) closeModalBtn.addEventListener("click", fecharModal);
+
+      if (modalBackdropEl) {
+        modalBackdropEl.addEventListener("click", function (event) {
+          if (event.target === modalBackdropEl) fecharModal();
+        });
+      }
+
+      document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape" && modalBackdropEl && modalBackdropEl.classList.contains("is-open")) {
+          fecharModal();
+        }
+      });
+
+      if (registerFormEl) {
+        registerFormEl.addEventListener("submit", function (event) {
+          event.preventDefault();
+
+          const nome = (document.getElementById("tnbMobNome")?.value || "").trim();
+          const categoria = document.getElementById("tnbMobCategoria")?.value || "app";
+          const cidade = document.getElementById("tnbMobCidade")?.value || "Maracanaú";
+          const bairro = (document.getElementById("tnbMobBairro")?.value || "").trim();
+          const veiculo = (document.getElementById("tnbMobVeiculo")?.value || "").trim();
+          const whatsapp = sanitizarTelefone(document.getElementById("tnbMobWhatsapp")?.value || "");
+
+          if (!nome || !bairro || !veiculo) return;
+
+          const mapaCategorias = {
+            app: "Motorista de App",
+            delivery: "Delivery / Moto",
+            taxi: "Taxista"
+          };
+
+          const novoRegistro = {
+            id: "mob-" + Date.now(),
+            nome: nome,
+            categoria: categoria,
+            categoriaLabel: mapaCategorias[categoria] || "Motorista de App",
+            cidade: cidade,
+            bairro: bairro,
+            veiculo: veiculo,
+            horario: "A combinar via WhatsApp",
+            status: "Disponível",
+            whatsapp: whatsapp
+          };
+
+          profissionais.unshift(novoRegistro);
+          salvarProfissionais(profissionais);
+          renderizarCards();
+          registerFormEl.reset();
+          fecharModal();
+
+          const resumoCadastro =
+            "Olá Tem No Bairro! Quero cadastrar meu perfil na aba de Mobilidade/Delivery:\n" +
+            "• Nome: " + nome + "\n" +
+            "• Modalidade: " + novoRegistro.categoriaLabel + "\n" +
+            "• Cidade/Bairro: " + cidade + " - " + bairro + "\n" +
+            "• Veículo: " + veiculo + "\n" +
+            "• WhatsApp: " + whatsapp;
+
+          const urlCadastro = "https://wa.me/" + CENTRAL_WHATSAPP + "?text=" + encodeURIComponent(resumoCadastro);
+          window.open(urlCadastro, "_blank", "noopener,noreferrer");
+        });
+      }
+
+      // Hook opcional para sincronizar com Google Sheets / painel futuro via window.TNB_MOBILIDADE
+      window.TNB_MOBILIDADE = {
+        setLista: function (novaLista) {
+          if (!Array.isArray(novaLista)) return;
+          profissionais = novaLista.slice();
+          salvarProfissionais(profissionais);
+          renderizarCards();
+        },
+        getLista: function () {
+          return profissionais.slice();
+        }
+      };
+
+      renderizarCards();
+    })();
+  </script>
+</section>
     <!-- VITRINE DE COMÉRCIOS -->
     <section id="vitrineComercios" class="bg-slate-50 py-10 sm:py-14 border-b border-slate-200/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-7">
