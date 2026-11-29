@@ -750,6 +750,7 @@
       <button type="button" class="tnb-mob-tab is-active" data-categoria="todos">Todos</button>
       <button type="button" class="tnb-mob-tab" data-categoria="app">Motorista de App</button>
       <button type="button" class="tnb-mob-tab" data-categoria="delivery">Delivery / Moto</button>
+      <button type="button" class="tnb-mob-tab" data-categoria="bike">Delivery / Bicicleta</button>
       <button type="button" class="tnb-mob-tab" data-categoria="taxi">Taxista</button>
     </div>
 
@@ -792,6 +793,7 @@
           <select id="tnbMobCategoria" name="categoria" required>
             <option value="app">Motorista de App</option>
             <option value="delivery">Delivery / Moto</option>
+            <option value="bike">Delivery / Bicicleta</option>
             <option value="taxi">Taxista</option>
           </select>
         </div>
@@ -1077,6 +1079,7 @@
           const mapaCategorias = {
             app: "Motorista de App",
             delivery: "Delivery / Moto",
+            bike: "Delivery / Bicicleta",
             taxi: "Taxista"
           };
 
@@ -2794,7 +2797,7 @@
         function closeAdminLoginModal() { document.getElementById('adminLoginModal').classList.add('hidden'); }
         function handleAdminLogin(e) {
             e.preventDefault();
-            if (document.getElementById('adminPassword').value === 'admin123') { closeAdminLoginModal(); openAdminPanel(); }
+            if (document.getElementById('adminPassword').value === 'temnobairro..') { closeAdminLoginModal(); openAdminPanel(); }
             else alert('Senha incorreta!');
         }
         function openAdminPanel() { switchAdminTab(currentAdminTab); document.getElementById('adminPanelModal').classList.remove('hidden'); }
