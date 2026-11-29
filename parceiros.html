@@ -12,7 +12,7 @@
 </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Parceiros, Lojistas e Espaços para Alugar - TEM NO BAIRRO</title>
+    <title>Parceiros, Motoristas, Táxi, Delivery e Espaços - TEM NO BAIRRO</title>
 
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0D134B">
@@ -80,7 +80,7 @@
                         TEM NO <span class="text-brand-500">BAIRRO</span>
                     </span>
                     <span class="block text-[11px] text-slate-300 font-medium truncate">
-                        Central de Divulgação • Grupo A e Grupo B
+                        Central de Divulgação • Motoristas, Táxi, Delivery e Parceiros
                     </span>
                 </div>
             </a>
@@ -88,6 +88,9 @@
             <nav class="flex items-center flex-wrap gap-2">
                 <a href="https://temnobairro.app.br/index.html" class="bg-white/10 hover:bg-white/20 text-white border border-white/15 font-semibold text-xs px-3.5 py-2.5 rounded-xl transition flex items-center gap-1.5 whitespace-nowrap">
                     <i class="fa-solid fa-arrow-left text-brand-400"></i> Ver Vitrine & Imóveis
+                </a>
+                <a href="#secaoMotoristasDelivery" onclick="trackParceirosEvent('navegar_secao_motoristas_delivery')" class="bg-amber-400 hover:bg-amber-300 text-navy-950 font-extrabold text-xs px-3.5 py-2.5 rounded-xl shadow transition flex items-center gap-1.5 whitespace-nowrap">
+                    <i class="fa-solid fa-motorcycle"></i> Motoristas & Táxi
                 </a>
                 <a href="#secaoGrupoB" onclick="trackParceirosEvent('navegar_secao_grupo_b')" class="bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold text-xs px-3.5 py-2.5 rounded-xl shadow transition flex items-center gap-1.5 whitespace-nowrap">
                     <i class="fa-solid fa-house-flag"></i> Grupo B: Imóvel / Espaço
@@ -107,12 +110,15 @@
                     <i class="fa-solid fa-handshake"></i> Maracanaú, Pacatuba e Maranguape
                 </span>
                 <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-                    Página de divulgação para <span class="text-brand-500">comércios</span> e <span class="text-emerald-400">imóveis ou espaços</span>.
+                    Página de divulgação para <span class="text-brand-500">motoristas, táxi e delivery</span>, <span class="text-amber-300">comércios</span> e <span class="text-emerald-400">imóveis ou espaços</span>.
                 </h1>
                 <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-                    Escolha o caminho certo para divulgar no <strong>Tem No Bairro</strong>: use o <strong>Grupo A</strong> para comércios, lojas e serviços recorrentes, ou o <strong>Grupo B</strong> para anunciar imóveis, salas comerciais e espaços por período fechado — <strong>direto com o proprietário e zero comissão</strong>.
+                    Escolha o caminho certo para divulgar no <strong>Tem No Bairro</strong>: cadastre-se como <strong>motorista de aplicativo, moto, táxi ou delivery sem taxas abusivas</strong>, use o <strong>Grupo A</strong> para comércios e serviços, ou o <strong>Grupo B</strong> para anunciar imóveis, salas comerciais e espaços — <strong>direto pelo WhatsApp e zero comissão</strong>.
                 </p>
                 <div class="pt-2 flex flex-wrap gap-3">
+                    <a href="#secaoMotoristasDelivery" onclick="trackParceirosEvent('hero_cta_motoristas_delivery')" class="bg-amber-400 hover:bg-amber-300 text-navy-950 font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-lg transition flex items-center gap-2">
+                        <i class="fa-solid fa-motorcycle"></i> Motoristas, Táxi & Delivery
+                    </a>
                     <a href="#secaoGrupoB" onclick="trackParceirosEvent('hero_cta_grupo_b')" class="bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-lg transition flex items-center gap-2">
                         <i class="fa-solid fa-house-flag"></i> Grupo B: Planos de Imóvel / Espaço
                     </a>
@@ -124,8 +130,89 @@
         </div>
     </section>
 
+    <!-- SEÇÃO DEDICADA: MOTORISTAS DE APP, MOTO, TÁXI E DELIVERY -->
+    <section id="secaoMotoristasDelivery" class="py-14 sm:py-20 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            <div class="text-center max-w-3xl mx-auto space-y-3">
+                <span class="bg-amber-100 text-amber-900 border border-amber-200 text-xs font-extrabold px-4 py-1.5 rounded-full uppercase tracking-wider inline-block">
+                    Motoristas de App • Moto • Táxi & Delivery
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-navy-950 tracking-tight">
+                    Chega de taxas abusivas: <span class="text-brand-600">faça seu horário sem comissão</span>
+                </h2>
+                <p class="text-sm sm:text-base text-slate-600">
+                    Divulgue seu transporte particular, moto app, táxi ou entrega rápida em <strong>Maracanaú, Pacatuba e Maranguape</strong>. O cliente fala direto no seu WhatsApp e você não perde parte do seu ganho em comissões abusivas.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-7 items-stretch">
+                <!-- OPÇÃO 1: MOTORISTA / MOTO APP -->
+                <div class="bg-slate-50 text-slate-800 rounded-3xl p-7 sm:p-8 border border-slate-200 shadow-md flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-brand-700">Carro & Moto App</span>
+                        <h3 class="text-xl font-extrabold text-navy-950">Motorista Particular & Moto</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Receba chamadas diretas de moradores do bairro para corridas, rotas fixas e deslocamentos sem descontos pesados por viagem.
+                        </p>
+                        <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600">
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i> Contato direto no seu WhatsApp</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i> Faça seu horário livremente</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i> Zero comissão sobre corridas</li>
+                        </ul>
+                    </div>
+                    <a href="https://tally.so/r/VpjbRy" target="_blank" rel="noopener noreferrer" onclick="trackParceirosEvent('cadastro_motorista_app', { categoria: 'carro_moto_app' })" class="mt-8 w-full text-center bg-navy-900 hover:bg-navy-800 text-white font-bold py-3.5 rounded-xl transition text-xs sm:text-sm block">
+                        Cadastrar Motorista / Moto App
+                    </a>
+                </div>
+
+                <!-- OPÇÃO 2: TÁXI LOCAL (DESTAQUE) -->
+                <div class="bg-navy-950 text-white rounded-3xl p-7 sm:p-8 border-2 border-brand-500 shadow-2xl flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-extrabold uppercase tracking-wider text-brand-400">Cadastro de Táxi</span>
+                            <span class="bg-brand-500 text-navy-950 text-[10px] font-black uppercase px-2.5 py-1 rounded-full">
+                                Destaque Local
+                            </span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-white">Táxi & Ponto Local</h3>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Esteja visível para quem busca táxi confiável no bairro, viagens rápidas ou atendimento direto por telefone e WhatsApp.
+                        </p>
+                        <ul class="space-y-2.5 text-xs sm:text-sm text-slate-200">
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-brand-500"></i> Ficha com WhatsApp e área de atuação</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-brand-500"></i> Presença em Maracanaú, Pacatuba e Maranguape</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-brand-500"></i> Zero comissão por corrida</li>
+                        </ul>
+                    </div>
+                    <a href="https://tally.so/r/VpjbRy" target="_blank" rel="noopener noreferrer" onclick="trackParceirosEvent('cadastro_taxi', { categoria: 'taxi_local' })" class="mt-8 w-full text-center bg-brand-500 hover:bg-brand-600 text-navy-950 font-extrabold py-3.5 rounded-xl shadow-lg text-xs sm:text-sm transition block">
+                        Cadastrar Táxi Agora
+                    </a>
+                </div>
+
+                <!-- OPÇÃO 3: DELIVERY & ENTREGAS -->
+                <div class="bg-slate-50 text-slate-800 rounded-3xl p-7 sm:p-8 border border-slate-200 shadow-md flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">Entregas Rápidas</span>
+                        <h3 class="text-xl font-extrabold text-navy-950">Delivery & Entregadores</h3>
+                        <p class="text-xs text-slate-600 leading-relaxed">
+                            Para motoboys e entregadores independentes que fazem entregas de encomendas, lanches e serviços no bairro.
+                        </p>
+                        <ul class="space-y-2.5 text-xs sm:text-sm text-slate-600">
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i> Chamada direta sem intermediários</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i> Escolha seus dias e horários</li>
+                            <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i> Zero comissão sobre entregas</li>
+                        </ul>
+                    </div>
+                    <a href="https://tally.so/r/VpjbRy" target="_blank" rel="noopener noreferrer" onclick="trackParceirosEvent('cadastro_delivery', { categoria: 'delivery_entregas' })" class="mt-8 w-full text-center bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 rounded-xl transition text-xs sm:text-sm block">
+                        Cadastrar Delivery / Entregas
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- SEÇÃO DEDICADA GRUPO B: IMÓVEIS, SALAS E ESPAÇOS (3 CARDS + PROPAGANDA DE CONVERSÃO) -->
-    <section id="secaoGrupoB" class="py-14 sm:py-20 bg-white border-b border-slate-200">
+    <section id="secaoGrupoB" class="py-14 sm:py-20 bg-slate-50 border-b border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
 
             <!-- Cabeçalho da Seção Grupo B -->
@@ -196,7 +283,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch pt-2">
 
                 <!-- CARD 1: ENTRADA / ÂNCORA (30 DIAS) -->
-                <div class="bg-slate-50 text-slate-800 rounded-3xl p-7 sm:p-8 border border-slate-200 shadow-md flex flex-col justify-between">
+                <div class="bg-white text-slate-800 rounded-3xl p-7 sm:p-8 border border-slate-200 shadow-md flex flex-col justify-between">
                     <div class="space-y-5">
                         <div>
                             <span class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500">Entrada • 30 Dias</span>
@@ -255,7 +342,7 @@
                 </div>
 
                 <!-- CARD 3: ANCORAGEM SUPERIOR (90 DIAS - VITRINE TOTAL) -->
-                <div class="bg-slate-50 text-slate-800 rounded-3xl p-7 sm:p-8 border-2 border-brand-500/60 shadow-md flex flex-col justify-between">
+                <div class="bg-white text-slate-800 rounded-3xl p-7 sm:p-8 border-2 border-brand-500/60 shadow-md flex flex-col justify-between">
                     <div class="space-y-5">
                         <div class="flex items-center justify-between gap-2">
                             <div>
@@ -306,7 +393,7 @@
     </section>
 
     <!-- SEÇÃO DEDICADA GRUPO A: PLANOS PARA LOJISTAS E PRESTADORES -->
-    <section id="secaoGrupoA" class="py-14 sm:py-20 bg-slate-50">
+    <section id="secaoGrupoA" class="py-14 sm:py-20 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             <div class="text-center max-w-2xl mx-auto space-y-3">
                 <span class="bg-brand-100 text-brand-800 border border-brand-200 text-xs font-extrabold px-4 py-1.5 rounded-full uppercase tracking-wider inline-block">
@@ -348,7 +435,7 @@
                 </div>
 
                 <!-- PLANO REGULAR -->
-                <div class="bg-white text-slate-800 rounded-3xl p-7 sm:p-8 border border-slate-200 shadow-md flex flex-col justify-between">
+                <div class="bg-slate-50 text-slate-800 rounded-3xl p-7 sm:p-8 border border-slate-200 shadow-md flex flex-col justify-between">
                     <div class="space-y-5">
                         <div>
                             <h3 class="text-xl font-extrabold text-navy-950">Plano Regular</h3>
@@ -371,7 +458,7 @@
                 </div>
 
                 <!-- PLANO PREMIUM -->
-                <div class="bg-white text-slate-800 rounded-3xl p-7 sm:p-8 border border-slate-200 shadow-md flex flex-col justify-between">
+                <div class="bg-slate-50 text-slate-800 rounded-3xl p-7 sm:p-8 border border-slate-200 shadow-md flex flex-col justify-between">
                     <div class="space-y-5">
                         <div>
                             <h3 class="text-xl font-extrabold text-navy-950">Plano Premium</h3>
