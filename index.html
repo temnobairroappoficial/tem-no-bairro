@@ -12,8 +12,8 @@
 </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TEM NO BAIRRO — Guia Comercial, Serviços, Imóveis e Delivery</title>
-
+    <title>TEM NO BAIRRO - O seu comércio local a um clique de distância</title>
+    
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0D134B">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -61,67 +61,224 @@
             overflow-x: hidden;
             max-width: 100vw;
         }
-        h1, h2, h3, h4, .font-editorial {
-            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        h1, h2, h3, h4, .font-editorial { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        #splashScreen {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: linear-gradient(180deg, #0D134B 0%, #1A237E 55%, #0D134B 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            text-align: center;
+            transition: opacity 0.25s ease-out;
+        }
+
+        #skipSplashBtn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            z-index: 20;
+            font-size: 12px;
+            font-weight: 700;
+            color: #e2e8f0;
+            background: rgba(255, 255, 255, 0.14);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            padding: 8px 16px;
+            border-radius: 9999px;
+            cursor: pointer;
+        }
+
+        .splash-content {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 420px;
+            width: 100%;
+        }
+
+        .splash-subtitle {
+            font-size: 13px;
+            color: #cbd5e1;
+            font-weight: 500;
+            margin: 14px 0 0 0;
+        }
+
+        .parceiro-capa {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            object-position: center 25%;
+            background-color: #f1f5f9;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .group:hover .parceiro-capa { transform: scale(1.06); }
+
+        .detalhe-foto {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background-color: #0D134B;
         }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased selection:bg-brand-500 selection:text-white overflow-x-hidden">
 
-    <!-- TOPO / HEADER -->
-    <header class="bg-navy-950 text-white shadow-lg border-b border-white/10 sticky top-0 z-30 w-full">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
-            <a href="https://temnobairro.app.br/index.html" class="flex items-center gap-2.5 min-w-0">
-                <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl overflow-hidden shadow-lg border-2 border-brand-500/60 bg-navy-900 flex items-center justify-center flex-shrink-0">
-                    <img src="logo-casa-pino.jpeg" alt="Logo Tem No Bairro" class="w-full h-full object-cover">
-                </div>
-                <div class="min-w-0">
-                    <span class="block text-base sm:text-xl font-extrabold tracking-tight text-white whitespace-nowrap">
-                        TEM NO <span class="text-brand-500">BAIRRO</span>
-                    </span>
-                    <span class="block text-[11px] text-slate-300 font-medium truncate">
-                        Maracanaú, Pacatuba e Maranguape
-                    </span>
-                </div>
-            </a>
+    <!-- ABERTURA ANIMADA COM VÍDEO -->
+    <div id="splashScreen">
+        <button id="skipSplashBtn" type="button" onclick="dismissSplashScreen()">Pular</button>
+        <div class="splash-content">
+            <div style="width: 100%; max-width: 340px; aspect-ratio: 16 / 9; border-radius: 24px; overflow: hidden; border: 2px solid rgba(255, 152, 0, 0.55); box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5); background: #0D134B;">
+                <video id="splashVideo" src="abertura-tem-no-bairro.mp4" autoplay muted playsinline preload="auto" onended="dismissSplashScreen()" style="width: 100%; height: 100%; object-fit: cover; display: block;"></video>
+            </div>
+            <p class="splash-subtitle">O seu comércio local a um clique de distância</p>
+        </div>
+    </div>
 
-            <nav class="flex items-center flex-wrap gap-2">
-                <a href="parceiros.html#secaoMotoristasDelivery" onclick="trackIndexEvent('header_motoristas_delivery')" class="bg-amber-400 hover:bg-amber-300 text-navy-950 font-extrabold text-xs px-3.5 py-2.5 rounded-xl shadow transition flex items-center gap-1.5 whitespace-nowrap">
-                    <i class="fa-solid fa-motorcycle"></i> Motoristas & Delivery
+    <!-- HEADER / TOPO -->
+    <header class="bg-navy-950 text-white shadow-lg border-b border-white/10 sticky top-0 z-30 w-full">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 flex flex-col xl:flex-row items-center justify-between gap-3">
+            <div class="flex items-center justify-between w-full xl:w-auto gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl overflow-hidden shadow-lg border-2 border-brand-500/60 bg-navy-900 flex items-center justify-center flex-shrink-0">
+                        <img src="logo-casa-pino.jpeg" alt="Logo Tem No Bairro" class="w-full h-full object-cover">
+                    </div>
+                    <div class="min-w-0">
+                        <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white whitespace-nowrap">
+                            TEM NO <span class="text-brand-500">BAIRRO</span>
+                        </h1>
+                        <p class="text-[11px] text-slate-300 font-medium truncate">Comércio local a um clique</p>
+                    </div>
+                </div>
+
+                <!-- Ações rápidas no celular -->
+                <div class="flex items-center gap-1.5 sm:hidden flex-shrink-0">
+                    <button type="button" onclick="triggerInstallApp()" class="install-app-btn bg-emerald-500 hover:bg-emerald-600 text-navy-950 font-extrabold text-[11px] px-2.5 py-2 rounded-xl transition flex items-center gap-1 whitespace-nowrap cursor-pointer">
+                        <i class="fa-solid fa-download"></i> App
+                    </button>
+                    <a href="https://temnobairro.app.br/parceiros.html" class="bg-brand-500 hover:bg-brand-600 text-navy-950 font-bold text-[11px] px-2.5 py-2 rounded-xl transition flex items-center gap-1 whitespace-nowrap">
+                        <i class="fa-solid fa-plus"></i> Anunciar
+                    </a>
+                    <button type="button" onclick="openAdminLoginModal()" class="bg-navy-900 text-slate-300 text-xs px-2.5 py-2 rounded-xl border border-white/10 cursor-pointer" title="Admin">
+                        <i class="fa-solid fa-lock"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Menu Desktop / Tablet -->
+            <div class="hidden sm:flex items-center flex-wrap gap-2 justify-end">
+                <button type="button" onclick="triggerInstallApp()" class="install-app-btn bg-emerald-500 hover:bg-emerald-600 text-navy-950 font-extrabold text-xs px-3.5 py-2.5 rounded-xl shadow-md transition flex items-center gap-1.5 whitespace-nowrap flex-shrink-0 cursor-pointer">
+                    <i class="fa-solid fa-download"></i> Baixar Aplicativo
+                </button>
+                <a href="https://temnobairro.app.br/parceiros.html#secaoMotoristasDelivery" onclick="trackTNBEvent('header_motoristas_delivery')" class="bg-amber-400 hover:bg-amber-300 text-navy-950 font-extrabold text-xs px-3 py-2.5 rounded-xl transition flex items-center gap-1.5 whitespace-nowrap flex-shrink-0">
+                    <i class="fa-solid fa-motorcycle"></i> Motoristas & Táxi
                 </a>
-                <a href="parceiros.html" onclick="trackIndexEvent('header_seja_parceiro')" class="bg-brand-500 hover:bg-brand-600 text-navy-950 font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-lg transition flex items-center gap-1.5 whitespace-nowrap">
-                    <i class="fa-solid fa-handshake"></i> Anunciar / Parceiros
+                <a href="#muralImoveis" class="bg-white/10 hover:bg-white/20 text-white border border-white/15 font-semibold text-xs px-3 py-2.5 rounded-xl transition flex items-center gap-1.5 whitespace-nowrap flex-shrink-0">
+                    <i class="fa-solid fa-house-flag text-brand-500"></i> Imóveis & Espaços
                 </a>
-            </nav>
+                <a href="https://g.page/r/CRK_11do12bRECE/review" target="_blank" rel="noopener noreferrer" class="bg-white/10 hover:bg-white/20 text-amber-300 border border-white/15 font-semibold text-xs px-3 py-2.5 rounded-xl transition flex items-center gap-1.5 whitespace-nowrap flex-shrink-0">
+                    <i class="fa-solid fa-star text-brand-500"></i> Avaliar no Google
+                </a>
+                <button type="button" onclick="openIndicateModal()" class="bg-white/10 hover:bg-white/20 text-white border border-white/15 text-xs px-3 py-2.5 rounded-xl transition flex items-center gap-1.5 cursor-pointer font-semibold whitespace-nowrap flex-shrink-0">
+                    <i class="fa-solid fa-gift text-brand-500"></i> Indicar Comércio
+                </button>
+                <button type="button" onclick="openAdminLoginModal()" class="bg-navy-900 hover:bg-navy-800 text-slate-300 hover:text-white text-xs px-3 py-2.5 rounded-xl transition border border-white/10 flex items-center gap-1.5 whitespace-nowrap flex-shrink-0 cursor-pointer">
+                    <i class="fa-solid fa-lock text-brand-500"></i> Admin
+                </button>
+                <a href="https://temnobairro.app.br/parceiros.html" class="flex items-center gap-1.5 bg-brand-500 hover:bg-brand-600 text-navy-950 font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-lg transition whitespace-nowrap flex-shrink-0">
+                    <i class="fa-solid fa-star"></i> Seja Parceiro / Anuncie
+                </a>
+            </div>
+        </div>
+
+        <!-- BARRA RÁPIDA DE CIDADE (1 TOQUE + MEMÓRIA AUTOMÁTICA) -->
+        <div class="bg-navy-900/95 border-t border-white/10">
+            <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-2 flex items-center justify-between gap-2 overflow-x-auto hide-scrollbar">
+                <div class="flex items-center gap-1.5 flex-shrink-0">
+                    <span class="text-[11px] font-bold text-brand-400 flex items-center gap-1 mr-1">
+                        <i class="fa-solid fa-location-dot"></i> Sua cidade:
+                    </span>
+                    <button type="button" onclick="selectCity('Todas')" id="topCityBtn-Todas" class="top-city-btn px-3 py-1 rounded-full text-[11px] font-extrabold bg-brand-500 text-navy-950 shadow-sm transition cursor-pointer whitespace-nowrap">Todas</button>
+                    <button type="button" onclick="selectCity('Maracanaú')" id="topCityBtn-Maracanaú" class="top-city-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-white/10 hover:bg-white/20 text-white transition cursor-pointer whitespace-nowrap">Maracanaú</button>
+                    <button type="button" onclick="selectCity('Pacatuba')" id="topCityBtn-Pacatuba" class="top-city-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-white/10 hover:bg-white/20 text-white transition cursor-pointer whitespace-nowrap">Pacatuba</button>
+                    <button type="button" onclick="selectCity('Maranguape')" id="topCityBtn-Maranguape" class="top-city-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-white/10 hover:bg-white/20 text-white transition cursor-pointer whitespace-nowrap">Maranguape</button>
+                </div>
+                <span id="liveSocialProofBadge" class="hidden md:inline-flex items-center gap-1.5 text-[11px] text-slate-300 font-medium whitespace-nowrap">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span id="liveSocialProofText">Guia hiperlocal atualizado</span>
+                </span>
+            </div>
         </div>
     </header>
 
-    <!-- HERO + CARD E BANNER DE ALTA CONVERSÃO PARA MOTORISTAS, MOTO, TÁXI E DELIVERY -->
-    <section class="bg-navy-950 text-white py-10 sm:py-14 border-b border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-            <div class="max-w-3xl space-y-4">
-                <span class="bg-brand-500/20 text-brand-400 border border-brand-500/30 text-xs font-extrabold px-3.5 py-1.5 rounded-full uppercase tracking-wider inline-flex items-center gap-2">
-                    <i class="fa-solid fa-location-dot"></i> Guia Local • Maracanaú, Pacatuba e Maranguape
-                </span>
-                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight">
-                    Tudo o que você precisa no seu bairro, <span class="text-brand-500">pertinho de você</span>.
-                </h1>
-                <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
-                    Encontre comércios, serviços, imóveis e espaços para alugar, cupons e fale direto no WhatsApp sem intermediários.
-                </p>
+    <!-- HERO SECTION + BANNER/CARD MOTORISTAS & DELIVERY + ATALHOS RÁPIDOS ESTILO APP -->
+    <section class="bg-navy-900 border-b border-navy-800 py-8 sm:py-12 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
+                <div class="bg-navy-950/90 backdrop-blur-sm rounded-3xl p-6 sm:p-8 text-white shadow-2xl border border-white/10 flex flex-col justify-between">
+                    <div class="space-y-3.5">
+                        <span class="bg-white/10 text-brand-400 border border-brand-500/30 text-xs font-extrabold px-3.5 py-1.5 rounded-full uppercase tracking-wider inline-flex items-center gap-2">
+                            <i class="fa-solid fa-house-chimney text-brand-500"></i> Para o Morador
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug">
+                            O guia definitivo do seu bairro em <span class="text-brand-500">Maracanaú, Pacatuba e Maranguape.</span>
+                        </h2>
+                        <p class="text-slate-300 text-sm leading-relaxed">
+                            Encontre comércios, serviços e cupons de desconto direto no WhatsApp, além de imóveis e salas comerciais anunciados diretamente pelo dono e utilidade pública.
+                        </p>
+                    </div>
+                    <div class="pt-6 flex flex-wrap gap-2.5">
+                        <a href="#vitrineComercios" class="bg-brand-500 hover:bg-brand-600 text-navy-950 font-extrabold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-lg transition flex items-center gap-2">
+                            <i class="fa-solid fa-magnifying-glass"></i> Explorar Comércios
+                        </a>
+                        <a href="#muralImoveis" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-xs sm:text-sm px-4 py-3 rounded-xl transition flex items-center gap-2">
+                            <i class="fa-solid fa-house-flag text-emerald-400"></i> Imóveis & Espaços
+                        </a>
+                        <button type="button" onclick="triggerInstallApp()" class="install-app-btn bg-emerald-500 hover:bg-emerald-600 text-navy-950 font-extrabold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-lg transition flex items-center gap-2 cursor-pointer">
+                            <i class="fa-solid fa-download"></i> Baixar App
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-brand-500 via-brand-600 to-brand-700 rounded-3xl p-6 sm:p-8 text-navy-950 shadow-2xl border border-brand-400 flex flex-col justify-between">
+                    <div class="space-y-3.5">
+                        <span class="bg-navy-950 text-brand-400 text-xs font-extrabold px-3.5 py-1.5 rounded-full uppercase tracking-wider inline-flex items-center gap-2 shadow-sm">
+                            <i class="fa-solid fa-arrow-up-right-from-square text-brand-500"></i> Divulgação Direcionada
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug text-navy-950">
+                            Quer divulgar comércio ou <span class="text-white drop-shadow-sm">anunciar imóvel ou espaço?</span>
+                        </h2>
+                        <p class="text-navy-950/90 font-medium text-sm leading-relaxed">
+                            Acesse nossa página dedicada para escolher entre o <strong class="underline decoration-navy-950 font-extrabold">Grupo A (Comércio)</strong> ou <strong class="underline decoration-navy-950 font-extrabold">Grupo B (Imóvel / Espaço direto com o dono, sem comissão)</strong>.
+                        </p>
+                    </div>
+                    <div class="pt-6 flex flex-wrap gap-2.5">
+                        <a href="https://temnobairro.app.br/parceiros.html#secaoGrupoA" class="bg-navy-950 hover:bg-navy-900 text-white font-extrabold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-xl transition flex items-center gap-2">
+                            <i class="fa-solid fa-store text-brand-500"></i> Grupo A: Comércio
+                        </a>
+                        <a href="https://temnobairro.app.br/parceiros.html#secaoGrupoB" class="bg-white/95 hover:bg-white text-navy-950 font-bold text-xs sm:text-sm px-4 py-3 rounded-xl shadow transition flex items-center gap-2">
+                            <i class="fa-solid fa-house-flag text-emerald-600 text-base"></i> Grupo B: Imóvel / Espaço
+                        </a>
+                    </div>
+                </div>
             </div>
 
-            <!-- BANNER + CARD DEDICADO: MOTORISTAS DE APP, MOTO, TÁXI E DELIVERY -->
-            <div class="rounded-3xl bg-gradient-to-br from-navy-900 via-navy-950 to-slate-900 border-2 border-brand-500/70 shadow-2xl overflow-hidden">
+            <!-- BANNER + CARD DE ALTA CONVERSÃO: MOTORISTAS DE APP, MOTO, TÁXI & DELIVERY -->
+            <div class="rounded-3xl bg-navy-950 text-white border-2 border-brand-500/70 shadow-2xl overflow-hidden">
                 <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-6 p-5 sm:p-7">
-                    <!-- Banner Visual em Destaque -->
                     <div class="lg:col-span-5">
-                        <a href="parceiros.html#secaoMotoristasDelivery" onclick="trackIndexEvent('clique_banner_motoristas_app', { origem: 'banner_imagem' })" class="block rounded-2xl overflow-hidden border border-white/15 shadow-lg group">
-                            <img src="https://temnobairro.app.br/banner-motoristas-delivery.jpg" alt="Chega de taxas abusivas: faça seu horário sem comissão - Tem No Bairro" class="w-full h-52 sm:h-60 object-cover group-hover:scale-[1.02] transition duration-300">
+                        <a href="https://temnobairro.app.br/parceiros.html#secaoMotoristasDelivery" onclick="trackTNBEvent('clique_banner_motoristas_app', { origem: 'hero_banner_imagem' })" class="block rounded-2xl overflow-hidden border border-white/15 shadow-lg group">
+                            <img src="banner-motoristas-delivery.jpg" alt="Chega de taxas abusivas: faça seu horário sem comissão - Tem No Bairro" class="w-full h-52 sm:h-60 object-cover group-hover:scale-[1.02] transition duration-300">
                         </a>
                     </div>
 
-                    <!-- Card de Alta Conversão -->
                     <div class="lg:col-span-7 space-y-4">
                         <div class="flex flex-wrap items-center gap-2">
                             <span class="bg-brand-500 text-navy-950 text-[11px] font-black uppercase px-3 py-1 rounded-full tracking-wide">
@@ -132,18 +289,18 @@
                             </span>
                         </div>
 
-                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
                             Chega de taxas abusivas: <span class="text-brand-400">faça seu horário sem comissão</span>.
-                        </h2>
+                        </h3>
 
                         <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                            Trabalha com carro de aplicativo, moto app, táxi ou delivery em <strong>Maracanaú, Pacatuba e Maranguape</strong>? Entre para o <strong>Tem No Bairro</strong>, receba chamadas direto no seu WhatsApp e fique com 100% do valor combinado com o cliente.
+                            Motorista de aplicativo, moto app, táxi ou entregador de delivery em <strong>Maracanaú, Pacatuba e Maranguape</strong>: cadastre-se na página de parceiros, receba chamadas direto no seu WhatsApp e trabalhe no seu ritmo sem repasses abusivos.
                         </p>
 
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
                             <div class="bg-white/5 border border-white/10 rounded-xl p-3 flex items-center gap-2.5">
                                 <i class="fa-solid fa-ban text-brand-400 text-sm"></i>
-                                <span class="font-semibold text-slate-100">Sem repasse abusivo</span>
+                                <span class="font-semibold text-slate-100">Sem taxas abusivas</span>
                             </div>
                             <div class="bg-white/5 border border-white/10 rounded-xl p-3 flex items-center gap-2.5">
                                 <i class="fa-solid fa-clock text-emerald-400 text-sm"></i>
@@ -151,77 +308,732 @@
                             </div>
                             <div class="bg-white/5 border border-white/10 rounded-xl p-3 flex items-center gap-2.5">
                                 <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
-                                <span class="font-semibold text-slate-100">Contato direto</span>
+                                <span class="font-semibold text-slate-100">WhatsApp direto</span>
                             </div>
                         </div>
 
                         <div class="pt-1 flex flex-wrap items-center gap-3">
-                            <a href="parceiros.html#secaoMotoristasDelivery" onclick="trackIndexEvent('clique_card_motoristas_app', { destino: 'parceiros_motoristas_delivery' })" class="bg-brand-500 hover:bg-brand-600 text-navy-950 font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-lg transition inline-flex items-center gap-2">
-                                <i class="fa-solid fa-arrow-right"></i> Quero Me Cadastrar na Página de Parceiros
+                            <a href="https://temnobairro.app.br/parceiros.html#secaoMotoristasDelivery" onclick="trackTNBEvent('clique_card_motoristas_app', { destino: 'parceiros_motoristas_delivery' })" class="bg-brand-500 hover:bg-brand-600 text-navy-950 font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-lg transition inline-flex items-center gap-2">
+                                <i class="fa-solid fa-arrow-right"></i> Cadastrar na Página de Parceiros
                             </a>
-                            <a href="parceiros.html#secaoMotoristasDelivery" onclick="trackIndexEvent('clique_cadastro_taxi_atalho', { destino: 'secao_taxi' })" class="bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold text-xs sm:text-sm px-5 py-3.5 rounded-xl shadow transition inline-flex items-center gap-2">
+                            <a href="https://temnobairro.app.br/parceiros.html#secaoMotoristasDelivery" onclick="trackTNBEvent('clique_cadastro_taxi_card', { destino: 'cadastro_taxi' })" class="bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold text-xs sm:text-sm px-5 py-3.5 rounded-xl shadow transition inline-flex items-center gap-2">
                                 <i class="fa-solid fa-taxi"></i> Cadastro de Táxi & Motoristas
                             </a>
                         </div>
                     </div>
                 </div>
             </div>
+
+            <!-- GRADE DE ATALHOS VISUAIS ESTILO APP (1 TOQUE) -->
+            <div class="grid grid-cols-3 sm:grid-cols-6 gap-2.5 sm:gap-3">
+                <button type="button" onclick="quickJumpCategory('Comércio e Serviços')" class="bg-navy-950/85 hover:bg-navy-950 border border-white/10 hover:border-brand-500/60 rounded-2xl p-3 text-center transition group cursor-pointer">
+                    <div class="w-10 h-10 rounded-xl bg-brand-500/20 text-brand-400 group-hover:bg-brand-500 group-hover:text-navy-950 flex items-center justify-center mx-auto mb-1.5 transition">
+                        <i class="fa-solid fa-utensils text-base"></i>
+                    </div>
+                    <span class="block text-[11px] font-bold text-white leading-tight">Lojas & Comida</span>
+                </button>
+
+                <button type="button" onclick="quickJumpCategory('Saúde e Beleza')" class="bg-navy-950/85 hover:bg-navy-950 border border-white/10 hover:border-brand-500/60 rounded-2xl p-3 text-center transition group cursor-pointer">
+                    <div class="w-10 h-10 rounded-xl bg-pink-500/20 text-pink-400 group-hover:bg-pink-500 group-hover:text-white flex items-center justify-center mx-auto mb-1.5 transition">
+                        <i class="fa-solid fa-scissors text-base"></i>
+                    </div>
+                    <span class="block text-[11px] font-bold text-white leading-tight">Barbearia & Beleza</span>
+                </button>
+
+                <a href="https://temnobairro.app.br/parceiros.html#secaoMotoristasDelivery" onclick="trackTNBEvent('atalho_motoristas_delivery')" class="bg-navy-950/85 hover:bg-navy-950 border border-amber-400/40 hover:border-amber-400 rounded-2xl p-3 text-center transition group">
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-300 group-hover:bg-amber-400 group-hover:text-navy-950 flex items-center justify-center mx-auto mb-1.5 transition">
+                        <i class="fa-solid fa-motorcycle text-base"></i>
+                    </div>
+                    <span class="block text-[11px] font-bold text-amber-300 leading-tight">Apps, Táxi & Delivery</span>
+                </a>
+
+                <button type="button" onclick="quickJumpCategory('Construção e Reparos')" class="bg-navy-950/85 hover:bg-navy-950 border border-white/10 hover:border-brand-500/60 rounded-2xl p-3 text-center transition group cursor-pointer">
+                    <div class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-400 group-hover:bg-sky-500 group-hover:text-navy-950 flex items-center justify-center mx-auto mb-1.5 transition">
+                        <i class="fa-solid fa-hammer text-base"></i>
+                    </div>
+                    <span class="block text-[11px] font-bold text-white leading-tight">Reparos & Obras</span>
+                </button>
+
+                <a href="#muralImoveis" class="bg-navy-950/85 hover:bg-navy-950 border border-emerald-400/30 hover:border-emerald-400 rounded-2xl p-3 text-center transition group">
+                    <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 group-hover:bg-emerald-500 group-hover:text-navy-950 flex items-center justify-center mx-auto mb-1.5 transition">
+                        <i class="fa-solid fa-house-flag text-base"></i>
+                    </div>
+                    <span class="block text-[11px] font-bold text-emerald-300 leading-tight">Imóveis & Salas</span>
+                </a>
+
+                <a href="#utilidadePublica" class="bg-navy-950/85 hover:bg-navy-950 border border-white/10 hover:border-brand-500/60 rounded-2xl p-3 text-center transition group">
+                    <div class="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 group-hover:bg-rose-500 group-hover:text-white flex items-center justify-center mx-auto mb-1.5 transition">
+                        <i class="fa-solid fa-truck-medical text-base"></i>
+                    </div>
+                    <span class="block text-[11px] font-bold text-white leading-tight">Serviços & UBS</span>
+                </a>
+            </div>
         </div>
     </section>
 
-    <!-- ÁREA PRINCIPAL DA VITRINE -->
-    <main id="vitrinePrincipal" class="flex-1 py-12 sm:py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-5">
-                <div>
-                    <span class="text-xs font-extrabold uppercase tracking-wider text-brand-700">Vitrine Local</span>
-                    <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-950 mt-1">Comércios, Serviços e Oportunidades</h2>
+    <!-- VITRINE DE COMÉRCIOS -->
+    <section id="vitrineComercios" class="bg-slate-50 py-10 sm:py-14 border-b border-slate-200/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-7">
+
+            <!-- FAIXA DE CUPONS & OFERTAS DO DIA (CARROSSEL HORIZONTAL) -->
+            <div id="dailyCouponsSection" class="hidden bg-gradient-to-r from-brand-50 via-amber-50 to-brand-50 border border-brand-200 rounded-3xl p-4 sm:p-6 shadow-sm space-y-3.5">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-brand-500 text-navy-950 flex items-center justify-center shadow">
+                            <i class="fa-solid fa-ticket text-base"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-sm sm:text-base font-extrabold text-navy-950">Cupons & Vantagens Exclusivas no App</h3>
+                            <p class="text-[11px] text-slate-600">Toque para resgatar seu desconto direto no WhatsApp do lojista</p>
+                        </div>
+                    </div>
+                    <span class="text-[11px] font-extrabold text-brand-800 bg-brand-100 border border-brand-300 px-3 py-1 rounded-full">
+                        Vantagens Ativas Hoje
+                    </span>
                 </div>
-                <a href="parceiros.html" onclick="trackIndexEvent('vitrine_ver_todos_planos')" class="text-xs sm:text-sm font-extrabold text-navy-950 hover:text-brand-700 inline-flex items-center gap-1.5">
-                    Ver planos para comércios, imóveis e motoristas <i class="fa-solid fa-arrow-right"></i>
+                <div id="dailyCouponsGrid" class="flex gap-3.5 overflow-x-auto pb-1 hide-scrollbar"></div>
+            </div>
+
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+                <div class="space-y-2">
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-brand-600 flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-brand-500"></span> Vitrine Local
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-navy-950 tracking-tight">
+                        Comércios & Serviços em Destaque
+                    </h2>
+                    <p class="text-sm text-slate-600 max-w-2xl">
+                        Apoie quem faz a economia do seu bairro girar. Clique em qualquer estabelecimento para ver fotos, Instagram, horários e cupons exclusivos.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-1.5 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm max-w-full">
+                    <span class="text-xs font-bold text-navy-900 px-1.5 flex items-center gap-1">
+                        <i class="fa-solid fa-map-location-dot text-brand-500"></i> Cidade:
+                    </span>
+                    <button type="button" onclick="selectCity('Todas')" id="cityBtn-Todas" class="city-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-navy-900 text-white shadow-sm transition cursor-pointer">Todas</button>
+                    <button type="button" onclick="selectCity('Maracanaú')" id="cityBtn-Maracanaú" class="city-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">Maracanaú</button>
+                    <button type="button" onclick="selectCity('Pacatuba')" id="cityBtn-Pacatuba" class="city-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">Pacatuba</button>
+                    <button type="button" onclick="selectCity('Maranguape')" id="cityBtn-Maranguape" class="city-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">Maranguape</button>
+                </div>
+            </div>
+
+            <div class="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200/90 shadow-sm space-y-4">
+                <div class="relative">
+                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-base"></i>
+                    <input type="text" id="searchInput" oninput="filterBusinesses()" placeholder="Buscar por nome da loja, produto, bairro ou serviço..." 
+                        class="w-full pl-12 pr-10 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition">
+                    <button type="button" id="clearSearch" onclick="clearSearchInput()" class="hidden absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1 cursor-pointer">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-between gap-3 overflow-x-auto pb-1 hide-scrollbar">
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="selectCategory('Todos')" class="category-btn active bg-navy-900 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap shadow-sm transition cursor-pointer">
+                            <i class="fa-solid fa-border-all mr-1.5"></i> Todos
+                        </button>
+                        <button type="button" onclick="toggleOpenNowFilter()" id="openNowBtn" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer">
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Abertos Agora
+                        </button>
+                        <button type="button" onclick="selectCategory('Fundadores')" class="category-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer">
+                            <i class="fa-solid fa-award text-brand-500 mr-1.5"></i> Parceiros Fundadores
+                        </button>
+                        <button type="button" onclick="selectCategory('Comércio e Serviços')" class="category-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer">
+                            <i class="fa-solid fa-store text-brand-600 mr-1.5"></i> Comércio e Serviços
+                        </button>
+                        <button type="button" onclick="selectCategory('Saúde e Beleza')" class="category-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer">
+                            <i class="fa-solid fa-scissors text-pink-500 mr-1.5"></i> Saúde e Beleza
+                        </button>
+                        <button type="button" onclick="selectCategory('Pet Shop')" class="category-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer">
+                            <i class="fa-solid fa-paw text-amber-700 mr-1.5"></i> Pet Shop
+                        </button>
+                        <button type="button" onclick="selectCategory('Construção e Reparos')" class="category-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer">
+                            <i class="fa-solid fa-hammer text-navy-700 mr-1.5"></i> Construção e Reparos
+                        </button>
+                        <button type="button" onclick="selectCategory('Serviços Rápidos')" class="category-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer">
+                            <i class="fa-solid fa-bolt text-brand-500 mr-1.5"></i> Serviços Rápidos
+                        </button>
+                        <button type="button" onclick="selectCategory('Outros')" class="category-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer">
+                            <i class="fa-solid fa-folder-open text-purple-600 mr-1.5"></i> Outros
+                        </button>
+                    </div>
+                    <button type="button" onclick="toggleFavoritesTab()" id="favTabBtn" class="bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-heart"></i> Favoritos (<span id="favCount">0</span>)
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between flex-wrap gap-2">
+                <span id="resultsCount" class="text-xs sm:text-sm text-slate-600 font-semibold">Mostrando todos os comércios</span>
+                <span class="text-xs text-navy-900 font-bold bg-navy-900/5 border border-navy-900/10 px-3 py-1.5 rounded-lg">
+                    <i class="fa-solid fa-location-dot text-brand-500 mr-1"></i> Região Metropolitana: Maracanaú, Pacatuba e Maranguape - CE
+                </span>
+            </div>
+
+            <div id="businessGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+
+            <div id="emptyState" class="hidden text-center py-16 bg-white rounded-3xl border border-dashed border-slate-300 p-8">
+                <i class="fa-solid fa-store-slash text-slate-300 text-5xl mb-4"></i>
+                <h3 class="text-lg font-bold text-navy-950">Nenhum comércio encontrado</h3>
+                <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">Não encontramos negócios para os filtros selecionados.</p>
+                <button type="button" onclick="resetFilters()" class="mt-5 bg-navy-900 hover:bg-navy-800 text-white font-bold text-xs px-6 py-3 rounded-xl transition cursor-pointer">
+                    Ver todos os comércios
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- MURAL SEPARADO DE IMÓVEIS, SALAS E ESPAÇOS -->
+    <section id="muralImoveis" class="bg-white py-12 sm:py-16 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+                <div class="space-y-2">
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full inline-flex items-center gap-2">
+                        <i class="fa-solid fa-handshake"></i> Direto com o Proprietário • Não somos imobiliária nem corretor
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-navy-950 tracking-tight">
+                        Imóveis, Salas & Espaços no Bairro
+                    </h2>
+                    <p class="text-sm text-slate-600 max-w-2xl">
+                        Espaço separado para divulgação de casas, salas comerciais, pontos e espaços anunciados diretamente pelos próprios donos. Veja fotos, endereço completo, rota no mapa e fale direto no WhatsApp.
+                    </p>
+                </div>
+
+                <a href="https://temnobairro.app.br/parceiros.html#secaoGrupoB" class="bg-emerald-500 hover:bg-emerald-600 text-navy-950 font-extrabold text-xs sm:text-sm px-5 py-3.5 rounded-2xl shadow-lg transition flex items-center gap-2 self-start lg:self-auto whitespace-nowrap">
+                    <i class="fa-solid fa-house-medical"></i> Anunciar Meu Imóvel / Espaço (Grupo B)
                 </a>
             </div>
 
-            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-                <div class="space-y-2 max-w-2xl">
-                    <span class="bg-brand-100 text-brand-800 text-[11px] font-black uppercase px-3 py-1 rounded-full">
-                        Mobilidade Urbana & Entregas
-                    </span>
-                    <h3 class="text-xl font-extrabold text-navy-950">
-                        Motorista de aplicativo, moto, táxi ou delivery sem pagar taxas abusivas
-                    </h3>
-                    <p class="text-xs sm:text-sm text-slate-600">
-                        Acesse a página de parceiros para cadastrar seu veículo, táxi ou serviço de entrega e negociar direto com clientes de Maracanaú, Pacatuba e Maranguape.
-                    </p>
+            <div class="bg-slate-50 p-4 sm:p-5 rounded-3xl border border-slate-200/90 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-bold text-navy-900 mr-1"><i class="fa-solid fa-tag text-brand-500 mr-1"></i> Finalidade:</span>
+                    <button type="button" onclick="selectPropertyType('Todos')" id="propTypeBtn-Todos" class="prop-type-btn px-4 py-2 rounded-xl text-xs font-bold bg-navy-900 text-white shadow-sm transition cursor-pointer">Todos</button>
+                    <button type="button" onclick="selectPropertyType('Aluguel')" id="propTypeBtn-Aluguel" class="prop-type-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 transition cursor-pointer">Aluguel</button>
+                    <button type="button" onclick="selectPropertyType('Venda')" id="propTypeBtn-Venda" class="prop-type-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 transition cursor-pointer">Venda</button>
                 </div>
-                <a href="parceiros.html#secaoMotoristasDelivery" onclick="trackIndexEvent('clique_bloco_vitrine_motoristas')" class="bg-navy-950 hover:bg-navy-800 text-white font-extrabold text-xs sm:text-sm px-5 py-3.5 rounded-xl shadow transition whitespace-nowrap">
-                    Ir para Cadastro de Motoristas / Táxi
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-bold text-navy-900 mr-1"><i class="fa-solid fa-location-dot text-brand-500 mr-1"></i> Cidade:</span>
+                    <button type="button" onclick="selectPropertyCity('Todas')" id="propCityBtn-Todas" class="prop-city-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-900 text-white shadow-sm transition cursor-pointer">Todas</button>
+                    <button type="button" onclick="selectPropertyCity('Maracanaú')" id="propCityBtn-Maracanaú" class="prop-city-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 transition cursor-pointer">Maracanaú</button>
+                    <button type="button" onclick="selectPropertyCity('Pacatuba')" id="propCityBtn-Pacatuba" class="prop-city-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 transition cursor-pointer">Pacatuba</button>
+                    <button type="button" onclick="selectPropertyCity('Maranguape')" id="propCityBtn-Maranguape" class="prop-city-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 transition cursor-pointer">Maranguape</button>
+                </div>
+            </div>
+
+            <div class="flex items-center justify-between flex-wrap gap-2">
+                <span id="propertiesResultsCount" class="text-xs sm:text-sm text-slate-600 font-semibold">Mostrando imóveis e espaços disponíveis</span>
+                <span class="text-[11px] text-slate-600 bg-amber-50 border border-amber-200 px-3 py-1.5 rounded-lg font-medium">
+                    <i class="fa-solid fa-shield-halved text-brand-600 mr-1"></i> Plataforma comunitária: negociação 100% direta entre interessado e proprietário.
+                </span>
+            </div>
+
+            <div id="propertiesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+
+            <div id="propertiesEmptyState" class="hidden text-center py-14 bg-slate-50 rounded-3xl border border-dashed border-slate-300 p-8">
+                <i class="fa-solid fa-house-circle-xmark text-slate-300 text-5xl mb-3"></i>
+                <h3 class="text-lg font-bold text-navy-950">Nenhum imóvel ou espaço encontrado neste filtro</h3>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1">Tente limpar os filtros ou cadastre o seu espaço na página de divulgação.</p>
+                <div class="mt-5 flex justify-center gap-3 flex-wrap">
+                    <button type="button" onclick="resetPropertyFilters()" class="bg-navy-900 hover:bg-navy-800 text-white font-bold text-xs px-5 py-3 rounded-xl transition cursor-pointer">
+                        Ver todos os imóveis e espaços
+                    </button>
+                    <a href="https://temnobairro.app.br/parceiros.html#secaoGrupoB" class="bg-emerald-500 hover:bg-emerald-600 text-navy-950 font-extrabold text-xs px-5 py-3 rounded-xl transition">
+                        Anunciar Meu Espaço (Grupo B)
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CHAMADA PARA PÁGINA DE PARCEIROS / DIVULGAÇÃO -->
+    <section id="secaoPlanos" class="bg-navy-950 text-white py-14 sm:py-16 relative overflow-hidden">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5 relative z-10">
+            <span class="bg-brand-500/20 text-brand-400 border border-brand-500/30 text-xs font-extrabold px-4 py-1.5 rounded-full uppercase tracking-wider inline-block">
+                Divulgação Direcionada
+            </span>
+            <h3 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
+                Lojistas (Grupo A), Proprietários (Grupo B) e Motoristas têm página dedicada
+            </h3>
+            <p class="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto">
+                Veja os planos mensais para comércios, cadastre seu veículo/táxi/delivery sem taxas abusivas ou divulgue seu imóvel, sala ou espaço por 30, 60 e 90 dias.
+            </p>
+            <div class="pt-2 flex flex-wrap justify-center gap-3">
+                <a href="https://temnobairro.app.br/parceiros.html#secaoMotoristasDelivery" onclick="trackTNBEvent('secao_planos_motoristas')" class="bg-amber-400 hover:bg-amber-300 text-navy-950 font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-lg transition flex items-center gap-2">
+                    <i class="fa-solid fa-motorcycle"></i> Motoristas, Táxi & Delivery
+                </a>
+                <a href="https://temnobairro.app.br/parceiros.html#secaoGrupoA" class="bg-brand-500 hover:bg-brand-600 text-navy-950 font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-lg transition flex items-center gap-2">
+                    <i class="fa-solid fa-store"></i> Ver Planos para Comércio (Grupo A)
+                </a>
+                <a href="https://temnobairro.app.br/parceiros.html#secaoGrupoB" class="bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-lg transition flex items-center gap-2">
+                    <i class="fa-solid fa-house-flag"></i> Anunciar Imóvel / Espaço (Grupo B)
                 </a>
             </div>
         </div>
-    </main>
+    </section>
+
+    <!-- UTILIDADE PÚBLICA & SERVIÇOS ESSENCIAIS -->
+    <section id="utilidadePublica" class="bg-white py-14 sm:py-16 border-t border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            <div class="bg-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm space-y-6">
+                <div class="flex items-center justify-between flex-wrap gap-3 border-b border-slate-200 pb-4">
+                    <div class="flex items-center gap-3.5">
+                        <div class="w-11 h-11 rounded-2xl bg-brand-500 text-navy-950 flex items-center justify-center text-lg shadow">
+                            <i class="fa-solid fa-landmark"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-base sm:text-lg font-extrabold text-navy-950">Guia de Utilidade, Serviços Essenciais & Municipais</h3>
+                            <p class="text-xs text-slate-500">Acesso rápido a Detran-CE, Enel, Cagece, Ceará Digital, Receita Federal, SUS Digital, TJCE/TRE-CE, Bolsa Família, FGTS e Emergência</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-2">
+                    <button type="button" onclick="switchServiceTab('essenciais')" id="tabBtn-essenciais" class="service-tab-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-navy-900 text-white shadow transition flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-shield-halved text-brand-500"></i> Serviços Essenciais
+                    </button>
+                    <button type="button" onclick="switchServiceTab('beneficios')" id="tabBtn-beneficios" class="service-tab-btn px-4 py-2.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 transition flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-wallet text-emerald-600"></i> Bolsa Família & FGTS
+                    </button>
+                    <button type="button" onclick="switchServiceTab('emergencia')" id="tabBtn-emergencia" class="service-tab-btn px-4 py-2.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 transition flex items-center gap-1.5 cursor-pointer">
+                        <i class="fa-solid fa-phone-volume text-rose-600"></i> Emergência
+                    </button>
+                    <button type="button" onclick="switchServiceTab('maracanau')" id="tabBtn-maracanau" class="service-tab-btn px-4 py-2.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 transition flex items-center gap-1.5 cursor-pointer">
+                        Maracanaú
+                    </button>
+                    <button type="button" onclick="switchServiceTab('pacatuba')" id="tabBtn-pacatuba" class="service-tab-btn px-4 py-2.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 transition flex items-center gap-1.5 cursor-pointer">
+                        Pacatuba
+                    </button>
+                    <button type="button" onclick="switchServiceTab('maranguape')" id="tabBtn-maranguape" class="service-tab-btn px-4 py-2.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 transition flex items-center gap-1.5 cursor-pointer">
+                        Maranguape
+                    </button>
+                </div>
+
+                <div id="serviceTabContent" class="pt-2 text-xs text-slate-700"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BOTÃO FLUTUANTE WHATSAPP -->
+    <a href="https://wa.me/5585921033841?text=Olá%20Robinson!%20Tenho%20dúvidas%20sobre%20o%20cadastro%20no%20Tem%20No%20Bairro." 
+       target="_blank" 
+       rel="noopener noreferrer"
+       onclick="trackTNBEvent('clique_whatsapp_fundador')"
+       class="fixed bottom-4 right-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-full shadow-2xl flex items-center gap-2 z-40 transition text-xs border border-emerald-400/30">
+       <i class="fa-brands fa-whatsapp text-lg"></i> Falar com o Fundador
+    </a>
 
     <!-- RODAPÉ -->
-    <footer class="bg-navy-950 text-slate-400 text-xs py-10 border-t border-white/10 mt-auto">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-            <div class="space-y-1">
-                <p class="text-white font-extrabold text-sm">TEM NO <span class="text-brand-500">BAIRRO</span></p>
-                <p>Maracanaú, Pacatuba e Maranguape - CE • CNPJ: 69.805.020/0001-36</p>
+    <footer class="bg-navy-950 text-slate-400 text-xs py-12 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+            <div class="flex items-center justify-center gap-2.5 text-white font-extrabold text-xl tracking-tight">
+                <i class="fa-solid fa-store text-brand-500"></i> TEM NO <span class="text-brand-500">BAIRRO</span>
             </div>
-            <div class="flex flex-wrap items-center justify-center gap-4 font-semibold text-slate-300">
-                <a href="parceiros.html" onclick="trackIndexEvent('footer_parceiros')" class="hover:text-brand-400 transition">Parceiros</a>
-                <a href="parceiros.html#secaoMotoristasDelivery" onclick="trackIndexEvent('footer_motoristas_delivery')" class="hover:text-brand-400 transition">Motoristas & Delivery</a>
-                <a href="https://instagram.com/temnobairro_oficial" target="_blank" rel="noopener noreferrer" class="hover:text-brand-400 transition">@temnobairro_oficial</a>
-                <a href="https://wa.me/5585921033841?text=Olá%20Robinson!%20Gostaria%20de%20falar%20sobre%20o%20Tem%20No%20Bairro." target="_blank" rel="noopener noreferrer" class="text-emerald-400 hover:text-emerald-300 transition">WhatsApp Oficial</a>
+            <p class="max-w-xl mx-auto text-slate-300 leading-relaxed text-xs sm:text-sm">
+                Iniciativa de apoio e fortalecimento da economia comunitária em Maracanaú, Pacatuba e Maranguape - CE.
+            </p>
+            <div class="flex flex-wrap justify-center items-center gap-4 py-2 text-slate-300 font-semibold">
+                <a href="https://temnobairro.app.br/parceiros.html" class="hover:text-brand-400 transition flex items-center gap-1.5 text-brand-400 font-bold"><i class="fa-solid fa-handshake"></i> Parceiros & Divulgação</a>
+                <a href="https://temnobairro.app.br/parceiros.html#secaoMotoristasDelivery" class="hover:text-amber-300 transition flex items-center gap-1.5 text-amber-300 font-bold"><i class="fa-solid fa-motorcycle"></i> Motoristas & Táxi</a>
+                <a href="https://instagram.com/temnobairro_oficial" target="_blank" rel="noopener noreferrer" class="hover:text-brand-500 transition flex items-center gap-1.5"><i class="fa-brands fa-instagram text-base text-brand-500"></i> @temnobairro_oficial</a>
+                <button type="button" onclick="triggerInstallApp()" class="hover:text-emerald-400 transition flex items-center gap-1.5 cursor-pointer text-emerald-400 font-bold"><i class="fa-solid fa-download text-base"></i> Instalar Aplicativo</button>
+                <button type="button" onclick="openIndicateModal()" class="hover:text-brand-400 transition flex items-center gap-1.5 cursor-pointer text-brand-400 font-semibold"><i class="fa-solid fa-gift text-base"></i> Indicar Comércio</button>
+                <button type="button" onclick="openTermsModal()" class="hover:text-white transition cursor-pointer underline">Termos de Uso</button>
+                <button type="button" onclick="openPrivacyModal()" class="hover:text-white transition cursor-pointer underline">Privacidade (LGPD)</button>
+            </div>
+            <div class="bg-navy-900/80 rounded-2xl p-4 max-w-2xl mx-auto border border-white/10 text-xs text-slate-400">
+                <strong class="text-slate-300">CNPJ:</strong> 69.805.020/0001-36 | Maracanaú - CE
             </div>
         </div>
     </footer>
 
+    <!-- MODAIS -->
+    <div id="installAppModal" class="fixed inset-0 bg-navy-950/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative border border-slate-100 space-y-5">
+            <button type="button" onclick="closeInstallAppModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 bg-slate-100 p-2 rounded-full w-8 h-8 flex items-center justify-center cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-center space-y-2">
+                <div class="w-14 h-14 rounded-2xl overflow-hidden border-2 border-brand-500 mx-auto shadow-md bg-navy-950">
+                    <img src="logo-casa-pino.jpeg" alt="Tem No Bairro" class="w-full h-full object-cover">
+                </div>
+                <h3 class="text-xl font-extrabold text-navy-950">Instalar o App TEM NO BAIRRO</h3>
+                <p class="text-xs text-slate-500">Adicione à tela inicial do seu smartphone.</p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-2 text-xs text-slate-700">
+                <div class="font-extrabold text-navy-950">No iPhone (Safari):</div>
+                <p>Toque em <strong>Compartilhar</strong> e depois em <strong>Adicionar à Tela de Início</strong>.</p>
+                <div class="font-extrabold text-emerald-900 pt-2">No Android (Chrome):</div>
+                <p>Toque nos <strong>3 pontinhos (⋮)</strong> e escolha <strong>Instalar aplicativo</strong>.</p>
+            </div>
+            <button type="button" onclick="closeInstallAppModal()" class="w-full bg-navy-900 hover:bg-navy-800 text-white font-bold py-3 rounded-xl text-xs cursor-pointer">
+                Entendi
+            </button>
+        </div>
+    </div>
+
+    <div id="detailModal" class="fixed inset-0 bg-navy-950/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl relative my-8 border border-slate-100 space-y-5">
+            <button type="button" onclick="closeDetailModal()" class="absolute top-4 right-4 text-slate-500 hover:text-navy-950 bg-slate-100 p-2 rounded-full w-9 h-9 flex items-center justify-center cursor-pointer z-10">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="relative h-72 w-full bg-navy-950 rounded-2xl overflow-hidden">
+                <img id="detailImage" src="" alt="Foto" class="detalhe-foto">
+                <div id="carouselNav" class="absolute inset-0 flex items-center justify-between p-3 hidden">
+                    <button type="button" onclick="prevImage()" class="bg-navy-950/80 text-white w-9 h-9 rounded-full flex items-center justify-center cursor-pointer"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button type="button" onclick="nextImage()" class="bg-navy-950/80 text-white w-9 h-9 rounded-full flex items-center justify-center cursor-pointer"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+                <span id="detailCategoryBadge" class="absolute top-3 left-3 bg-navy-950/85 text-white text-xs font-bold px-3 py-1.5 rounded-xl"></span>
+                <span id="detailPhotoCounter" class="hidden absolute bottom-3 right-3 bg-navy-950/85 text-white text-[11px] font-bold px-3 py-1 rounded-full"></span>
+            </div>
+            <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <h3 id="detailName" class="text-2xl font-extrabold text-navy-950"></h3>
+                    <a id="detailInstagram" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center gap-1.5 text-xs font-extrabold text-pink-600 bg-pink-50 border border-pink-200 px-3 py-1.5 rounded-xl">
+                        <i class="fa-brands fa-instagram"></i> <span id="detailInstagramHandle"></span>
+                    </a>
+                </div>
+                <p id="detailDescription" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+            </div>
+            <div id="detailPromoBox" class="hidden bg-brand-50 border border-brand-200 rounded-2xl p-4 flex items-center gap-3 text-xs text-navy-950">
+                <i class="fa-solid fa-gift text-brand-600 text-lg"></i>
+                <div><span class="font-extrabold block">Vantagem no App!</span><span id="detailPromoText" class="font-semibold text-brand-900"></span></div>
+            </div>
+            <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 space-y-2 text-xs text-slate-600">
+                <div class="flex items-center gap-2"><i class="fa-solid fa-location-dot text-brand-600"></i><span id="detailAddress" class="font-medium text-slate-800"></span></div>
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                    <div class="flex items-center gap-2"><i class="fa-solid fa-clock text-navy-700"></i><span id="detailHours"></span></div>
+                    <span id="detailStatusBadge"></span>
+                </div>
+            </div>
+            <div class="pt-2 space-y-2.5">
+                <a id="detailWhatsApp" href="#" target="_blank" rel="noopener noreferrer" class="w-full bg-brand-500 hover:bg-brand-600 text-navy-950 font-extrabold py-3.5 px-4 rounded-xl shadow-md text-xs sm:text-sm flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> Chamar no WhatsApp
+                </a>
+                <a id="detailCouponWa" href="#" target="_blank" rel="noopener noreferrer" class="w-full bg-navy-900 hover:bg-navy-800 text-white font-bold py-3 px-4 rounded-xl text-xs flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-ticket text-brand-500"></i> Resgatar Cupom Exclusivo no WhatsApp
+                </a>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <a id="detailShareWa" href="#" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-share-nodes"></i> Compartilhar
+                    </a>
+                    <a id="detailMaps" href="#" target="_blank" rel="noopener noreferrer" class="bg-slate-100 hover:bg-slate-200 text-navy-950 font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-map-location-dot text-brand-600"></i> Como Chegar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="propertyDetailModal" class="fixed inset-0 bg-navy-950/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl relative my-8 border border-slate-100 space-y-5">
+            <button type="button" onclick="closePropertyDetailModal()" class="absolute top-4 right-4 text-slate-500 hover:text-navy-950 bg-slate-100 p-2 rounded-full w-9 h-9 flex items-center justify-center cursor-pointer z-10">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="relative h-72 w-full bg-navy-950 rounded-2xl overflow-hidden">
+                <img id="propDetailImage" src="" alt="Foto" class="detalhe-foto">
+                <div id="propCarouselNav" class="absolute inset-0 flex items-center justify-between p-3 hidden">
+                    <button type="button" onclick="prevPropImage()" class="bg-navy-950/80 text-white w-9 h-9 rounded-full flex items-center justify-center cursor-pointer"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button type="button" onclick="nextPropImage()" class="bg-navy-950/80 text-white w-9 h-9 rounded-full flex items-center justify-center cursor-pointer"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+                <span id="propDetailTypeBadge" class="absolute top-3 left-3 bg-brand-500 text-navy-950 text-xs font-extrabold px-3 py-1.5 rounded-xl uppercase"></span>
+                <span id="propDetailPhotoCounter" class="hidden absolute bottom-3 right-3 bg-navy-950/85 text-white text-[11px] font-bold px-3 py-1 rounded-full"></span>
+            </div>
+            <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2 flex-wrap">
+                    <span class="text-[11px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-lg">Direto com o Proprietário</span>
+                    <span id="propDetailPrice" class="text-xl font-black text-brand-600"></span>
+                </div>
+                <h3 id="propDetailTitle" class="text-2xl font-extrabold text-navy-950"></h3>
+                <p id="propDetailDescription" class="text-xs sm:text-sm text-slate-600 leading-relaxed"></p>
+            </div>
+            <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 space-y-2 text-xs text-slate-600">
+                <div class="flex items-start gap-2"><i class="fa-solid fa-location-dot text-brand-600 mt-0.5"></i><span id="propDetailAddress" class="font-medium text-slate-800"></span></div>
+                <div class="flex items-center gap-2"><i class="fa-solid fa-user text-navy-700"></i><span>Proprietário: <strong id="propDetailOwner" class="text-navy-950"></strong></span></div>
+                <div id="propDetailFeaturesRow" class="flex items-center gap-2"><i class="fa-solid fa-house text-navy-700"></i><span id="propDetailFeatures"></span></div>
+            </div>
+            <div class="pt-2 space-y-2.5">
+                <a id="propDetailWhatsApp" href="#" target="_blank" rel="noopener noreferrer" class="w-full bg-navy-900 hover:bg-brand-500 text-white hover:text-navy-950 font-extrabold py-3.5 px-4 rounded-xl shadow-md text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> Chamar no WhatsApp
+                </a>
+                <div class="grid grid-cols-2 gap-2.5">
+                    <a id="propDetailShareWa" href="#" target="_blank" rel="noopener noreferrer" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-share-nodes"></i> Compartilhar
+                    </a>
+                    <a id="propDetailMaps" href="#" target="_blank" rel="noopener noreferrer" class="bg-slate-100 hover:bg-slate-200 text-navy-950 font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5">
+                        <i class="fa-solid fa-map-location-dot text-brand-600"></i> Como Chegar
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="termsModal" class="fixed inset-0 bg-navy-950/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl relative space-y-4">
+            <button type="button" onclick="closeTermsModal()" class="absolute top-4 right-4 text-slate-400 bg-slate-100 p-2 rounded-full w-8 h-8 flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            <h3 class="text-lg font-extrabold text-navy-950">Termos de Uso</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">O diretório <strong>Tem No Bairro</strong> (CNPJ 69.805.020/0001-36) atua na divulgação comunitária em Maracanaú, Pacatuba e Maranguape. Não somos imobiliária nem corretor; negociações ocorrem diretamente entre as partes.</p>
+            <button type="button" onclick="closeTermsModal()" class="bg-navy-900 text-white font-bold px-5 py-2.5 rounded-xl text-xs cursor-pointer">Fechar</button>
+        </div>
+    </div>
+
+    <div id="privacyModal" class="fixed inset-0 bg-navy-950/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl relative space-y-4">
+            <button type="button" onclick="closePrivacyModal()" class="absolute top-4 right-4 text-slate-400 bg-slate-100 p-2 rounded-full w-8 h-8 flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            <h3 class="text-lg font-extrabold text-navy-950">Política de Privacidade (LGPD)</h3>
+            <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">Respeitamos a Lei nº 13.709/2018 (LGPD). Os dados informados destinam-se à divulgação local e contato direto via WhatsApp.</p>
+            <button type="button" onclick="closePrivacyModal()" class="bg-navy-900 text-white font-bold px-5 py-2.5 rounded-xl text-xs cursor-pointer">Fechar</button>
+        </div>
+    </div>
+
+    <div id="adminLoginModal" class="fixed inset-0 bg-navy-950/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-sm w-full p-7 shadow-2xl relative space-y-4">
+            <button type="button" onclick="closeAdminLoginModal()" class="absolute top-4 right-4 text-slate-400 bg-slate-100 p-2 rounded-full w-8 h-8 flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            <h3 class="text-lg font-extrabold text-navy-950 text-center">Acesso Administrativo</h3>
+            <form onsubmit="handleAdminLogin(event)" class="space-y-3">
+                <input type="password" id="adminPassword" required placeholder="Senha de acesso" class="w-full px-3 py-3 border border-slate-300 rounded-xl text-sm text-center">
+                <button type="submit" class="w-full bg-navy-900 hover:bg-navy-800 text-white font-bold py-3 rounded-xl text-xs cursor-pointer">Entrar</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- PAINEL ADMINISTRATIVO COM ABAS: COMÉRCIOS, IMÓVEIS & CUPONS -->
+    <div id="adminPanelModal" class="fixed inset-0 bg-navy-950/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-5xl w-full p-5 sm:p-8 shadow-2xl relative my-6 max-h-[90vh] flex flex-col">
+            <div class="flex items-center justify-between pb-4 border-b border-slate-200 mb-4 flex-wrap gap-3">
+                <div>
+                    <h3 class="text-lg font-extrabold text-navy-950">Painel Administrativo — TEM NO BAIRRO</h3>
+                    <p id="adminSyncStatusText" class="text-xs text-slate-500">Gerencie lojistas (Grupo A), imóveis/espaços (Grupo B) e cupons/promoções.</p>
+                </div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <button type="button" id="syncSheetsBtn" onclick="syncWithGoogleSheets({ manual: true })" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl cursor-pointer" title="Sincronizar agora com a planilha">
+                        <i class="fa-solid fa-rotate mr-1"></i> Sincronizar Planilha
+                    </button>
+                    <button type="button" id="adminAddActionBtn" onclick="openAddBusinessModal()" class="bg-brand-500 hover:bg-brand-600 text-navy-950 text-xs font-extrabold px-4 py-2.5 rounded-xl cursor-pointer">
+                        <i class="fa-solid fa-plus"></i> Adicionar Novo Lojista
+                    </button>
+                    <button type="button" onclick="closeAdminPanel()" class="bg-slate-100 text-slate-600 p-2.5 rounded-full w-9 h-9 flex items-center justify-center cursor-pointer">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 mb-4 flex-wrap">
+                <button type="button" id="adminTab-businesses" onclick="switchAdminTab('businesses')" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-navy-900 text-white cursor-pointer">
+                    <i class="fa-solid fa-store mr-1"></i> Comércios (<span id="adminBusTabCount">0</span>)
+                </button>
+                <button type="button" id="adminTab-properties" onclick="switchAdminTab('properties')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 cursor-pointer">
+                    <i class="fa-solid fa-house-flag mr-1"></i> Imóveis & Espaços (<span id="adminPropTabCount">0</span>)
+                </button>
+                <button type="button" id="adminTab-coupons" onclick="switchAdminTab('coupons')" class="px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 cursor-pointer">
+                    <i class="fa-solid fa-ticket mr-1"></i> Cupons & Promoções (<span id="adminCouponTabCount">0</span>)
+                </button>
+            </div>
+            <div id="adminBusinessesSection" class="overflow-y-auto flex-grow">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="bg-slate-100 text-navy-950 uppercase text-[10px]">
+                            <th class="p-3">Estabelecimento</th>
+                            <th class="p-3">Categoria</th>
+                            <th class="p-3">WhatsApp</th>
+                            <th class="p-3 text-center">Estado</th>
+                            <th class="p-3 text-right">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminTableBody" class="divide-y divide-slate-100"></tbody>
+                </table>
+            </div>
+            <div id="adminPropertiesSection" class="hidden overflow-y-auto flex-grow">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="bg-slate-100 text-navy-950 uppercase text-[10px]">
+                            <th class="p-3">Imóvel / Espaço</th>
+                            <th class="p-3">Finalidade & Valor</th>
+                            <th class="p-3">Endereço Completo</th>
+                            <th class="p-3">Proprietário / WhatsApp</th>
+                            <th class="p-3 text-center">Situação</th>
+                            <th class="p-3 text-right">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminPropertiesTableBody" class="divide-y divide-slate-100"></tbody>
+                </table>
+            </div>
+            <div id="adminCouponsSection" class="hidden overflow-y-auto flex-grow">
+                <table class="w-full text-left border-collapse text-xs">
+                    <thead>
+                        <tr class="bg-slate-100 text-navy-950 uppercase text-[10px]">
+                            <th class="p-3">Lojista</th>
+                            <th class="p-3">Promoção / Cupom</th>
+                            <th class="p-3">Código / Validade</th>
+                            <th class="p-3 text-center">Status</th>
+                            <th class="p-3 text-right">Ações</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminCouponsTableBody" class="divide-y divide-slate-100"></tbody>
+                </table>
+            </div>
+            <div class="pt-4 border-t border-slate-200 mt-4 flex justify-between items-center text-xs text-slate-500">
+                <span>Total nesta aba: <strong id="adminTotalCount" class="text-navy-950">0</strong></span>
+                <button type="button" onclick="closeAdminPanel()" class="bg-navy-900 text-white px-5 py-2.5 rounded-xl font-bold cursor-pointer">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="editModal" class="fixed inset-0 bg-navy-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl relative my-8">
+            <button type="button" onclick="closeEditModal()" class="absolute top-4 right-4 text-slate-400 bg-slate-100 p-2 rounded-full w-8 h-8 flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            <h3 id="modalTitle" class="text-xl font-extrabold text-navy-950 mb-4">Adicionar Lojista</h3>
+            <form id="editBusinessForm" onsubmit="handleEditSubmit(event)" class="space-y-3">
+                <input type="hidden" id="editIndex" value="-1">
+                <input type="text" id="editName" required placeholder="Nome do Estabelecimento *" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+                <div class="grid grid-cols-2 gap-3">
+                    <select id="editCategory" required class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm">
+                        <option value="Comércio e Serviços">Comércio e Serviços</option>
+                        <option value="Saúde e Beleza">Saúde e Beleza</option>
+                        <option value="Pet Shop">Pet Shop</option>
+                        <option value="Construção e Reparos">Construção e Reparos</option>
+                        <option value="Serviços Rápidos">Serviços Rápidos</option>
+                        <option value="Outros">Outros</option>
+                    </select>
+                    <input type="tel" id="editPhone" required placeholder="WhatsApp (Ex: 85999999999) *" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+                </div>
+                <input type="text" id="editSocial" placeholder="Instagram (@usuario)" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+                <div class="grid grid-cols-2 gap-3">
+                    <select id="editPlan" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm">
+                        <option value="Parceiro Fundador - R$ 39,90/mês">Parceiro Fundador (R$ 39,90)</option>
+                        <option value="Plano Regular - R$ 59,90/mês">Plano Regular (R$ 59,90)</option>
+                        <option value="Plano Premium - R$ 97,00/mês">Plano Premium (R$ 97,00)</option>
+                    </select>
+                    <select id="editStatus" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm">
+                        <option value="ativo">Ativo</option>
+                        <option value="convidado">Convidado / Em Teste</option>
+                    </select>
+                </div>
+                <select id="editPromo" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm">
+                    <option value="">Sem Promoção Ativa</option>
+                    <option value="10% de Desconto na 1ª Compra pelo App">10% de Desconto na 1ª Compra pelo App</option>
+                    <option value="Brinde Surpresa ou Bebida Grátis no Pedido">Brinde Surpresa ou Bebida Grátis</option>
+                    <option value="Taxa de Entrega Grátis no Bairro">Taxa de Entrega Grátis</option>
+                </select>
+                <div class="grid grid-cols-2 gap-3">
+                    <input type="text" id="editAddress" required placeholder="Endereço Completo e Cidade *" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+                    <input type="text" id="editHours" placeholder="Horário (Ex: Seg a Sáb 09:00 - 19:00)" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+                </div>
+                <input type="text" id="editMapsUrl" placeholder="Link Google Maps (opcional)" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+                <textarea id="editDescription" required rows="2" placeholder="Descrição *" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm"></textarea>
+                <input type="text" id="editImages" placeholder="URLs das fotos separadas por vírgula" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeEditModal()" class="px-4 py-2.5 border border-slate-300 rounded-xl text-xs font-bold cursor-pointer">Cancelar</button>
+                    <button type="submit" class="px-6 py-2.5 bg-navy-900 text-white rounded-xl text-xs font-extrabold cursor-pointer">Salvar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="editPropertyModal" class="fixed inset-0 bg-navy-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl relative my-8">
+            <button type="button" onclick="closeEditPropertyModal()" class="absolute top-4 right-4 text-slate-400 bg-slate-100 p-2 rounded-full w-8 h-8 flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            <h3 id="propModalTitle" class="text-xl font-extrabold text-navy-950 mb-4">Adicionar Imóvel / Espaço</h3>
+            <form id="editPropertyForm" onsubmit="handleEditPropertySubmit(event)" class="space-y-3">
+                <input type="hidden" id="editPropIndex" value="-1">
+                <input type="text" id="editPropTitle" required placeholder="Título do Imóvel ou Espaço *" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+                <div class="grid grid-cols-3 gap-2">
+                    <select id="editPropType" required class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm">
+                        <option value="Aluguel">Aluguel</option>
+                        <option value="Venda">Venda</option>
+                    </select>
+                    <select id="editPropCategory" required class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm">
+                        <option value="Casa">Casa</option>
+                        <option value="Sala Comercial">Sala Comercial</option>
+                        <option value="Ponto / Espaço">Ponto / Espaço</option>
+                        <option value="Terreno / Lote">Terreno / Lote</option>
+                        <option value="Apartamento / Kitnet">Apartamento / Kitnet</option>
+                    </select>
+                    <select id="editPropStatus" class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm">
+                        <option value="disponivel">Disponível</option>
+                        <option value="encerrado">Encerrado</option>
+                    </select>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <input type="text" id="editPropPrice" required placeholder="Valor (Ex: R$ 800/mês) *" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+                    <input type="text" id="editPropFeatures" placeholder="Ex: 2 quartos • Garagem • Banheiro" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <input type="text" id="editPropOwner" required placeholder="Nome do Proprietário *" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+                    <input type="tel" id="editPropPhone" required placeholder="WhatsApp do Proprietário *" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+                </div>
+                <input type="text" id="editPropAddress" required placeholder="Endereço Completo (Rua, Nº, Bairro, Cidade) *" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+                <input type="text" id="editPropMapsUrl" placeholder="Link Google Maps (Como Chegar - opcional)" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+                <textarea id="editPropDescription" required rows="2" placeholder="Descrição do imóvel ou espaço *" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm"></textarea>
+                <input type="text" id="editPropImages" placeholder="URLs das fotos separadas por vírgula" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeEditPropertyModal()" class="px-4 py-2.5 border border-slate-300 rounded-xl text-xs font-bold cursor-pointer">Cancelar</button>
+                    <button type="submit" class="px-6 py-2.5 bg-navy-900 text-white rounded-xl text-xs font-extrabold cursor-pointer">Salvar Imóvel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL DE CADASTRO / EDIÇÃO DE CUPOM OU PROMOÇÃO -->
+    <div id="editCouponModal" class="fixed inset-0 bg-navy-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl relative my-8">
+            <button type="button" onclick="closeEditCouponModal()" class="absolute top-4 right-4 text-slate-400 bg-slate-100 p-2 rounded-full w-8 h-8 flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            <h3 id="couponModalTitle" class="text-xl font-extrabold text-navy-950 mb-4">Novo Cupom / Promoção</h3>
+            <form id="editCouponForm" onsubmit="handleEditCouponSubmit(event)" class="space-y-3">
+                <input type="hidden" id="editCouponIndex" value="-1">
+                <div>
+                    <label class="block text-xs font-bold text-navy-950 mb-1">Lojista / Parceiro *</label>
+                    <select id="editCouponBusinessId" onchange="syncCouponBusinessFields()" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm"></select>
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <input type="text" id="editCouponBusinessName" required placeholder="Nome da Loja *" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+                    <input type="tel" id="editCouponPhone" required placeholder="WhatsApp do Lojista *" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+                </div>
+                <input type="text" id="editCouponTitle" required placeholder="Oferta ou Cupom (Ex: 10% de Desconto na 1ª Compra) *" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+                <div class="grid grid-cols-2 gap-3">
+                    <input type="text" id="editCouponCode" placeholder="Código (Ex: BAIRRO10)" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+                    <select id="editCouponStatus" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+                        <option value="ativa">Ativa (Aparece no site)</option>
+                        <option value="pausada">Pausada / Encerrada</option>
+                    </select>
+                </div>
+                <input type="text" id="editCouponValidity" placeholder="Validade ou condição (Ex: Válido até domingo • Mencione o app)" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+                <div class="pt-2 flex justify-end gap-2">
+                    <button type="button" onclick="closeEditCouponModal()" class="px-4 py-2.5 border border-slate-300 rounded-xl text-xs font-bold cursor-pointer">Cancelar</button>
+                    <button type="submit" class="px-6 py-2.5 bg-brand-500 hover:bg-brand-600 text-navy-950 rounded-xl text-xs font-extrabold cursor-pointer">Salvar Promoção</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="indicateModal" class="fixed inset-0 bg-navy-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative space-y-4">
+            <button type="button" onclick="closeIndicateModal()" class="absolute top-4 right-4 text-slate-400 bg-slate-100 p-2 rounded-full w-8 h-8 flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
+            <h3 class="text-xl font-extrabold text-navy-950 text-center">Indicar Comércio Local</h3>
+            <form onsubmit="handleIndicateSubmit(event)" class="space-y-3">
+                <input type="text" id="indStoreName" required placeholder="Nome do Estabelecimento *" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+                <input type="text" id="indStoreDesc" required placeholder="O que vende ou serviço prestado *" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+                <input type="text" id="indStoreAddress" placeholder="Endereço ou referência" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+                <input type="text" id="indUserName" placeholder="Seu nome (opcional)" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
+                <button type="submit" class="w-full bg-brand-500 hover:bg-brand-600 text-navy-950 font-extrabold py-3.5 rounded-xl text-xs sm:text-sm shadow-md flex items-center justify-center gap-2 cursor-pointer">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> Enviar Indicação
+                </button>
+            </form>
+        </div>
+    </div>
+
     <script>
-        function trackIndexEvent(eventName, params = {}) {
+        const SHEETS_API_URL = 'https://script.google.com/macros/s/AKfycbyMkLioUBTDiAv8uIy6KosQEHwQjRQz7udL7853V_e7h9y2THZD6bjKeUUd4rzGsl7A6A/exec';
+        const ADMIN_SECRET_TOKEN = 'tnb_admin_258963_robinson';
+        const DB_KEY = 'tem_no_bairro_db_v32';
+        const PROP_DB_KEY = 'tem_no_bairro_imoveis_v2';
+        const COUPON_DB_KEY = 'tem_no_bairro_cupons_v1';
+        const SAVED_CITY_KEY = 'tem_no_bairro_saved_city_v1';
+
+        function trackTNBEvent(eventName, params = {}) {
             const payload = {
                 event: eventName,
-                pagina: 'index.html',
+                cidade_ativa: typeof currentCity !== 'undefined' ? currentCity : 'Todas',
                 ...params
             };
             window.dataLayer = window.dataLayer || [];
@@ -230,6 +1042,1368 @@
                 window.gtag('event', eventName, payload);
             }
         }
+
+        const defaultBusinesses = [
+            {
+                id: 'barbearia-dcristo-1',
+                name: "Barbearia D Cristo",
+                category: 'Saúde e Beleza',
+                phone: '85992352042',
+                social: '@barbearia_dcristo',
+                address: 'Av B esquina com 123 n 260, Timbó - Maracanaú',
+                hours: 'Seg a Sáb 09:00 - 19:00',
+                mapsUrl: 'https://maps.app.goo.gl/7DNzTWEadw6NdyeP7',
+                description: 'Ambiente climatizado, estilo, precisão e bom atendimento. Cortes masculinos e barba.',
+                images: [
+                    'https://i.ibb.co/qLHq02ML/Whats-App-Image-2026-11-19-at-09-22-33-1.jpg',
+                    'https://i.ibb.co/4gS72xnD/Whats-App-Image-2026-11-19-at-09-22-33.jpg'
+                ],
+                isFounder: true,
+                promo: '',
+                status: 'ativo'
+            },
+            {
+                id: 'bruna-boutique-1',
+                name: 'Bruna Boutique',
+                category: 'Outros',
+                phone: '85984190491',
+                social: '@brunaboutique.ofc',
+                address: 'Rua Flor do Lírio 175, Lameirao Maranguape',
+                hours: 'Seg a Sáb 09:00 - 22:00',
+                mapsUrl: '',
+                description: 'Consultora Mary Kay, artesanato próprio e variedade de produtos.',
+                images: ['https://i.ibb.co/fYpVNWqt/IMG-20261118-WA0149.jpg'],
+                isFounder: true,
+                promo: '',
+                status: 'ativo'
+            },
+            {
+                id: 'delicias-dely-1',
+                name: 'Delicias da Dely',
+                category: 'Comércio e Serviços',
+                phone: '85989305017',
+                social: '@delicias.delyoficial',
+                address: 'Rua 57, 222, Jereissati II, Maracanaú',
+                hours: 'Sex e Sáb: 19:00 - 22:00',
+                mapsUrl: 'https://maps.app.goo.gl/goGdYGUznRwrVKvD7',
+                description: 'Pratinhos caseiros, canudão, bolos e sobremesas.',
+                images: ['deli-foto.png'],
+                isFounder: true,
+                promo: '10% de Desconto na 1ª Compra pelo App',
+                status: 'ativo'
+            }
+        ];
+
+        const defaultProperties = [
+            {
+                id: 'imovel-exemplo-1',
+                title: 'Casa Residencial 2 Quartos com Garagem',
+                type: 'Aluguel',
+                category: 'Casa',
+                price: 'Negociar direto com o dono',
+                features: '2 quartos • Garagem coberta • Área de serviço',
+                owner: 'Proprietário Local',
+                phone: '85921033841',
+                address: 'Rua 57, Jereissati II - Maracanaú - CE',
+                mapsUrl: '',
+                description: 'Divulgação direta do proprietário, sem imobiliária nem corretor. Entre em contato pelo WhatsApp para agendar visita.',
+                images: ['https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&auto=format&fit=crop&q=80'],
+                status: 'disponivel'
+            }
+        ];
+
+        const defaultCoupons = [
+            {
+                id: 'cupom-deli-1',
+                businessId: 'delicias-dely-1',
+                businessName: 'Delicias da Dely',
+                phone: '85989305017',
+                title: '10% de Desconto na 1ª Compra pelo App',
+                code: 'DELY10',
+                validity: 'Válido nos dias de funcionamento • Mencione o Tem No Bairro',
+                status: 'ativa'
+            }
+        ];
+
+        let currentCategory = 'Todos';
+        let currentCity = 'Todas';
+        let showOnlyFavorites = false;
+        let showOnlyOpenNow = false;
+        let businesses = [];
+        let favorites = [];
+        let currentActiveImages = [];
+        let currentImageIndex = 0;
+
+        let properties = [];
+        let currentPropertyType = 'Todos';
+        let currentPropertyCity = 'Todas';
+        let currentActivePropImages = [];
+        let currentPropImageIndex = 0;
+
+        let coupons = [];
+        let currentAdminTab = 'businesses';
+        let splashTimerId = null;
+        let deferredInstallPrompt = null;
+        let isSyncingSheets = false;
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./service-worker.js').catch(() => {});
+            });
+        }
+
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+        });
+
+        window.addEventListener('appinstalled', () => {
+            deferredInstallPrompt = null;
+            trackTNBEvent('app_instalado');
+            document.querySelectorAll('.install-app-btn').forEach(btn => {
+                btn.innerHTML = '<i class="fa-solid fa-circle-check"></i> App Instalado';
+            });
+        });
+
+        async function triggerInstallApp() {
+            trackTNBEvent('clique_instalar_app');
+            const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+            if (isStandalone) {
+                alert('O aplicativo TEM NO BAIRRO já está instalado e aberto no seu aparelho!');
+                return;
+            }
+            if (deferredInstallPrompt) {
+                deferredInstallPrompt.prompt();
+                const { outcome } = await deferredInstallPrompt.userChoice;
+                if (outcome === 'accepted') deferredInstallPrompt = null;
+                return;
+            }
+            openInstallAppModal();
+        }
+
+        function openInstallAppModal() { document.getElementById('installAppModal').classList.remove('hidden'); }
+        function closeInstallAppModal() { document.getElementById('installAppModal').classList.add('hidden'); }
+
+        function buildWhatsAppUrl(phone, message) {
+            let digits = phone ? String(phone).replace(/\D/g, '') : '';
+            if (!digits) digits = '5585921033841';
+            else if (!digits.startsWith('55') && (digits.length === 10 || digits.length === 11)) digits = '55' + digits;
+            return `https://api.whatsapp.com/send?phone=${digits}&text=${encodeURIComponent(message)}`;
+        }
+
+        function buildMapsUrl(mapsUrl, fallbackQuery) {
+            if (mapsUrl && mapsUrl.trim()) return mapsUrl.trim();
+            return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(fallbackQuery)}`;
+        }
+
+        function getBusinessOpenStatus(hoursStr) {
+            if (!hoursStr || !hoursStr.trim()) {
+                return { isOpen: null, label: 'Consulte horário' };
+            }
+            const normalized = hoursStr.toLowerCase()
+                .normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+
+            const timeMatch = normalized.match(/(\d{1,2})[:h](\d{2})?\s*(?:-|a|as|ate)\s*(\d{1,2})[:h](\d{2})?/);
+            if (!timeMatch) {
+                return { isOpen: null, label: hoursStr };
+            }
+
+            const now = new Date();
+            const day = now.getDay();
+
+            let dayAllowed = true;
+            if (normalized.includes('seg a sab') && day === 0) dayAllowed = false;
+            else if (normalized.includes('seg a sex') && (day === 0 || day === 6)) dayAllowed = false;
+            else if (normalized.includes('sex e sab') && !(day === 5 || day === 6)) dayAllowed = false;
+            else if (normalized.includes('sab e dom') && !(day === 6 || day === 0)) dayAllowed = false;
+
+            if (!dayAllowed) {
+                return { isOpen: false, label: 'Fechado hoje' };
+            }
+
+            const startH = parseInt(timeMatch[1], 10);
+            const startM = parseInt(timeMatch[2] || '0', 10);
+            const endH = parseInt(timeMatch[3], 10);
+            const endM = parseInt(timeMatch[4] || '0', 10);
+
+            const nowMinutes = now.getHours() * 60 + now.getMinutes();
+            const startMinutes = startH * 60 + startM;
+            let endMinutes = endH * 60 + endM;
+            if (endMinutes <= startMinutes) endMinutes += 24 * 60;
+
+            if (nowMinutes >= startMinutes && nowMinutes <= endMinutes) {
+                const endFormatted = `${String(endH).padStart(2, '0')}:${String(endM).padStart(2, '0')}`;
+                return { isOpen: true, label: `Aberto agora • até ${endFormatted}` };
+            }
+
+            return { isOpen: false, label: 'Fechado no momento' };
+        }
+
+        function dismissSplashScreen() {
+            if (splashTimerId) { clearTimeout(splashTimerId); splashTimerId = null; }
+            const splash = document.getElementById('splashScreen');
+            if (!splash || splash.dataset.dismissed === 'true') return;
+            splash.dataset.dismissed = 'true';
+            splash.style.opacity = '0';
+            splash.style.pointerEvents = 'none';
+            setTimeout(() => { if (splash.parentNode) splash.remove(); }, 260);
+        }
+
+        function formatInstagram(social) {
+            if (!social || !social.trim()) return null;
+            const raw = social.trim();
+            if (raw.startsWith('http://') || raw.startsWith('https://')) {
+                const parts = raw.replace(/\/+$/, '').split('/');
+                const handle = parts[parts.length - 1] ? '@' + parts[parts.length - 1].replace(/^@/, '') : '@instagram';
+                return { url: raw, handle };
+            }
+            const cleanHandle = raw.replace(/^@+/, '').replace(/\s+/g, '');
+            if (!cleanHandle) return null;
+            return { url: `https://instagram.com/${cleanHandle}`, handle: `@${cleanHandle}` };
+        }
+
+        function updateLiveSocialProof() {
+            const badge = document.getElementById('liveSocialProofBadge');
+            const text = document.getElementById('liveSocialProofText');
+            if (!badge || !text) return;
+            const activeBus = businesses.length;
+            const activeProps = properties.filter(p => (p.status || 'disponivel').toLowerCase() === 'disponivel').length;
+            text.textContent = `${activeBus} comércios ativos • ${activeProps} imóveis/espaços direto c/ dono`;
+            badge.classList.remove('hidden');
+        }
+
+        function getActiveCouponsList() {
+            const activeFromDB = coupons
+                .filter(c => (c.status || 'ativa').toLowerCase() === 'ativa' && c.title && c.title.trim())
+                .map(c => {
+                    const matchedBiz = businesses.find(b => b.id === c.businessId || b.name.toLowerCase() === (c.businessName || '').toLowerCase());
+                    return {
+                        id: c.id,
+                        businessId: matchedBiz ? matchedBiz.id : (c.businessId || ''),
+                        businessName: c.businessName || (matchedBiz ? matchedBiz.name : 'Parceiro Tem No Bairro'),
+                        phone: c.phone || (matchedBiz ? matchedBiz.phone : '85921033841'),
+                        address: matchedBiz ? matchedBiz.address : 'Maracanaú, Pacatuba e Maranguape - CE',
+                        title: c.title.trim(),
+                        code: (c.code || '').trim(),
+                        validity: (c.validity || '').trim()
+                    };
+                });
+
+            const coveredBizIds = new Set(activeFromDB.map(x => x.businessId).filter(Boolean));
+            const coveredBizNames = new Set(activeFromDB.map(x => x.businessName.toLowerCase()));
+
+            const legacyFromBiz = businesses
+                .filter(b => b.promo && b.promo.trim() && !coveredBizIds.has(b.id) && !coveredBizNames.has(b.name.toLowerCase()))
+                .map(b => ({
+                    id: 'legacy-' + b.id,
+                    businessId: b.id,
+                    businessName: b.name,
+                    phone: b.phone,
+                    address: b.address,
+                    title: b.promo.trim(),
+                    code: '',
+                    validity: ''
+                }));
+
+            return [...activeFromDB, ...legacyFromBiz];
+        }
+
+        function getBusinessActivePromo(biz) {
+            const match = coupons.find(c => (c.status || 'ativa').toLowerCase() === 'ativa' && c.title && c.title.trim() && (
+                c.businessId === biz.id || (c.businessName || '').toLowerCase() === biz.name.toLowerCase()
+            ));
+            if (match) return match.title.trim();
+            return (biz.promo && biz.promo.trim()) ? biz.promo.trim() : '';
+        }
+
+        function renderDailyCoupons() {
+            const section = document.getElementById('dailyCouponsSection');
+            const grid = document.getElementById('dailyCouponsGrid');
+            if (!section || !grid) return;
+
+            const activeList = getActiveCouponsList();
+            if (activeList.length === 0) {
+                section.classList.add('hidden');
+                return;
+            }
+
+            section.classList.remove('hidden');
+            grid.innerHTML = '';
+
+            activeList.forEach(c => {
+                const codePart = c.code ? ` (Código: *${c.code}*)` : '';
+                const couponUrl = buildWhatsAppUrl(c.phone, `Olá! Vi a oferta "${c.title}"${codePart} do *${c.businessName}* no app TEM NO BAIRRO e quero resgatar!`);
+                grid.innerHTML += `
+                    <div class="min-w-[270px] sm:min-w-[310px] bg-white border border-brand-200 rounded-2xl p-4 shadow-sm flex flex-col justify-between gap-3 flex-shrink-0">
+                        <div class="space-y-1.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[11px] font-extrabold text-navy-950 truncate">${c.businessName}</span>
+                                <span class="bg-brand-500 text-navy-950 text-[10px] font-black px-2 py-0.5 rounded-full uppercase">Cupom</span>
+                            </div>
+                            <p class="text-xs font-extrabold text-brand-800 leading-snug">${c.title}</p>
+                            <div class="flex items-center flex-wrap gap-1.5">
+                                ${c.code ? `<span class="text-[10px] font-black bg-navy-950 text-brand-400 px-2 py-0.5 rounded-md tracking-wider">${c.code}</span>` : ''}
+                                ${c.validity ? `<span class="text-[10px] text-slate-500 truncate">${c.validity}</span>` : ''}
+                            </div>
+                            <p class="text-[11px] text-slate-500 truncate"><i class="fa-solid fa-location-dot text-brand-500 mr-1"></i>${c.address}</p>
+                        </div>
+                        <a href="${couponUrl}" target="_blank" rel="noopener noreferrer" onclick="trackTNBEvent('resgate_cupom', { comercio: '${c.businessName.replace(/'/g, "\\'")}', codigo: '${(c.code || 'sem_codigo').replace(/'/g, "\\'")}' })" class="w-full bg-navy-900 hover:bg-brand-500 text-white hover:text-navy-950 font-extrabold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
+                            <i class="fa-brands fa-whatsapp"></i> Resgatar no WhatsApp
+                        </a>
+                    </div>
+                `;
+            });
+        }
+
+        function quickJumpCategory(categoryName) {
+            selectCategory(categoryName);
+            const target = document.getElementById('vitrineComercios');
+            if (target) target.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function setAdminSyncFeedback(message, isError = false) {
+            const el = document.getElementById('adminSyncStatusText');
+            if (!el) return;
+            el.textContent = message;
+            el.className = isError ? 'text-xs text-rose-600 font-semibold' : 'text-xs text-emerald-700 font-semibold';
+        }
+
+        async function pushToGoogleSheets(sheet, action, item) {
+            if (!SHEETS_API_URL || SHEETS_API_URL.includes('COLE_AQUI')) return;
+            setAdminSyncFeedback('Salvando alteração na planilha Google...');
+            try {
+                const res = await fetch(SHEETS_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        token: ADMIN_SECRET_TOKEN,
+                        sheet: sheet,
+                        action: action,
+                        item: item
+                    })
+                });
+                const result = await res.json();
+                if (!result.ok) {
+                    throw new Error(result.error || 'Erro desconhecido ao gravar na planilha');
+                }
+                const horaAtual = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                setAdminSyncFeedback(`Salvo na planilha (${sheet}) às ${horaAtual}.`);
+            } catch (err) {
+                console.error('Falha ao gravar na planilha:', err);
+                setAdminSyncFeedback('Salvo apenas localmente (verifique a nova versão do Apps Script).', true);
+            }
+        }
+
+        async function syncWithGoogleSheets(options = {}) {
+            const isManual = Boolean(options && options.manual);
+            if (!SHEETS_API_URL || SHEETS_API_URL.includes('COLE_AQUI')) return;
+            if (isSyncingSheets) return;
+
+            isSyncingSheets = true;
+            const syncBtn = document.getElementById('syncSheetsBtn');
+            if (syncBtn) {
+                syncBtn.disabled = true;
+                syncBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Sincronizando...';
+            }
+
+            try {
+                const sep = SHEETS_API_URL.includes('?') ? '&' : '?';
+                const requestUrl = `${SHEETS_API_URL}${sep}_t=${Date.now()}`;
+                const res = await fetch(requestUrl, {
+                    method: 'GET',
+                    cache: 'no-store',
+                    redirect: 'follow'
+                });
+
+                if (!res.ok) {
+                    throw new Error(`HTTP ${res.status} ao consultar a planilha`);
+                }
+
+                const rawText = await res.text();
+                let data;
+                try {
+                    data = JSON.parse(rawText);
+                } catch (parseErr) {
+                    throw new Error('Resposta da API não está em formato JSON válido');
+                }
+
+                if (Array.isArray(data.comercios)) {
+                    const activeBiz = data.comercios.filter(b => {
+                        const st = (b.status || 'ativo').toLowerCase();
+                        return st === 'ativo' || st === 'convidado';
+                    });
+                    if (activeBiz.length > 0) {
+                        businesses = activeBiz;
+                        localStorage.setItem(DB_KEY, JSON.stringify(businesses));
+                    }
+                }
+
+                if (Array.isArray(data.imoveis) && data.imoveis.length > 0) {
+                    properties = data.imoveis;
+                    localStorage.setItem(PROP_DB_KEY, JSON.stringify(properties));
+                }
+
+                if (Array.isArray(data.cupons)) {
+                    coupons = data.cupons;
+                    localStorage.setItem(COUPON_DB_KEY, JSON.stringify(coupons));
+                }
+
+                updateLiveSocialProof();
+                renderDailyCoupons();
+                renderBusinesses();
+                renderProperties();
+                if (!document.getElementById('adminPanelModal').classList.contains('hidden')) {
+                    switchAdminTab(currentAdminTab);
+                }
+
+                const horaAtual = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                setAdminSyncFeedback(`Planilha sincronizada com sucesso às ${horaAtual}.`);
+                if (isManual) {
+                    console.info(`[Tem No Bairro] Sincronização concluída às ${horaAtual}.`);
+                }
+            } catch (err) {
+                console.warn('Sem conexão com a planilha no momento; exibindo cache local:', err);
+                setAdminSyncFeedback('Sem conexão com a planilha no momento; exibindo cache local.', true);
+            } finally {
+                isSyncingSheets = false;
+                if (syncBtn) {
+                    syncBtn.disabled = false;
+                    syncBtn.innerHTML = '<i class="fa-solid fa-rotate mr-1"></i> Sincronizar Planilha';
+                }
+            }
+        }
+
+        function initApp() {
+            splashTimerId = setTimeout(dismissSplashScreen, 8000);
+            try { businesses = JSON.parse(localStorage.getItem(DB_KEY)) || defaultBusinesses; } catch (e) { businesses = defaultBusinesses; }
+            try { properties = JSON.parse(localStorage.getItem(PROP_DB_KEY)) || defaultProperties; } catch (e) { properties = defaultProperties; }
+            try { coupons = JSON.parse(localStorage.getItem(COUPON_DB_KEY)) || defaultCoupons; } catch (e) { coupons = defaultCoupons; }
+            try { favorites = JSON.parse(localStorage.getItem('tem_no_bairro_favs')) || []; } catch (e) { favorites = []; }
+
+            const savedCity = localStorage.getItem(SAVED_CITY_KEY);
+            if (savedCity && ['Todas', 'Maracanaú', 'Pacatuba', 'Maranguape'].includes(savedCity)) {
+                currentCity = savedCity;
+                currentPropertyCity = savedCity;
+            }
+
+            updateFavCount();
+            updateLiveSocialProof();
+            renderDailyCoupons();
+            syncCityButtonsUI(currentCity);
+            renderBusinesses();
+            renderProperties();
+            switchServiceTab('essenciais');
+            syncWithGoogleSheets({ manual: false });
+        }
+
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initApp);
+        else initApp();
+
+        function renderServiceCard(opts) {
+            const iconBg = opts.iconBg || 'bg-navy-900 text-brand-400';
+            const borderCls = opts.borderCls || 'border-slate-200';
+            const serviceNameSafe = (opts.title || 'servico').replace(/'/g, "\\'");
+            const linksHtml = (opts.links || []).map((lnk, idx) => {
+                const btnStyle = idx === 0
+                    ? 'bg-navy-900 hover:bg-brand-500 text-white hover:text-navy-950 font-extrabold'
+                    : 'bg-slate-100 hover:bg-slate-200 text-navy-950 font-bold';
+                return `
+                    <a href="${lnk.url}" target="_blank" rel="noopener noreferrer" onclick="trackTNBEvent('clique_servico_essencial', { servico: '${serviceNameSafe}', destino: '${lnk.url}' })" class="inline-flex items-center justify-center gap-1.5 ${btnStyle} text-[11px] px-3 py-2 rounded-xl transition">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> ${lnk.label}
+                    </a>
+                `;
+            }).join('');
+
+            return `
+                <div class="bg-white border ${borderCls} rounded-2xl p-4 shadow-sm flex flex-col justify-between gap-3.5">
+                    <div class="space-y-1.5">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl ${iconBg} flex items-center justify-center text-base flex-shrink-0 shadow-sm">
+                                <i class="fa-solid ${opts.icon}"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <strong class="block text-navy-950 text-xs sm:text-sm font-extrabold leading-snug">${opts.title}</strong>
+                                <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">${opts.desc}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-1 border-t border-slate-100">
+                        ${linksHtml}
+                    </div>
+                </div>
+            `;
+        }
+
+        const serviceData = {
+            essenciais: `
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    ${renderServiceCard({
+                        icon: 'fa-car',
+                        iconBg: 'bg-sky-900 text-sky-300',
+                        borderCls: 'border-sky-200',
+                        title: 'Detran-CE',
+                        desc: 'Consulta de veículos, placas, multas, IPVA e agendamento de CNH.',
+                        links: [{ label: 'Acessar detran.ce.gov.br', url: 'https://www.detran.ce.gov.br' }]
+                    })}
+                    ${renderServiceCard({
+                        icon: 'fa-bolt',
+                        iconBg: 'bg-amber-500 text-navy-950',
+                        borderCls: 'border-amber-200',
+                        title: 'Enel Ceará (Energia)',
+                        desc: 'Segunda via de conta, falta de energia e religação.',
+                        links: [{ label: 'Acessar enel.com.br', url: 'https://www.enel.com.br' }]
+                    })}
+                    ${renderServiceCard({
+                        icon: 'fa-droplet',
+                        iconBg: 'bg-cyan-700 text-white',
+                        borderCls: 'border-cyan-200',
+                        title: 'Cagece (Água e Esgoto)',
+                        desc: 'Segunda via de fatura e comunicação de vazamentos.',
+                        links: [{ label: 'Acessar cagece.com.br', url: 'https://www.cagece.com.br' }]
+                    })}
+                    ${renderServiceCard({
+                        icon: 'fa-id-card',
+                        iconBg: 'bg-emerald-700 text-white',
+                        borderCls: 'border-emerald-200',
+                        title: 'Ceará Digital / Vapt Vupt',
+                        desc: 'Agendamento de RG (Carteira de Identidade Nacional) e serviços estaduais.',
+                        links: [{ label: 'Acessar cearadigital.ce.gov.br', url: 'https://cearadigital.ce.gov.br' }]
+                    })}
+                    ${renderServiceCard({
+                        icon: 'fa-building-columns',
+                        iconBg: 'bg-navy-900 text-brand-400',
+                        borderCls: 'border-slate-200',
+                        title: 'Receita Federal',
+                        desc: 'Consulta de situação cadastral do CPF e comprovante de CNPJ.',
+                        links: [{ label: 'Acessar gov.br/receitafederal', url: 'https://www.gov.br/receitafederal' }]
+                    })}
+                    ${renderServiceCard({
+                        icon: 'fa-heart-pulse',
+                        iconBg: 'bg-rose-600 text-white',
+                        borderCls: 'border-rose-200',
+                        title: 'SUS Digital / Meu SUS',
+                        desc: 'Cartão do SUS, vacinas e histórico de atendimento.',
+                        links: [{ label: 'Acessar meususdigital.saude.gov.br', url: 'https://meususdigital.saude.gov.br' }]
+                    })}
+                    ${renderServiceCard({
+                        icon: 'fa-scale-balanced',
+                        iconBg: 'bg-indigo-900 text-indigo-200',
+                        borderCls: 'border-indigo-200',
+                        title: 'Tribunal de Justiça (TJCE) / TRE-CE',
+                        desc: 'Consulta de título de eleitor, local de votação e certidões negativas.',
+                        links: [
+                            { label: 'TRE-CE (tre-ce.jus.br)', url: 'https://www.tre-ce.jus.br' },
+                            { label: 'TJCE (tjce.jus.br)', url: 'https://www.tjce.jus.br' }
+                        ]
+                    })}
+                </div>
+            `,
+            beneficios: `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    ${renderServiceCard({
+                        icon: 'fa-people-roof',
+                        iconBg: 'bg-emerald-700 text-white',
+                        borderCls: 'border-emerald-200',
+                        title: 'Bolsa Família & Cadastro Único',
+                        desc: 'Consulta de parcelas, calendário de pagamentos, regras do programa e orientação oficial.',
+                        links: [
+                            { label: 'Portal gov.br (Bolsa Família)', url: 'https://www.gov.br/mds/pt-br/acoes-e-programas/bolsa-familia' },
+                            { label: 'App CAIXA / Gov.br', url: 'https://www.gov.br/pt-br' }
+                        ]
+                    })}
+                    ${renderServiceCard({
+                        icon: 'fa-piggy-bank',
+                        iconBg: 'bg-navy-900 text-brand-400',
+                        borderCls: 'border-slate-200',
+                        title: 'FGTS & Saques',
+                        desc: 'Consulta de saldo, extrato, saque-aniversário e movimentações diretamente nos canais oficiais.',
+                        links: [
+                            { label: 'Portal FGTS (Caixa)', url: 'https://www.caixa.gov.br/beneficios-trabalhador/fgts' },
+                            { label: 'Portal gov.br', url: 'https://www.gov.br/pt-br' }
+                        ]
+                    })}
+                </div>
+            `,
+            emergencia: `
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <a href="tel:190" class="bg-white border border-rose-200 hover:border-rose-400 p-4 rounded-2xl flex items-center gap-3.5 transition">
+                        <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center font-extrabold"><i class="fa-solid fa-shield"></i></div>
+                        <div><strong class="block text-navy-950 text-xs">Polícia Militar</strong><span class="text-rose-700 font-black text-base">190</span></div>
+                    </a>
+                    <a href="tel:192" class="bg-white border border-emerald-200 hover:border-emerald-400 p-4 rounded-2xl flex items-center gap-3.5 transition">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-extrabold"><i class="fa-solid fa-truck-medical"></i></div>
+                        <div><strong class="block text-navy-950 text-xs">SAMU</strong><span class="text-emerald-700 font-black text-base">192</span></div>
+                    </a>
+                    <a href="tel:193" class="bg-white border border-brand-200 hover:border-brand-400 p-4 rounded-2xl flex items-center gap-3.5 transition">
+                        <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center font-extrabold"><i class="fa-solid fa-fire-extinguisher"></i></div>
+                        <div><strong class="block text-navy-950 text-xs">Bombeiros</strong><span class="text-brand-700 font-black text-base">193</span></div>
+                    </a>
+                    <a href="tel:199" class="bg-white border border-navy-900/20 hover:border-navy-900/40 p-4 rounded-2xl flex items-center gap-3.5 transition">
+                        <div class="w-10 h-10 rounded-xl bg-slate-200 text-navy-900 flex items-center justify-center font-extrabold"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                        <div><strong class="block text-navy-950 text-xs">Defesa Civil</strong><span class="text-navy-900 font-black text-base">199</span></div>
+                    </a>
+                </div>
+            `,
+            maracanau: `<div class="bg-white border border-slate-200 p-4 rounded-2xl"><strong class="text-navy-950">Prefeitura de Maracanaú</strong><p class="text-slate-500 text-xs mt-1">Av. II, 150 - Jereissati I • Tel: (85) 3718-6840</p></div>`,
+            pacatuba: `<div class="bg-white border border-slate-200 p-4 rounded-2xl"><strong class="text-navy-950">Prefeitura de Pacatuba</strong><p class="text-slate-500 text-xs mt-1">Rua Major Crisanto, 180 - Centro • Tel: (85) 93618-2138</p></div>`,
+            maranguape: `<div class="bg-white border border-slate-200 p-4 rounded-2xl"><strong class="text-navy-950">Prefeitura de Maranguape</strong><p class="text-slate-500 text-xs mt-1">Rua Dr. João Bezerra, 139 - Preguiça • Tel: (85) 3369-9230</p></div>`
+        };
+
+        function switchServiceTab(tabKey) {
+            trackTNBEvent('trocar_aba_utilidade', { aba: tabKey });
+            document.querySelectorAll('.service-tab-btn').forEach(btn => {
+                btn.className = 'service-tab-btn px-4 py-2.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 transition flex items-center gap-1.5 cursor-pointer';
+            });
+            const activeBtn = document.getElementById('tabBtn-' + tabKey);
+            if (activeBtn) {
+                activeBtn.className = 'service-tab-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-navy-900 text-white shadow transition flex items-center gap-1.5 cursor-pointer';
+            }
+            const contentEl = document.getElementById('serviceTabContent');
+            if (contentEl) {
+                contentEl.innerHTML = serviceData[tabKey] || serviceData.essenciais;
+            }
+        }
+
+        function toggleFavorite(id, event) {
+            event.stopPropagation();
+            const idx = favorites.indexOf(id);
+            if (idx > -1) favorites.splice(idx, 1);
+            else favorites.push(id);
+            localStorage.setItem('tem_no_bairro_favs', JSON.stringify(favorites));
+            updateFavCount();
+            renderBusinesses();
+        }
+        function updateFavCount() { const el = document.getElementById('favCount'); if (el) el.textContent = favorites.length; }
+        function toggleFavoritesTab() {
+            showOnlyFavorites = !showOnlyFavorites;
+            const btn = document.getElementById('favTabBtn');
+            if (btn) {
+                btn.className = showOnlyFavorites
+                    ? 'bg-rose-600 text-white border border-rose-600 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer shadow'
+                    : 'bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer';
+            }
+            renderBusinesses();
+        }
+
+        function toggleOpenNowFilter() {
+            showOnlyOpenNow = !showOnlyOpenNow;
+            const btn = document.getElementById('openNowBtn');
+            if (btn) {
+                btn.className = showOnlyOpenNow
+                    ? 'bg-emerald-600 text-white border border-emerald-600 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer shadow'
+                    : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer';
+            }
+            renderBusinesses();
+        }
+
+        function syncCityButtonsUI(cityName) {
+            document.querySelectorAll('.city-btn').forEach(btn => {
+                btn.className = btn.id === 'cityBtn-' + cityName
+                    ? 'city-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-navy-900 text-white shadow-sm transition cursor-pointer'
+                    : 'city-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer';
+            });
+            document.querySelectorAll('.top-city-btn').forEach(btn => {
+                btn.className = btn.id === 'topCityBtn-' + cityName
+                    ? 'top-city-btn px-3 py-1 rounded-full text-[11px] font-extrabold bg-brand-500 text-navy-950 shadow-sm transition cursor-pointer whitespace-nowrap'
+                    : 'top-city-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-white/10 hover:bg-white/20 text-white transition cursor-pointer whitespace-nowrap';
+            });
+            document.querySelectorAll('.prop-city-btn').forEach(btn => {
+                btn.className = btn.id === 'propCityBtn-' + cityName
+                    ? 'prop-city-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-900 text-white shadow-sm transition cursor-pointer'
+                    : 'prop-city-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 transition cursor-pointer';
+            });
+        }
+
+        function selectCity(cityName) {
+            currentCity = cityName;
+            currentPropertyCity = cityName;
+            trackTNBEvent('selecionar_cidade', { cidade: cityName });
+            try { localStorage.setItem(SAVED_CITY_KEY, cityName); } catch (e) {}
+            syncCityButtonsUI(cityName);
+            renderBusinesses();
+            renderProperties();
+        }
+
+        function selectCategory(categoryName) {
+            currentCategory = categoryName;
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.className = btn.textContent.includes(categoryName)
+                    ? 'category-btn active bg-navy-900 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap shadow-sm transition cursor-pointer'
+                    : 'category-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer';
+            });
+            renderBusinesses();
+        }
+
+        function getPartnerAvatarHtml(name) {
+            const initials = name.split(' ').filter(w => w.length > 2 || name.split(' ').length === 1).slice(0, 2).map(w => w[0].toUpperCase()).join('') || name.substring(0, 2).toUpperCase();
+            return `<div class="w-14 h-14 rounded-2xl bg-navy-900 text-brand-500 border-4 border-white shadow-lg flex items-center justify-center font-extrabold text-base flex-shrink-0">${initials}</div>`;
+        }
+
+        function renderBusinesses() {
+            const grid = document.getElementById('businessGrid');
+            const emptyState = document.getElementById('emptyState');
+            const searchVal = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
+            const clearBtn = document.getElementById('clearSearch');
+            if (clearBtn) searchVal.length > 0 ? clearBtn.classList.remove('hidden') : clearBtn.classList.add('hidden');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            const filtered = businesses.filter(item => {
+                if (showOnlyFavorites && !favorites.includes(item.id)) return false;
+                if (showOnlyOpenNow) {
+                    const st = getBusinessOpenStatus(item.hours);
+                    if (st.isOpen !== true) return false;
+                }
+                if (currentCategory === 'Fundadores' && !item.isFounder) return false;
+                if (currentCategory !== 'Todos' && currentCategory !== 'Fundadores' && (item.category || '').toLowerCase() !== currentCategory.toLowerCase()) return false;
+                if (currentCity !== 'Todas' && !(item.address || '').toLowerCase().includes(currentCity.toLowerCase())) return false;
+                return (item.name || '').toLowerCase().includes(searchVal) || (item.description || '').toLowerCase().includes(searchVal) || (item.address || '').toLowerCase().includes(searchVal);
+            });
+
+            document.getElementById('resultsCount').textContent = `Mostrando ${filtered.length} ${filtered.length === 1 ? 'comércio' : 'comércios'}${currentCity !== 'Todas' ? ' em ' + currentCity : ''}`;
+            if (filtered.length === 0) { grid.classList.add('hidden'); emptyState.classList.remove('hidden'); return; }
+            grid.classList.remove('hidden'); emptyState.classList.add('hidden');
+
+            filtered.forEach(item => {
+                const waUrl = buildWhatsAppUrl(item.phone, 'Olá, vi o seu anúncio no app TEM NO BAIRRO!');
+                const shareUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(`Olha esse comércio que encontrei no *TEM NO BAIRRO*: *${item.name}* (${item.address}) - Acesse: https://temnobairro.app.br`)}`;
+                const mapsHref = buildMapsUrl(item.mapsUrl, `${item.name} ${item.address}`);
+                const imgList = item.images && item.images.length ? item.images : ['https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?w=500&auto=format&fit=crop&q=80'];
+                const insta = formatInstagram(item.social);
+                const isFav = favorites.includes(item.id);
+                const openStatus = getBusinessOpenStatus(item.hours);
+                const activePromo = getBusinessActivePromo(item);
+                const safeName = (item.name || '').replace(/'/g, "\\'");
+                const safeCat = (item.category || '').replace(/'/g, "\\'");
+
+                const statusBadgeHtml = openStatus.isOpen === true
+                    ? `<span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>${openStatus.label}</span>`
+                    : openStatus.isOpen === false
+                        ? `<span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-600 bg-slate-100 border border-slate-200 px-2.5 py-0.5 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>${openStatus.label}</span>`
+                        : `<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full"><i class="fa-regular fa-clock text-navy-700"></i>${openStatus.label}</span>`;
+
+                grid.innerHTML += `
+                    <article class="bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl transition flex flex-col overflow-hidden group">
+                        <div class="relative h-52 w-full bg-slate-100 overflow-hidden cursor-pointer" onclick="openDetailModal('${item.id}')">
+                            <img src="${imgList[0]}" alt="${item.name}" class="parceiro-capa">
+                            ${activePromo ? `<span class="absolute top-3.5 left-3.5 bg-brand-500 text-navy-950 text-[10px] font-black uppercase px-2.5 py-1 rounded-full shadow"><i class="fa-solid fa-ticket mr-1"></i>Cupom Ativo</span>` : ''}
+                            ${imgList.length > 1 ? `<span class="absolute bottom-3 right-3 bg-navy-950/80 text-white text-[10px] font-bold px-2.5 py-1 rounded-full"><i class="fa-regular fa-images mr-1"></i>+${imgList.length - 1} fotos</span>` : ''}
+                            <div class="absolute top-3.5 right-3.5 flex items-center gap-1.5">
+                                <a href="${shareUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" title="Compartilhar no WhatsApp" class="w-9 h-9 rounded-full bg-navy-950/75 hover:bg-emerald-600 text-white flex items-center justify-center transition">
+                                    <i class="fa-solid fa-share-nodes text-xs"></i>
+                                </a>
+                                <button type="button" onclick="toggleFavorite('${item.id}', event)" title="Favoritar" class="w-9 h-9 rounded-full bg-navy-950/75 text-white flex items-center justify-center cursor-pointer">
+                                    <i class="${isFav ? 'fa-solid fa-heart text-rose-500' : 'fa-regular fa-heart'} text-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="p-6 pt-0 flex-grow flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-end justify-between gap-3 -mt-7 mb-3 relative z-10">
+                                    ${getPartnerAvatarHtml(item.name)}
+                                    <span class="bg-brand-50 text-brand-800 border border-brand-200 text-[11px] font-extrabold px-3 py-1 rounded-full">${item.category}</span>
+                                </div>
+                                <div class="flex items-center gap-1.5 flex-wrap">
+                                    <h3 onclick="openDetailModal('${item.id}')" class="text-lg font-extrabold text-navy-950 cursor-pointer">${item.name}</h3>
+                                    ${item.isFounder ? `<i class="fa-solid fa-circle-check text-sky-500 text-sm" title="Parceiro Verificado Tem No Bairro"></i>` : ''}
+                                </div>
+                                <div class="flex items-center flex-wrap gap-1.5 mt-2">
+                                    ${statusBadgeHtml}
+                                    ${insta ? `<a href="${insta.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-bold text-pink-600 bg-pink-50 border border-pink-200 px-2.5 py-0.5 rounded-full"><i class="fa-brands fa-instagram"></i> ${insta.handle}</a>` : ''}
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-600 mt-2.5 line-clamp-2">${item.description}</p>
+                            </div>
+                            <div class="mt-5 pt-4 border-t border-slate-100 space-y-3">
+                                <div class="text-xs text-slate-600 flex items-start gap-2">
+                                    <i class="fa-solid fa-location-dot text-brand-500 mt-0.5"></i>
+                                    <span class="font-semibold text-navy-950">${item.address}</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <a href="${mapsHref}" target="_blank" rel="noopener noreferrer" class="bg-slate-100 hover:bg-slate-200 text-navy-950 font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 transition">
+                                        <i class="fa-solid fa-map-location-dot text-brand-600"></i> Como Chegar
+                                    </a>
+                                    <button type="button" onclick="openDetailModal('${item.id}')" class="bg-slate-100 hover:bg-slate-200 text-navy-950 font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
+                                        <i class="fa-regular fa-images text-navy-700"></i> Ver Fotos
+                                    </button>
+                                </div>
+                                <a href="${waUrl}" target="_blank" rel="noopener noreferrer" onclick="trackTNBEvent('clique_whatsapp_comercio', { comercio: '${safeName}', categoria: '${safeCat}' })" class="w-full bg-navy-900 hover:bg-brand-500 text-white hover:text-navy-950 font-extrabold py-3 px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                                    <i class="fa-brands fa-whatsapp text-base"></i> Chamar no WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            });
+        }
+
+        function selectPropertyType(type) {
+            currentPropertyType = type;
+            document.querySelectorAll('.prop-type-btn').forEach(btn => {
+                btn.className = btn.id === 'propTypeBtn-' + type
+                    ? 'prop-type-btn px-4 py-2 rounded-xl text-xs font-bold bg-navy-900 text-white shadow-sm transition cursor-pointer'
+                    : 'prop-type-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 transition cursor-pointer';
+            });
+            renderProperties();
+        }
+
+        function selectPropertyCity(city) {
+            selectCity(city);
+        }
+
+        function resetPropertyFilters() {
+            selectPropertyType('Todos');
+            selectCity('Todas');
+        }
+
+        function renderProperties() {
+            const grid = document.getElementById('propertiesGrid');
+            const emptyState = document.getElementById('propertiesEmptyState');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            const filtered = properties.filter(item => {
+                if ((item.status || 'disponivel').toLowerCase() !== 'disponivel') return false;
+                if (currentPropertyType !== 'Todos' && (item.type || '').toLowerCase() !== currentPropertyType.toLowerCase()) return false;
+                if (currentPropertyCity !== 'Todas' && !(item.address || '').toLowerCase().includes(currentPropertyCity.toLowerCase())) return false;
+                return true;
+            });
+
+            document.getElementById('propertiesResultsCount').textContent = `Mostrando ${filtered.length} ${filtered.length === 1 ? 'imóvel/espaço disponível' : 'imóveis/espaços disponíveis'}${currentPropertyCity !== 'Todas' ? ' em ' + currentPropertyCity : ''}`;
+            if (filtered.length === 0) { grid.classList.add('hidden'); emptyState.classList.remove('hidden'); return; }
+            grid.classList.remove('hidden'); emptyState.classList.add('hidden');
+
+            filtered.forEach(item => {
+                const waUrl = buildWhatsAppUrl(item.phone, `Olá! Vi o anúncio "${item.title}" no app TEM NO BAIRRO e gostaria de mais informações.`);
+                const shareUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(`Veja este imóvel/espaço no *TEM NO BAIRRO*: *${item.title}* (${item.type}) - ${item.address} - https://temnobairro.app.br`)}`;
+                const mapsHref = buildMapsUrl(item.mapsUrl, item.address);
+                const imgList = item.images && item.images.length ? item.images : ['https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&auto=format&fit=crop&q=80'];
+                const safeTitle = (item.title || '').replace(/'/g, "\\'");
+                const safeType = (item.type || '').replace(/'/g, "\\'");
+                grid.innerHTML += `
+                    <article class="bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl transition flex flex-col overflow-hidden group">
+                        <div class="relative h-52 w-full bg-slate-100 overflow-hidden cursor-pointer" onclick="openPropertyDetailModal('${item.id}')">
+                            <img src="${imgList[0]}" alt="${item.title}" class="parceiro-capa">
+                            <span class="absolute top-3.5 left-3.5 bg-brand-500 text-navy-950 text-[11px] font-extrabold px-3 py-1 rounded-full uppercase shadow">${item.type}</span>
+                            <div class="absolute top-3.5 right-3.5 flex items-center gap-1.5">
+                                <span class="bg-emerald-600 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow">Direto c/ Dono</span>
+                                <a href="${shareUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" title="Compartilhar no WhatsApp" class="w-8 h-8 rounded-full bg-navy-950/75 hover:bg-emerald-600 text-white flex items-center justify-center transition">
+                                    <i class="fa-solid fa-share-nodes text-xs"></i>
+                                </a>
+                            </div>
+                            ${imgList.length > 1 ? `<span class="absolute bottom-3 right-3 bg-navy-950/80 text-white text-[10px] font-bold px-2.5 py-1 rounded-full"><i class="fa-regular fa-images mr-1"></i>+${imgList.length - 1} fotos</span>` : ''}
+                        </div>
+                        <div class="p-6 pt-0 flex-grow flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-end justify-between gap-3 -mt-7 mb-3.5 relative z-10">
+                                    <div class="w-14 h-14 rounded-2xl bg-navy-900 text-brand-500 border-4 border-white shadow-lg flex items-center justify-center text-lg flex-shrink-0">
+                                        <i class="fa-solid fa-house-flag"></i>
+                                    </div>
+                                    <span class="bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-extrabold px-3 py-1 rounded-full">${item.category || 'Imóvel / Espaço'}</span>
+                                </div>
+                                <div class="text-sm font-black text-brand-600 mb-1">${item.price}</div>
+                                <h3 onclick="openPropertyDetailModal('${item.id}')" class="text-lg font-extrabold text-navy-950 cursor-pointer">${item.title}</h3>
+                                ${item.features ? `<p class="text-[11px] font-bold text-navy-800 bg-slate-100 px-2.5 py-1 rounded-lg inline-block mt-2">${item.features}</p>` : ''}
+                                <p class="text-xs sm:text-sm text-slate-600 mt-2 line-clamp-2">${item.description}</p>
+                            </div>
+                            <div class="mt-5 pt-4 border-t border-slate-100 space-y-3">
+                                <div class="text-xs text-slate-600 flex items-start gap-2">
+                                    <i class="fa-solid fa-location-dot text-brand-500 mt-0.5"></i>
+                                    <span class="font-semibold text-navy-950">${item.address}</span>
+                                </div>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <a href="${mapsHref}" target="_blank" rel="noopener noreferrer" class="bg-slate-100 hover:bg-slate-200 text-navy-950 font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 transition">
+                                        <i class="fa-solid fa-map-location-dot text-brand-600"></i> Como Chegar
+                                    </a>
+                                    <button type="button" onclick="openPropertyDetailModal('${item.id}')" class="bg-slate-100 hover:bg-slate-200 text-navy-950 font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
+                                        <i class="fa-regular fa-images text-navy-700"></i> Ver Fotos
+                                    </button>
+                                </div>
+                                <a href="${waUrl}" target="_blank" rel="noopener noreferrer" onclick="trackTNBEvent('contato_imovel_grupo_b', { titulo: '${safeTitle}', finalidade: '${safeType}' })" class="w-full bg-navy-900 hover:bg-brand-500 text-white hover:text-navy-950 font-extrabold py-3 px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                                    <i class="fa-brands fa-whatsapp text-base"></i> Chamar no WhatsApp
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            });
+        }
+
+        function openDetailModal(id) {
+            const item = businesses.find(b => b.id === id);
+            if (!item) return;
+            trackTNBEvent('abrir_detalhe_comercio', { comercio: item.name, categoria: item.category });
+            currentActiveImages = item.images && item.images.length ? item.images : ['https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?w=500&auto=format&fit=crop&q=80'];
+            currentImageIndex = 0;
+            updateCarouselImage();
+            const nav = document.getElementById('carouselNav');
+            const counter = document.getElementById('detailPhotoCounter');
+            if (currentActiveImages.length > 1) {
+                nav.classList.remove('hidden');
+                counter.classList.remove('hidden');
+                counter.textContent = `1 / ${currentActiveImages.length}`;
+            } else {
+                nav.classList.add('hidden');
+                counter.classList.add('hidden');
+            }
+            document.getElementById('detailName').textContent = item.name;
+            document.getElementById('detailCategoryBadge').textContent = item.category;
+            document.getElementById('detailDescription').textContent = item.description;
+            document.getElementById('detailAddress').textContent = item.address;
+            document.getElementById('detailHours').textContent = item.hours || 'Consulte horário';
+
+            const instaEl = document.getElementById('detailInstagram');
+            const insta = formatInstagram(item.social);
+            if (insta && instaEl) {
+                instaEl.href = insta.url;
+                document.getElementById('detailInstagramHandle').textContent = insta.handle;
+                instaEl.classList.remove('hidden');
+            } else if (instaEl) {
+                instaEl.classList.add('hidden');
+            }
+
+            const activePromo = getBusinessActivePromo(item);
+            const promoBox = document.getElementById('detailPromoBox');
+            if (activePromo) {
+                document.getElementById('detailPromoText').textContent = activePromo;
+                promoBox.classList.remove('hidden');
+            } else {
+                promoBox.classList.add('hidden');
+            }
+
+            const openStatus = getBusinessOpenStatus(item.hours);
+            const statusBadge = document.getElementById('detailStatusBadge');
+            statusBadge.innerHTML = openStatus.isOpen === true
+                ? `<span class="text-[11px] font-extrabold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full">${openStatus.label}</span>`
+                : `<span class="text-[11px] font-bold text-slate-600 bg-slate-200 px-2.5 py-1 rounded-full">${openStatus.label}</span>`;
+
+            document.getElementById('detailWhatsApp').href = buildWhatsAppUrl(item.phone, 'Olá, vi o seu anúncio no app TEM NO BAIRRO!');
+            document.getElementById('detailWhatsApp').onclick = () => trackTNBEvent('clique_whatsapp_comercio', { comercio: item.name, categoria: item.category, origem: 'modal' });
+            document.getElementById('detailCouponWa').href = buildWhatsAppUrl(item.phone, activePromo ? `Olá! Vi a oferta "${activePromo}" do *${item.name}* no TEM NO BAIRRO e quero resgatar!` : `Olá! Vi o *${item.name}* no TEM NO BAIRRO!`);
+            document.getElementById('detailCouponWa').onclick = () => trackTNBEvent('resgate_cupom', { comercio: item.name, oferta: activePromo || 'padrao' });
+            document.getElementById('detailShareWa').href = `https://api.whatsapp.com/send?text=${encodeURIComponent(`Confira *${item.name}* no TEM NO BAIRRO: ${item.address} - https://temnobairro.app.br`)}`;
+            document.getElementById('detailMaps').href = buildMapsUrl(item.mapsUrl, `${item.name} ${item.address}`);
+            document.getElementById('detailModal').classList.remove('hidden');
+        }
+        function closeDetailModal() { document.getElementById('detailModal').classList.add('hidden'); }
+        function updateCarouselImage() {
+            document.getElementById('detailImage').src = currentActiveImages[currentImageIndex];
+            const counter = document.getElementById('detailPhotoCounter');
+            if (counter) counter.textContent = `${currentImageIndex + 1} / ${currentActiveImages.length}`;
+        }
+        function nextImage() { currentImageIndex = (currentImageIndex + 1) % currentActiveImages.length; updateCarouselImage(); }
+        function prevImage() { currentImageIndex = (currentImageIndex - 1 + currentActiveImages.length) % currentActiveImages.length; updateCarouselImage(); }
+
+        function openPropertyDetailModal(id) {
+            const item = properties.find(p => p.id === id);
+            if (!item) return;
+            trackTNBEvent('abrir_detalhe_imovel', { titulo: item.title, finalidade: item.type });
+            currentActivePropImages = item.images && item.images.length ? item.images : ['https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&auto=format&fit=crop&q=80'];
+            currentPropImageIndex = 0;
+            updatePropCarouselImage();
+            const nav = document.getElementById('propCarouselNav');
+            const counter = document.getElementById('propDetailPhotoCounter');
+            if (currentActivePropImages.length > 1) {
+                nav.classList.remove('hidden');
+                counter.classList.remove('hidden');
+                counter.textContent = `1 / ${currentActivePropImages.length}`;
+            } else {
+                nav.classList.add('hidden');
+                counter.classList.add('hidden');
+            }
+            document.getElementById('propDetailTypeBadge').textContent = item.type;
+            document.getElementById('propDetailPrice').textContent = item.price;
+            document.getElementById('propDetailTitle').textContent = item.title;
+            document.getElementById('propDetailDescription').textContent = item.description;
+            document.getElementById('propDetailAddress').textContent = item.address;
+            document.getElementById('propDetailOwner').textContent = item.owner || 'Proprietário';
+            document.getElementById('propDetailFeatures').textContent = item.features || 'Direto com o proprietário';
+            document.getElementById('propDetailWhatsApp').href = buildWhatsAppUrl(item.phone, `Olá! Vi o anúncio "${item.title}" no app TEM NO BAIRRO.`);
+            document.getElementById('propDetailWhatsApp').onclick = () => trackTNBEvent('contato_imovel_grupo_b', { titulo: item.title, finalidade: item.type, origem: 'modal' });
+            document.getElementById('propDetailShareWa').href = `https://api.whatsapp.com/send?text=${encodeURIComponent(`Veja este espaço no TEM NO BAIRRO: *${item.title}* (${item.type}) - ${item.address} - https://temnobairro.app.br`)}`;
+            document.getElementById('propDetailMaps').href = buildMapsUrl(item.mapsUrl, item.address);
+            document.getElementById('propertyDetailModal').classList.remove('hidden');
+        }
+        function closePropertyDetailModal() { document.getElementById('propertyDetailModal').classList.add('hidden'); }
+        function updatePropCarouselImage() {
+            document.getElementById('propDetailImage').src = currentActivePropImages[currentPropImageIndex];
+            const counter = document.getElementById('propDetailPhotoCounter');
+            if (counter) counter.textContent = `${currentPropImageIndex + 1} / ${currentActivePropImages.length}`;
+        }
+        function nextPropImage() { currentPropImageIndex = (currentPropImageIndex + 1) % currentActivePropImages.length; updatePropCarouselImage(); }
+        function prevPropImage() { currentPropImageIndex = (currentPropImageIndex - 1 + currentActivePropImages.length) % currentActivePropImages.length; updatePropCarouselImage(); }
+
+        function openAdminLoginModal() { document.getElementById('adminLoginModal').classList.remove('hidden'); }
+        function closeAdminLoginModal() { document.getElementById('adminLoginModal').classList.add('hidden'); }
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            if (document.getElementById('adminPassword').value === 'admin123') { closeAdminLoginModal(); openAdminPanel(); }
+            else alert('Senha incorreta!');
+        }
+        function openAdminPanel() { switchAdminTab(currentAdminTab); document.getElementById('adminPanelModal').classList.remove('hidden'); }
+        function closeAdminPanel() {
+            document.getElementById('adminPanelModal').classList.add('hidden');
+            updateLiveSocialProof();
+            renderDailyCoupons();
+            renderBusinesses();
+            renderProperties();
+        }
+
+        function switchAdminTab(tab) {
+            currentAdminTab = tab;
+            document.getElementById('adminBusTabCount').textContent = businesses.length;
+            document.getElementById('adminPropTabCount').textContent = properties.length;
+            document.getElementById('adminCouponTabCount').textContent = coupons.length;
+
+            const busTabBtn = document.getElementById('adminTab-businesses');
+            const propTabBtn = document.getElementById('adminTab-properties');
+            const coupTabBtn = document.getElementById('adminTab-coupons');
+            const busSec = document.getElementById('adminBusinessesSection');
+            const propSec = document.getElementById('adminPropertiesSection');
+            const coupSec = document.getElementById('adminCouponsSection');
+            const addBtn = document.getElementById('adminAddActionBtn');
+
+            busTabBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 cursor-pointer';
+            propTabBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 cursor-pointer';
+            coupTabBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 cursor-pointer';
+            busSec.classList.add('hidden');
+            propSec.classList.add('hidden');
+            coupSec.classList.add('hidden');
+
+            if (tab === 'businesses') {
+                busTabBtn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold bg-navy-900 text-white cursor-pointer';
+                busSec.classList.remove('hidden');
+                addBtn.innerHTML = '<i class="fa-solid fa-plus"></i> Adicionar Novo Lojista';
+                addBtn.onclick = openAddBusinessModal;
+                document.getElementById('adminTotalCount').textContent = businesses.length;
+                renderAdminTable();
+            } else if (tab === 'properties') {
+                propTabBtn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold bg-navy-900 text-white cursor-pointer';
+                propSec.classList.remove('hidden');
+                addBtn.innerHTML = '<i class="fa-solid fa-plus"></i> Adicionar Novo Imóvel / Espaço';
+                addBtn.onclick = openAddPropertyModal;
+                document.getElementById('adminTotalCount').textContent = properties.length;
+                renderAdminPropertiesTable();
+            } else {
+                coupTabBtn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold bg-navy-900 text-white cursor-pointer';
+                coupSec.classList.remove('hidden');
+                addBtn.innerHTML = '<i class="fa-solid fa-ticket"></i> Novo Cupom / Promoção';
+                addBtn.onclick = openAddCouponModal;
+                document.getElementById('adminTotalCount').textContent = coupons.length;
+                renderAdminCouponsTable();
+            }
+        }
+
+        function renderAdminTable() {
+            const tbody = document.getElementById('adminTableBody');
+            tbody.innerHTML = '';
+            businesses.forEach((item, index) => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td class="p-3 font-bold text-navy-950">${item.name}</td>
+                        <td class="p-3">${item.category || 'Comércio e Serviços'}</td>
+                        <td class="p-3">${item.phone}</td>
+                        <td class="p-3 text-center">${item.status || 'ativo'}</td>
+                        <td class="p-3 text-right space-x-1">
+                            <button type="button" onclick="openEditModal(${index})" class="bg-blue-50 text-navy-900 p-2 rounded-lg cursor-pointer" title="Editar"><i class="fa-solid fa-pen"></i></button>
+                            <button type="button" onclick="deleteBusiness(${index})" class="bg-red-50 text-red-600 p-2 rounded-lg cursor-pointer" title="Excluir"><i class="fa-solid fa-trash-can"></i></button>
+                        </td>
+                    </tr>`;
+            });
+        }
+
+        function renderAdminPropertiesTable() {
+            const tbody = document.getElementById('adminPropertiesTableBody');
+            tbody.innerHTML = '';
+            properties.forEach((item, index) => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td class="p-3 font-bold text-navy-950">${item.title}<span class="block text-[10px] text-slate-500 font-normal">${item.category || 'Imóvel'}</span></td>
+                        <td class="p-3"><span class="font-bold text-brand-700">${item.type}</span><span class="block">${item.price}</span></td>
+                        <td class="p-3 max-w-[180px] truncate" title="${item.address}">${item.address}</td>
+                        <td class="p-3">${item.owner || 'Proprietário'}<span class="block text-slate-500">${item.phone}</span></td>
+                        <td class="p-3 text-center">
+                            <span class="px-2 py-1 rounded-full text-[10px] font-bold ${(item.status || 'disponivel').toLowerCase() === 'disponivel' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-700'}">
+                                ${(item.status || 'disponivel').toLowerCase() === 'disponivel' ? 'Disponível' : 'Encerrado'}
+                            </span>
+                        </td>
+                        <td class="p-3 text-right space-x-1 whitespace-nowrap">
+                            <button type="button" onclick="openEditPropertyModal(${index})" class="bg-blue-50 text-navy-900 p-2 rounded-lg cursor-pointer" title="Editar"><i class="fa-solid fa-pen"></i></button>
+                            <button type="button" onclick="deleteProperty(${index})" class="bg-red-50 text-red-600 p-2 rounded-lg cursor-pointer" title="Excluir"><i class="fa-solid fa-trash-can"></i></button>
+                        </td>
+                    </tr>`;
+            });
+        }
+
+        function renderAdminCouponsTable() {
+            const tbody = document.getElementById('adminCouponsTableBody');
+            tbody.innerHTML = '';
+            coupons.forEach((item, index) => {
+                const isActive = (item.status || 'ativa').toLowerCase() === 'ativa';
+                tbody.innerHTML += `
+                    <tr>
+                        <td class="p-3 font-bold text-navy-950">${item.businessName}<span class="block text-[10px] text-slate-500 font-normal">${item.phone || ''}</span></td>
+                        <td class="p-3 font-semibold text-brand-800">${item.title}</td>
+                        <td class="p-3">
+                            ${item.code ? `<span class="font-black bg-navy-950 text-brand-400 px-2 py-0.5 rounded text-[10px]">${item.code}</span>` : '<span class="text-slate-400">—</span>'}
+                            ${item.validity ? `<span class="block text-[10px] text-slate-500 mt-0.5">${item.validity}</span>` : ''}
+                        </td>
+                        <td class="p-3 text-center">
+                            <button type="button" onclick="toggleCouponStatus(${index})" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold cursor-pointer ${isActive ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-700'}" title="Clique para alternar status">
+                                ${isActive ? 'Ativa' : 'Pausada'}
+                            </button>
+                        </td>
+                        <td class="p-3 text-right space-x-1 whitespace-nowrap">
+                            <button type="button" onclick="openEditCouponModal(${index})" class="bg-blue-50 text-navy-900 p-2 rounded-lg cursor-pointer" title="Editar"><i class="fa-solid fa-pen"></i></button>
+                            <button type="button" onclick="deleteCoupon(${index})" class="bg-red-50 text-red-600 p-2 rounded-lg cursor-pointer" title="Excluir"><i class="fa-solid fa-trash-can"></i></button>
+                        </td>
+                    </tr>`;
+            });
+        }
+
+        function populateCouponBusinessSelect(selectedId) {
+            const sel = document.getElementById('editCouponBusinessId');
+            if (!sel) return;
+            sel.innerHTML = '<option value="">-- Selecionar lojista cadastrado --</option>';
+            businesses.forEach(b => {
+                const opt = document.createElement('option');
+                opt.value = b.id;
+                opt.textContent = b.name;
+                if (selectedId && selectedId === b.id) opt.selected = true;
+                sel.appendChild(opt);
+            });
+        }
+
+        function syncCouponBusinessFields() {
+            const sel = document.getElementById('editCouponBusinessId');
+            if (!sel || !sel.value) return;
+            const biz = businesses.find(b => b.id === sel.value);
+            if (biz) {
+                document.getElementById('editCouponBusinessName').value = biz.name;
+                document.getElementById('editCouponPhone').value = biz.phone || '';
+            }
+        }
+
+        function openAddCouponModal() {
+            document.getElementById('couponModalTitle').textContent = 'Novo Cupom / Promoção';
+            document.getElementById('editCouponForm').reset();
+            document.getElementById('editCouponIndex').value = '-1';
+            document.getElementById('editCouponStatus').value = 'ativa';
+            populateCouponBusinessSelect('');
+            document.getElementById('adminPanelModal').classList.add('hidden');
+            document.getElementById('editCouponModal').classList.remove('hidden');
+        }
+
+        function openEditCouponModal(index) {
+            const item = coupons[index];
+            document.getElementById('couponModalTitle').textContent = 'Editar Cupom / Promoção';
+            document.getElementById('editCouponIndex').value = index;
+            populateCouponBusinessSelect(item.businessId || '');
+            document.getElementById('editCouponBusinessName').value = item.businessName || '';
+            document.getElementById('editCouponPhone').value = item.phone || '';
+            document.getElementById('editCouponTitle').value = item.title || '';
+            document.getElementById('editCouponCode').value = item.code || '';
+            document.getElementById('editCouponStatus').value = item.status || 'ativa';
+            document.getElementById('editCouponValidity').value = item.validity || '';
+            document.getElementById('adminPanelModal').classList.add('hidden');
+            document.getElementById('editCouponModal').classList.remove('hidden');
+        }
+
+        function closeEditCouponModal() {
+            document.getElementById('editCouponModal').classList.add('hidden');
+            openAdminPanel();
+        }
+
+        function handleEditCouponSubmit(e) {
+            e.preventDefault();
+            const index = parseInt(document.getElementById('editCouponIndex').value);
+            const data = {
+                id: index === -1 ? 'cupom-' + Date.now() : coupons[index].id,
+                businessId: document.getElementById('editCouponBusinessId').value,
+                businessName: document.getElementById('editCouponBusinessName').value.trim(),
+                phone: document.getElementById('editCouponPhone').value.replace(/\D/g, ''),
+                title: document.getElementById('editCouponTitle').value.trim(),
+                code: document.getElementById('editCouponCode').value.trim().toUpperCase(),
+                status: document.getElementById('editCouponStatus').value,
+                validity: document.getElementById('editCouponValidity').value.trim()
+            };
+            if (index === -1) coupons.unshift(data); else coupons[index] = data;
+            localStorage.setItem(COUPON_DB_KEY, JSON.stringify(coupons));
+            pushToGoogleSheets('cupons', 'upsert', data);
+            closeEditCouponModal();
+            renderDailyCoupons();
+            renderBusinesses();
+        }
+
+        function toggleCouponStatus(index) {
+            const cur = (coupons[index].status || 'ativa').toLowerCase();
+            coupons[index].status = cur === 'ativa' ? 'pausada' : 'ativa';
+            localStorage.setItem(COUPON_DB_KEY, JSON.stringify(coupons));
+            pushToGoogleSheets('cupons', 'upsert', coupons[index]);
+            switchAdminTab('coupons');
+            renderDailyCoupons();
+            renderBusinesses();
+        }
+
+        function deleteCoupon(index) {
+            if (!confirm('Deseja realmente excluir este cupom/promoção?')) return;
+            const removed = coupons[index];
+            coupons.splice(index, 1);
+            localStorage.setItem(COUPON_DB_KEY, JSON.stringify(coupons));
+            if (removed && removed.id) pushToGoogleSheets('cupons', 'delete', { id: removed.id });
+            switchAdminTab('coupons');
+            renderDailyCoupons();
+            renderBusinesses();
+        }
+
+        function openAddBusinessModal() {
+            document.getElementById('modalTitle').textContent = 'Adicionar Lojista';
+            document.getElementById('editBusinessForm').reset();
+            document.getElementById('editIndex').value = '-1';
+            document.getElementById('adminPanelModal').classList.add('hidden');
+            document.getElementById('editModal').classList.remove('hidden');
+        }
+        function openEditModal(index) {
+            const item = businesses[index];
+            document.getElementById('modalTitle').textContent = 'Editar Lojista';
+            document.getElementById('editIndex').value = index;
+            document.getElementById('editName').value = item.name;
+            document.getElementById('editCategory').value = item.category;
+            document.getElementById('editPhone').value = item.phone;
+            document.getElementById('editSocial').value = item.social || '';
+            document.getElementById('editPlan').value = item.plan || 'Parceiro Fundador - R$ 39,90/mês';
+            document.getElementById('editStatus').value = item.status || 'ativo';
+            document.getElementById('editPromo').value = item.promo || '';
+            document.getElementById('editAddress').value = item.address;
+            document.getElementById('editHours').value = item.hours || '';
+            document.getElementById('editMapsUrl').value = item.mapsUrl || '';
+            document.getElementById('editDescription').value = item.description;
+            document.getElementById('editImages').value = (item.images || []).join(', ');
+            document.getElementById('adminPanelModal').classList.add('hidden');
+            document.getElementById('editModal').classList.remove('hidden');
+        }
+        function closeEditModal() { document.getElementById('editModal').classList.add('hidden'); openAdminPanel(); }
+        function handleEditSubmit(e) {
+            e.preventDefault();
+            const index = parseInt(document.getElementById('editIndex').value);
+            const data = {
+                id: index === -1 ? 'loja-' + Date.now() : businesses[index].id,
+                name: document.getElementById('editName').value.trim(),
+                category: document.getElementById('editCategory').value,
+                phone: document.getElementById('editPhone').value.replace(/\D/g, ''),
+                social: document.getElementById('editSocial').value.trim(),
+                plan: document.getElementById('editPlan').value,
+                status: document.getElementById('editStatus').value,
+                promo: document.getElementById('editPromo').value,
+                address: document.getElementById('editAddress').value.trim(),
+                hours: document.getElementById('editHours').value.trim(),
+                mapsUrl: document.getElementById('editMapsUrl').value.trim(),
+                description: document.getElementById('editDescription').value.trim(),
+                images: document.getElementById('editImages').value.split(',').map(s => s.trim()).filter(Boolean),
+                isFounder: true
+            };
+            if (!data.images.length) data.images = ['https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?w=500&auto=format&fit=crop&q=80'];
+            if (index === -1) businesses.unshift(data); else businesses[index] = data;
+            localStorage.setItem(DB_KEY, JSON.stringify(businesses));
+            pushToGoogleSheets('comercios', 'upsert', data);
+            closeEditModal();
+            updateLiveSocialProof();
+            renderDailyCoupons();
+            renderBusinesses();
+        }
+        function deleteBusiness(index) {
+            if (!confirm('Deseja realmente excluir este comércio?')) return;
+            const removed = businesses[index];
+            businesses.splice(index, 1);
+            localStorage.setItem(DB_KEY, JSON.stringify(businesses));
+            if (removed && removed.id) pushToGoogleSheets('comercios', 'delete', { id: removed.id });
+            switchAdminTab('businesses');
+        }
+
+        function openAddPropertyModal() {
+            document.getElementById('propModalTitle').textContent = 'Adicionar Imóvel / Espaço';
+            document.getElementById('editPropertyForm').reset();
+            document.getElementById('editPropIndex').value = '-1';
+            document.getElementById('adminPanelModal').classList.add('hidden');
+            document.getElementById('editPropertyModal').classList.remove('hidden');
+        }
+        function openEditPropertyModal(index) {
+            const item = properties[index];
+            document.getElementById('propModalTitle').textContent = 'Editar Imóvel / Espaço';
+            document.getElementById('editPropIndex').value = index;
+            document.getElementById('editPropTitle').value = item.title;
+            document.getElementById('editPropType').value = item.type;
+            document.getElementById('editPropCategory').value = item.category || 'Casa';
+            document.getElementById('editPropStatus').value = item.status || 'disponivel';
+            document.getElementById('editPropPrice').value = item.price;
+            document.getElementById('editPropFeatures').value = item.features || '';
+            document.getElementById('editPropOwner').value = item.owner || '';
+            document.getElementById('editPropPhone').value = item.phone;
+            document.getElementById('editPropAddress').value = item.address;
+            document.getElementById('editPropMapsUrl').value = item.mapsUrl || '';
+            document.getElementById('editPropDescription').value = item.description;
+            document.getElementById('editPropImages').value = (item.images || []).join(', ');
+            document.getElementById('adminPanelModal').classList.add('hidden');
+            document.getElementById('editPropertyModal').classList.remove('hidden');
+        }
+        function closeEditPropertyModal() { document.getElementById('editPropertyModal').classList.add('hidden'); openAdminPanel(); }
+        function handleEditPropertySubmit(e) {
+            e.preventDefault();
+            const index = parseInt(document.getElementById('editPropIndex').value);
+            const data = {
+                id: index === -1 ? 'imovel-' + Date.now() : properties[index].id,
+                title: document.getElementById('editPropTitle').value.trim(),
+                type: document.getElementById('editPropType').value,
+                category: document.getElementById('editPropCategory').value,
+                status: document.getElementById('editPropStatus').value,
+                price: document.getElementById('editPropPrice').value.trim(),
+                features: document.getElementById('editPropFeatures').value.trim(),
+                owner: document.getElementById('editPropOwner').value.trim(),
+                phone: document.getElementById('editPropPhone').value.replace(/\D/g, ''),
+                address: document.getElementById('editPropAddress').value.trim(),
+                mapsUrl: document.getElementById('editPropMapsUrl').value.trim(),
+                description: document.getElementById('editPropDescription').value.trim(),
+                images: document.getElementById('editPropImages').value.split(',').map(s => s.trim()).filter(Boolean)
+            };
+            if (!data.images.length) data.images = ['https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&auto=format&fit=crop&q=80'];
+            if (index === -1) properties.unshift(data); else properties[index] = data;
+            localStorage.setItem(PROP_DB_KEY, JSON.stringify(properties));
+            pushToGoogleSheets('imoveis', 'upsert', data);
+            closeEditPropertyModal();
+            updateLiveSocialProof();
+            renderProperties();
+        }
+        function deleteProperty(index) {
+            if (!confirm('Deseja realmente excluir este imóvel/espaço?')) return;
+            const removed = properties[index];
+            properties.splice(index, 1);
+            localStorage.setItem(PROP_DB_KEY, JSON.stringify(properties));
+            if (removed && removed.id) pushToGoogleSheets('imoveis', 'delete', { id: removed.id });
+            switchAdminTab('properties');
+        }
+
+        function handleIndicateSubmit(e) {
+            e.preventDefault();
+            trackTNBEvent('enviar_indicacao_comercio', { loja: document.getElementById('indStoreName').value });
+            const msg = encodeURIComponent(`Indicação *Tem No Bairro*:\nLoja: ${document.getElementById('indStoreName').value}\nO que faz: ${document.getElementById('indStoreDesc').value}\nLocal: ${document.getElementById('indStoreAddress').value}`);
+            window.open(`https://wa.me/5585921033841?text=${msg}`, '_blank');
+            closeIndicateModal();
+        }
+
+        function filterBusinesses() { renderBusinesses(); }
+        function clearSearchInput() { document.getElementById('searchInput').value = ''; renderBusinesses(); }
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            if (showOnlyOpenNow) toggleOpenNowFilter();
+            if (showOnlyFavorites) toggleFavoritesTab();
+            selectCategory('Todos');
+            selectCity('Todas');
+        }
+        function openIndicateModal() { document.getElementById('indicateModal').classList.remove('hidden'); }
+        function closeIndicateModal() { document.getElementById('indicateModal').classList.add('hidden'); }
+        function openTermsModal() { document.getElementById('termsModal').classList.remove('hidden'); }
+        function closeTermsModal() { document.getElementById('termsModal').classList.add('hidden'); }
+        function openPrivacyModal() { document.getElementById('privacyModal').classList.remove('hidden'); }
+        function closePrivacyModal() { document.getElementById('privacyModal').classList.add('hidden'); }
     </script>
 </body>
 </html>
