@@ -12,8 +12,21 @@
 </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>TEM NO BAIRRO - O seu comércio local a um clique de distância</title>
-    
+    <title>Tem No Bairro | Guia Comercial, Delivery, Motoristas e Serviços em Maracanaú, Pacatuba e Maranguape</title>
+    <meta name="description" content="Encontre comércios, barbearias, alimentação, serviços rápidos, motoristas de app, taxistas e delivery de moto ou bicicleta em Maracanaú, Pacatuba e Maranguape. Fale direto no WhatsApp, sem intermediários.">
+    <meta name="keywords" content="Tem No Bairro, guia comercial Maracanaú, comércio Timbó Maracanaú, delivery Maracanaú, delivery bicicleta Maracanaú, motorista de app Maracanaú, guia comercial Pacatuba, guia comercial Maranguape, serviços no bairro">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://temnobairro.app.br/">
+
+    <!-- Open Graph (WhatsApp, Instagram e Facebook) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Tem No Bairro">
+    <meta property="og:title" content="Tem No Bairro — Comércios, Delivery e Serviços na Sua Região">
+    <meta property="og:description" content="Conectando moradores e negócios de Maracanaú, Pacatuba e Maranguape direto pelo WhatsApp, sem taxas abusivas.">
+    <meta property="og:url" content="https://temnobairro.app.br/">
+    <meta property="og:image" content="https://temnobairro.app.br/logo-casa-pino.jpeg">
+    <meta property="og:locale" content="pt_BR">
+
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0D134B">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -128,6 +141,76 @@
             background-color: #0D134B;
         }
     </style>
+
+    <!-- DADOS ESTRUTURADOS (SCHEMA.ORG JSON-LD) PARA PESQUISA APRIMORADA DO GOOGLE -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://temnobairro.app.br/#website",
+          "url": "https://temnobairro.app.br/",
+          "name": "Tem No Bairro",
+          "alternateName": "Vitrine Digital Tem No Bairro",
+          "description": "Guia comercial local, vitrine digital e diretório de motoristas de app, taxistas e delivery em Maracanaú, Pacatuba e Maranguape.",
+          "inLanguage": "pt-BR"
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://temnobairro.app.br/#organization",
+          "name": "Tem No Bairro",
+          "url": "https://temnobairro.app.br/",
+          "logo": "https://temnobairro.app.br/logo-casa-pino.jpeg",
+          "taxID": "69.805.020/0001-36",
+          "sameAs": [
+            "https://www.instagram.com/temnobairro_oficial"
+          ],
+          "areaServed": [
+            { "@type": "City", "name": "Maracanaú", "addressRegion": "CE", "addressCountry": "BR" },
+            { "@type": "City", "name": "Pacatuba", "addressRegion": "CE", "addressCountry": "BR" },
+            { "@type": "City", "name": "Maranguape", "addressRegion": "CE", "addressCountry": "BR" }
+          ],
+          "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+55-85-92103-3841",
+            "contactType": "customer service",
+            "availableLanguage": "Portuguese"
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "@id": "https://temnobairro.app.br/#faq",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "O que é o Tem No Bairro?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "O Tem No Bairro é uma vitrine digital e guia comercial local que conecta moradores de Maracanaú, Pacatuba e Maranguape diretamente com lojas, prestadores de serviços, motoristas de app, taxistas e entregadores de moto ou bicicleta pelo WhatsApp."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "O Tem No Bairro cobra comissão sobre as vendas?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Não. O contato e a negociação acontecem diretamente entre o cliente e o comerciante ou profissional pelo WhatsApp, sem cobrança de comissão por pedido ou corrida."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Como cadastrar meu comércio, serviço ou entrega no Tem No Bairro?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Basta clicar no botão de cadastro na página inicial do Tem No Bairro (temnobairro.app.br) e preencher os dados do seu negócio ou modalidade de atendimento em Maracanaú, Pacatuba ou Maranguape."
+              }
+            }
+          ]
+        }
+      ]
+    }
+    </script>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased selection:bg-brand-500 selection:text-white overflow-x-hidden">
 
@@ -792,7 +875,7 @@
           <label for="tnbMobCategoria">Modalidade *</label>
           <select id="tnbMobCategoria" name="categoria" required>
             <option value="app">Motorista de App</option>
-            <opt=ion value="delivery">Delivery / Moto</option>
+            <option value="delivery">Delivery / Moto</option>
             <option value="bike">Delivery / Bicicleta</option>
             <option value="taxi">Taxista</option>
           </select>
@@ -1654,10 +1737,10 @@
                         <option value="Pet Shop">Pet Shop</option>
                         <option value="Construção e Reparos">Construção e Reparos</option>
                         <option value="Serviços Rápidos">Serviços Rápidos</option>
-                      <option value="Motorista de App">Motorista de App</option>
-<option value="Delivery / Moto">Delivery / Moto</option>
-<option value="Delivery / Bicicleta">Delivery / Bicicleta</option>
-<option value="Taxista">Taxista</option>
+                        <option value="Motorista de App">Motorista de App</option>
+                        <option value="Delivery / Moto">Delivery / Moto</option>
+                        <option value="Delivery / Bicicleta">Delivery / Bicicleta</option>
+                        <option value="Taxista">Taxista</option>
                         <option value="Outros">Outros</option>
                     </select>
                     <input type="tel" id="editPhone" required placeholder="WhatsApp (Ex: 85999999999) *" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm">
