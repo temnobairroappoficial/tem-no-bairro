@@ -213,6 +213,100 @@
     </script>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased selection:bg-brand-500 selection:text-white overflow-x-hidden">
+  <!-- BARRA MINI-PLAYER RÁDIO TEM NO BAIRRO 24H -->
+<div id="radioBar" class="fixed top-0 left-0 right-0 z-50 bg-navy-950/95 backdrop-blur-md text-white border-b border-brand-500/40 px-3 sm:px-6 py-2 shadow-lg">
+  <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+    
+    <!-- Identificação da Rádio -->
+    <div class="flex items-center gap-2.5 min-w-0">
+      <button type="button" id="radioToggleBtn" onclick="toggleRadio()" aria-label="Tocar ou pausar rádio" class="w-8 h-8 rounded-full bg-brand-500 hover:bg-brand-400 text-navy-950 flex items-center justify-center shrink-0 shadow transition cursor-pointer">
+        <i id="radioIcon" class="fa-solid fa-play text-xs ml-0.5"></i>
+      </button>
+
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">
+            <span id="radioDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> 24H
+          </span>
+          <span class="text-xs sm:text-sm font-black truncate">Rádio Tem No Bairro</span>
+        </div>
+        <p id="radioStatus" class="text-[11px] text-slate-300 truncate">Toque no play para ouvir música e ofertas da região</p>
+      </div>
+    </div>
+
+    <!-- Controles Extras (Volume / Fechar barra se quiser) -->
+    <div class="flex items-center gap-2 shrink-0">
+      <button type="button" onclick="toggleMuteRadio()" aria-label="Silenciar rádio" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 flex items-center justify-center transition cursor-pointer">
+        <i id="radioMuteIcon" class="fa-solid fa-volume-high text-xs"></i>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Elemento de Áudio Streaming (Troque o src pelo link do seu AutoDJ ou rádio parceira) -->
+  <audio id="radioStream" preload="none" crossorigin="anonymous">
+    <source src="https://stream.zeno.fm/f3wvbbqmdg8uv" type="audio/mpeg">
+  </audio>
+</div>
+
+<!-- Espaçador para a barra fixa não cobrir o topo do site -->
+<div class="h-12"></div>
+
+<script>
+  const radioAudio = document.getElementById('radioStream');
+  const radioIcon = document.getElementById('radioIcon');
+  const radioStatus = document.getElementById('radioStatus');
+  const radioDot = document.getElementById('radioDot');
+  const radioMuteIcon = document.getElementById('radioMuteIcon');
+  let radioAutoStarted = false;
+
+  function updateRadioUI(isPlaying) {
+    if (isPlaying) {
+      radioIcon.className = 'fa-solid fa-pause text-xs';
+      radioStatus.textContent = 'Ao vivo • Tocando agora em Maracanaú, Pacatuba e Maranguape';
+      radioDot.classList.add('animate-ping');
+    } else {
+      radioIcon.className = 'fa-solid fa-play text-xs ml-0.5';
+      radioStatus.textContent = 'Toque no play para ouvir música e ofertas da região';
+      radioDot.classList.remove('animate-ping');
+    }
+  }
+
+  function toggleRadio() {
+    if (!radioAudio) return;
+    if (radioAudio.paused) {
+      radioAudio.play().then(() => {
+        updateRadioUI(true);
+      }).catch(() => {
+        radioStatus.textContent = 'Clique novamente para iniciar o áudio';
+      });
+    } else {
+      radioAudio.pause();
+      updateRadioUI(false);
+    }
+  }
+
+  function toggleMuteRadio() {
+    if (!radioAudio) return;
+    radioAudio.muted = !radioAudio.muted;
+    radioMuteIcon.className = radioAudio.muted
+      ? 'fa-solid fa-volume-xmark text-xs text-brand-400'
+      : 'fa-solid fa-volume-high text-xs';
+  }
+
+  // Inicia automaticamente no primeiro toque do usuário na página (contorna bloqueio de autoplay dos navegadores)
+  function startRadioOnFirstInteraction() {
+    if (radioAutoStarted || !radioAudio) return;
+    radioAutoStarted = true;
+    radioAudio.play().then(() => {
+      updateRadioUI(true);
+    }).catch(() => {
+      radioAutoStarted = false;
+    });
+  }
+
+  document.addEventListener('click', startRadioOnFirstInteraction, { once: true });
+</script>
 
     <!-- ABERTURA ANIMADA COM VÍDEO -->
     <div id="splashScreen">
