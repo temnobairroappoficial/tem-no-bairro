@@ -213,100 +213,94 @@
     </script>
 </head>
 <body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col antialiased selection:bg-brand-500 selection:text-white overflow-x-hidden">
-  <!-- BARRA MINI-PLAYER RÁDIO TEM NO BAIRRO 24H -->
-<div id="radioBar" class="fixed top-0 left-0 right-0 z-50 bg-navy-950/95 backdrop-blur-md text-white border-b border-brand-500/40 px-3 sm:px-6 py-2 shadow-lg">
-  <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
-    
-    <!-- Identificação da Rádio -->
-    <div class="flex items-center gap-2.5 min-w-0">
-      <button type="button" id="radioToggleBtn" onclick="toggleRadio()" aria-label="Tocar ou pausar rádio" class="w-8 h-8 rounded-full bg-brand-500 hover:bg-brand-400 text-navy-950 flex items-center justify-center shrink-0 shadow transition cursor-pointer">
-        <i id="radioIcon" class="fa-solid fa-play text-xs ml-0.5"></i>
-      </button>
 
-      <div class="min-w-0">
-        <div class="flex items-center gap-2">
-          <span class="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">
-            <span id="radioDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> 24H
-          </span>
-          <span class="text-xs sm:text-sm font-black truncate">Rádio Tem No Bairro</span>
+  <!-- BARRA MINI-PLAYER RÁDIO TEM NO BAIRRO 24H -->
+  <div id="radioBar" class="fixed top-0 left-0 right-0 z-50 bg-navy-950/95 backdrop-blur-md text-white border-b border-brand-500/40 px-3 sm:px-6 py-2 shadow-lg">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button type="button" id="radioToggleBtn" onclick="toggleRadio()" aria-label="Tocar ou pausar rádio" class="w-8 h-8 rounded-full bg-brand-500 hover:bg-brand-400 text-navy-950 flex items-center justify-center shrink-0 shadow transition cursor-pointer">
+          <i id="radioIcon" class="fa-solid fa-play text-xs ml-0.5"></i>
+        </button>
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">
+              <span id="radioDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> 24H
+            </span>
+            <span class="text-xs sm:text-sm font-black truncate">Rádio Tem No Bairro</span>
+          </div>
+          <p id="radioStatus" class="text-[11px] text-slate-300 truncate">Toque no play para ouvir música e ofertas da região</p>
         </div>
-        <p id="radioStatus" class="text-[11px] text-slate-300 truncate">Toque no play para ouvir música e ofertas da região</p>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button type="button" onclick="toggleMuteRadio()" aria-label="Silenciar rádio" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 flex items-center justify-center transition cursor-pointer">
+          <i id="radioMuteIcon" class="fa-solid fa-volume-high text-xs"></i>
+        </button>
       </div>
     </div>
 
-    <!-- Controles Extras (Volume / Fechar barra se quiser) -->
-    <div class="flex items-center gap-2 shrink-0">
-      <button type="button" onclick="toggleMuteRadio()" aria-label="Silenciar rádio" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 flex items-center justify-center transition cursor-pointer">
-        <i id="radioMuteIcon" class="fa-solid fa-volume-high text-xs"></i>
-      </button>
-    </div>
-
+    <audio id="radioStream" preload="none" crossorigin="anonymous">
+      <source src="https://stream.zeno.fm/f3wvbbqmdg8uv" type="audio/mpeg">
+    </audio>
   </div>
 
-  <!-- Elemento de Áudio Streaming (Troque o src pelo link do seu AutoDJ ou rádio parceira) -->
-  <audio id="radioStream" preload="none" crossorigin="anonymous">
-    <source src="https://stream.zeno.fm/f3wvbbqmdg8uv" type="audio/mpeg">
-  </audio>
-</div>
+  <!-- Espaçador para a barra fixa da rádio -->
+  <div class="h-12"></div>
 
-<!-- Espaçador para a barra fixa não cobrir o topo do site -->
-<div class="h-12"></div>
+  <script>
+    const radioAudio = document.getElementById('radioStream');
+    const radioIcon = document.getElementById('radioIcon');
+    const radioStatus = document.getElementById('radioStatus');
+    const radioDot = document.getElementById('radioDot');
+    const radioMuteIcon = document.getElementById('radioMuteIcon');
+    let radioAutoStarted = false;
 
-<script>
-  const radioAudio = document.getElementById('radioStream');
-  const radioIcon = document.getElementById('radioIcon');
-  const radioStatus = document.getElementById('radioStatus');
-  const radioDot = document.getElementById('radioDot');
-  const radioMuteIcon = document.getElementById('radioMuteIcon');
-  let radioAutoStarted = false;
-
-  function updateRadioUI(isPlaying) {
-    if (isPlaying) {
-      radioIcon.className = 'fa-solid fa-pause text-xs';
-      radioStatus.textContent = 'Ao vivo • Tocando agora em Maracanaú, Pacatuba e Maranguape';
-      radioDot.classList.add('animate-ping');
-    } else {
-      radioIcon.className = 'fa-solid fa-play text-xs ml-0.5';
-      radioStatus.textContent = 'Toque no play para ouvir música e ofertas da região';
-      radioDot.classList.remove('animate-ping');
+    function updateRadioUI(isPlaying) {
+      if (isPlaying) {
+        radioIcon.className = 'fa-solid fa-pause text-xs';
+        radioStatus.textContent = 'Ao vivo • Tocando agora em Maracanaú, Pacatuba e Maranguape';
+        radioDot.classList.add('animate-ping');
+      } else {
+        radioIcon.className = 'fa-solid fa-play text-xs ml-0.5';
+        radioStatus.textContent = 'Toque no play para ouvir música e ofertas da região';
+        radioDot.classList.remove('animate-ping');
+      }
     }
-  }
 
-  function toggleRadio() {
-    if (!radioAudio) return;
-    if (radioAudio.paused) {
+    function toggleRadio() {
+      if (!radioAudio) return;
+      if (radioAudio.paused) {
+        radioAudio.play().then(() => {
+          updateRadioUI(true);
+        }).catch(() => {
+          radioStatus.textContent = 'Clique novamente para iniciar o áudio';
+        });
+      } else {
+        radioAudio.pause();
+        updateRadioUI(false);
+      }
+    }
+
+    function toggleMuteRadio() {
+      if (!radioAudio) return;
+      radioAudio.muted = !radioAudio.muted;
+      radioMuteIcon.className = radioAudio.muted
+        ? 'fa-solid fa-volume-xmark text-xs text-brand-400'
+        : 'fa-solid fa-volume-high text-xs';
+    }
+
+    function startRadioOnFirstInteraction() {
+      if (radioAutoStarted || !radioAudio) return;
+      radioAutoStarted = true;
       radioAudio.play().then(() => {
         updateRadioUI(true);
       }).catch(() => {
-        radioStatus.textContent = 'Clique novamente para iniciar o áudio';
+        radioAutoStarted = false;
       });
-    } else {
-      radioAudio.pause();
-      updateRadioUI(false);
     }
-  }
 
-  function toggleMuteRadio() {
-    if (!radioAudio) return;
-    radioAudio.muted = !radioAudio.muted;
-    radioMuteIcon.className = radioAudio.muted
-      ? 'fa-solid fa-volume-xmark text-xs text-brand-400'
-      : 'fa-solid fa-volume-high text-xs';
-  }
-
-  // Inicia automaticamente no primeiro toque do usuário na página (contorna bloqueio de autoplay dos navegadores)
-  function startRadioOnFirstInteraction() {
-    if (radioAutoStarted || !radioAudio) return;
-    radioAutoStarted = true;
-    radioAudio.play().then(() => {
-      updateRadioUI(true);
-    }).catch(() => {
-      radioAutoStarted = false;
-    });
-  }
-
-  document.addEventListener('click', startRadioOnFirstInteraction, { once: true });
-</script>
+    document.addEventListener('click', startRadioOnFirstInteraction, { once: true });
+  </script>
 
     <!-- ABERTURA ANIMADA COM VÍDEO -->
     <div id="splashScreen">
@@ -319,8 +313,8 @@
         </div>
     </div>
 
-    <!-- HEADER / TOPO -->
-    <header class="bg-navy-950 text-white shadow-lg border-b border-white/10 sticky top-0 z-30 w-full">
+    <!-- HEADER / TOPO ENXUTO -->
+    <header class="bg-navy-950 text-white shadow-lg border-b border-white/10 sticky top-12 z-30 w-full">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 flex flex-col xl:flex-row items-center justify-between gap-3">
             <div class="flex items-center justify-between w-full xl:w-auto gap-2">
                 <div class="flex items-center gap-2.5 min-w-0">
@@ -328,9 +322,9 @@
                         <img src="logo-casa-pino.jpeg" alt="Logo Tem No Bairro" class="w-full h-full object-cover">
                     </div>
                     <div class="min-w-0">
-                        <h1 class="text-base sm:text-xl font-extrabold tracking-tight text-white whitespace-nowrap">
+                        <span class="block text-base sm:text-xl font-extrabold tracking-tight text-white whitespace-nowrap font-editorial">
                             TEM NO <span class="text-brand-500">BAIRRO</span>
-                        </h1>
+                        </span>
                         <p class="text-[11px] text-slate-300 font-medium truncate">Comércio local a um clique</p>
                     </div>
                 </div>
@@ -349,28 +343,19 @@
                 </div>
             </div>
 
-            <!-- Menu Desktop / Tablet -->
+            <!-- Menu Desktop / Tablet Objetivo -->
             <div class="hidden sm:flex items-center flex-wrap gap-2 justify-end">
                 <button type="button" onclick="triggerInstallApp()" class="install-app-btn bg-emerald-500 hover:bg-emerald-600 text-navy-950 font-extrabold text-xs px-3.5 py-2.5 rounded-xl shadow-md transition flex items-center gap-1.5 whitespace-nowrap flex-shrink-0 cursor-pointer">
                     <i class="fa-solid fa-download"></i> Baixar Aplicativo
                 </button>
-                <a href="https://temnobairro.app.br/parceiros.html#secaoMotoristasDelivery" onclick="trackTNBEvent('header_motoristas_delivery')" class="bg-amber-400 hover:bg-amber-300 text-navy-950 font-extrabold text-xs px-3 py-2.5 rounded-xl transition flex items-center gap-1.5 whitespace-nowrap flex-shrink-0">
-                    <i class="fa-solid fa-motorcycle"></i> Motoristas & Táxi
-                </a>
-                <a href="#muralImoveis" class="bg-white/10 hover:bg-white/20 text-white border border-white/15 font-semibold text-xs px-3 py-2.5 rounded-xl transition flex items-center gap-1.5 whitespace-nowrap flex-shrink-0">
-                    <i class="fa-solid fa-house-flag text-brand-500"></i> Imóveis & Espaços
-                </a>
                 <a href="https://g.page/r/CRK_11do12bRECE/review" target="_blank" rel="noopener noreferrer" class="bg-white/10 hover:bg-white/20 text-amber-300 border border-white/15 font-semibold text-xs px-3 py-2.5 rounded-xl transition flex items-center gap-1.5 whitespace-nowrap flex-shrink-0">
                     <i class="fa-solid fa-star text-brand-500"></i> Avaliar no Google
                 </a>
-                <button type="button" onclick="openIndicateModal()" class="bg-white/10 hover:bg-white/20 text-white border border-white/15 text-xs px-3 py-2.5 rounded-xl transition flex items-center gap-1.5 cursor-pointer font-semibold whitespace-nowrap flex-shrink-0">
-                    <i class="fa-solid fa-gift text-brand-500"></i> Indicar Comércio
-                </button>
                 <button type="button" onclick="openAdminLoginModal()" class="bg-navy-900 hover:bg-navy-800 text-slate-300 hover:text-white text-xs px-3 py-2.5 rounded-xl transition border border-white/10 flex items-center gap-1.5 whitespace-nowrap flex-shrink-0 cursor-pointer">
                     <i class="fa-solid fa-lock text-brand-500"></i> Admin
                 </button>
                 <a href="https://temnobairro.app.br/parceiros.html" class="flex items-center gap-1.5 bg-brand-500 hover:bg-brand-600 text-navy-950 font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-lg transition whitespace-nowrap flex-shrink-0">
-                    <i class="fa-solid fa-star"></i> Seja Parceiro / Anuncie
+                    <i class="fa-solid fa-rocket"></i> Seja Parceiro / Anuncie
                 </a>
             </div>
         </div>
@@ -395,108 +380,30 @@
         </div>
     </header>
 
-    <!-- HERO SECTION + BANNER/CARD MOTORISTAS & DELIVERY + ATALHOS RÁPIDOS ESTILO APP -->
-    <section class="bg-navy-900 border-b border-navy-800 py-8 sm:py-12 relative overflow-hidden">
+    <!-- HERO SECTION 100% FOCADO NO MORADOR + ATALHOS RÁPIDOS ESTILO APP -->
+    <section class="bg-navy-900 border-b border-navy-800 py-7 sm:py-10 relative overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 space-y-6">
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8 items-stretch">
-                <div class="bg-navy-950/90 backdrop-blur-sm rounded-3xl p-6 sm:p-8 text-white shadow-2xl border border-white/10 flex flex-col justify-between">
-                    <div class="space-y-3.5">
-                        <span class="bg-white/10 text-brand-400 border border-brand-500/30 text-xs font-extrabold px-3.5 py-1.5 rounded-full uppercase tracking-wider inline-flex items-center gap-2">
-                            <i class="fa-solid fa-house-chimney text-brand-500"></i> Para o Morador
-                        </span>
-                        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug">
-                            O guia definitivo do seu bairro em <span class="text-brand-500">Maracanaú, Pacatuba e Maranguape.</span>
-                        </h2>
-                        <p class="text-slate-300 text-sm leading-relaxed">
-                            Encontre comércios, serviços e cupons de desconto direto no WhatsApp, além de imóveis e salas comerciais anunciados diretamente pelo dono e utilidade pública.
-                        </p>
-                    </div>
-                    <div class="pt-6 flex flex-wrap gap-2.5">
+            <div class="bg-navy-950/90 backdrop-blur-sm rounded-3xl p-6 sm:p-9 text-white shadow-2xl border border-white/10">
+                <div class="max-w-3xl space-y-4">
+                    <span class="bg-white/10 text-brand-400 border border-brand-500/30 text-xs font-extrabold px-3.5 py-1.5 rounded-full uppercase tracking-wider inline-flex items-center gap-2">
+                        <i class="fa-solid fa-house-chimney text-brand-500"></i> Para o Morador • Grátis e sem comissão
+                    </span>
+                    <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-snug">
+                        O guia definitivo do seu bairro em <span class="text-brand-500">Maracanaú, Pacatuba e Maranguape.</span>
+                    </h1>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed">
+                        Encontre comércios, serviços, cupons de desconto, motoristas de app, entregadores e imóveis direto no WhatsApp — com atendimento rápido, sem intermediários e sem taxas para você.
+                    </p>
+                    <div class="pt-2 flex flex-wrap gap-2.5">
                         <a href="#vitrineComercios" class="bg-brand-500 hover:bg-brand-600 text-navy-950 font-extrabold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-lg transition flex items-center gap-2">
                             <i class="fa-solid fa-magnifying-glass"></i> Explorar Comércios
                         </a>
-                        <a href="#muralImoveis" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold text-xs sm:text-sm px-4 py-3 rounded-xl transition flex items-center gap-2">
-                            <i class="fa-solid fa-house-flag text-emerald-400"></i> Imóveis & Espaços
+                        <a href="#tnb-mobilidade-section" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs sm:text-sm px-4 py-3 rounded-xl transition flex items-center gap-2">
+                            <i class="fa-solid fa-motorcycle text-amber-400"></i> Motoristas &amp; Delivery
                         </a>
-                        <button type="button" onclick="triggerInstallApp()" class="install-app-btn bg-emerald-500 hover:bg-emerald-600 text-navy-950 font-extrabold text-xs sm:text-sm px-4 py-3 rounded-xl shadow-lg transition flex items-center gap-2 cursor-pointer">
-                            <i class="fa-solid fa-download"></i> Baixar App
-                        </button>
-                    </div>
-                </div>
-
-                <div class="bg-gradient-to-br from-brand-500 via-brand-600 to-brand-700 rounded-3xl p-6 sm:p-8 text-navy-950 shadow-2xl border border-brand-400 flex flex-col justify-between">
-                    <div class="space-y-3.5">
-                        <span class="bg-navy-950 text-brand-400 text-xs font-extrabold px-3.5 py-1.5 rounded-full uppercase tracking-wider inline-flex items-center gap-2 shadow-sm">
-                            <i class="fa-solid fa-arrow-up-right-from-square text-brand-500"></i> Divulgação Direcionada
-                        </span>
-                        <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight leading-snug text-navy-950">
-                            Quer divulgar comércio ou <span class="text-white drop-shadow-sm">anunciar imóvel ou espaço?</span>
-                        </h2>
-                        <p class="text-navy-950/90 font-medium text-sm leading-relaxed">
-                            Acesse nossa página dedicada para escolher entre o <strong class="underline decoration-navy-950 font-extrabold">Grupo A (Comércio)</strong> ou <strong class="underline decoration-navy-950 font-extrabold">Grupo B (Imóvel / Espaço direto com o dono, sem comissão)</strong>.
-                        </p>
-                    </div>
-                    <div class="pt-6 flex flex-wrap gap-2.5">
-                        <a href="https://temnobairro.app.br/parceiros.html#secaoGrupoA" class="bg-navy-950 hover:bg-navy-900 text-white font-extrabold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-xl transition flex items-center gap-2">
-                            <i class="fa-solid fa-store text-brand-500"></i> Grupo A: Comércio
+                        <a href="#muralImoveis" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs sm:text-sm px-4 py-3 rounded-xl transition flex items-center gap-2">
+                            <i class="fa-solid fa-house-flag text-emerald-400"></i> Imóveis &amp; Espaços
                         </a>
-                        <a href="https://temnobairro.app.br/parceiros.html#secaoGrupoB" class="bg-white/95 hover:bg-white text-navy-950 font-bold text-xs sm:text-sm px-4 py-3 rounded-xl shadow transition flex items-center gap-2">
-                            <i class="fa-solid fa-house-flag text-emerald-600 text-base"></i> Grupo B: Imóvel / Espaço
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- BANNER + CARD DE ALTA CONVERSÃO: MOTORISTAS DE APP, MOTO, TÁXI & DELIVERY -->
-            <div class="rounded-3xl bg-navy-950 text-white border-2 border-brand-500/70 shadow-2xl overflow-hidden">
-                <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-6 p-5 sm:p-7">
-                    <div class="lg:col-span-5">
-                        <a href="https://temnobairro.app.br/parceiros.html#secaoMotoristasDelivery" onclick="trackTNBEvent('clique_banner_motoristas_app', { origem: 'hero_banner_imagem' })" class="block rounded-2xl overflow-hidden border border-white/15 shadow-lg group">
-                            <img src="banner-motoristas-delivery.jpg" alt="Chega de taxas abusivas: faça seu horário sem comissão - Tem No Bairro" class="w-full h-52 sm:h-60 object-cover group-hover:scale-[1.02] transition duration-300">
-                        </a>
-                    </div>
-
-                    <div class="lg:col-span-7 space-y-4">
-                        <div class="flex flex-wrap items-center gap-2">
-                            <span class="bg-brand-500 text-navy-950 text-[11px] font-black uppercase px-3 py-1 rounded-full tracking-wide">
-                                <i class="fa-solid fa-car-side mr-1"></i> Motorista de App • Moto • Táxi • Delivery
-                            </span>
-                            <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-[11px] font-extrabold px-3 py-1 rounded-full">
-                                Zero Comissão
-                            </span>
-                        </div>
-
-                        <h3 class="text-2xl sm:text-3xl font-extrabold text-white leading-tight">
-                            Chega de taxas abusivas: <span class="text-brand-400">faça seu horário sem comissão</span>.
-                        </h3>
-
-                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
-                            Motorista de aplicativo, moto app, táxi ou entregador de delivery em <strong>Maracanaú, Pacatuba e Maranguape</strong>: cadastre-se na página de parceiros, receba chamadas direto no seu WhatsApp e trabalhe no seu ritmo sem repasses abusivos.
-                        </p>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
-                            <div class="bg-white/5 border border-white/10 rounded-xl p-3 flex items-center gap-2.5">
-                                <i class="fa-solid fa-ban text-brand-400 text-sm"></i>
-                                <span class="font-semibold text-slate-100">Sem taxas abusivas</span>
-                            </div>
-                            <div class="bg-white/5 border border-white/10 rounded-xl p-3 flex items-center gap-2.5">
-                                <i class="fa-solid fa-clock text-emerald-400 text-sm"></i>
-                                <span class="font-semibold text-slate-100">Faça seu horário</span>
-                            </div>
-                            <div class="bg-white/5 border border-white/10 rounded-xl p-3 flex items-center gap-2.5">
-                                <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
-                                <span class="font-semibold text-slate-100">WhatsApp direto</span>
-                            </div>
-                        </div>
-
-                        <div class="pt-1 flex flex-wrap items-center gap-3">
-                            <a href="https://temnobairro.app.br/parceiros.html#secaoMotoristasDelivery" onclick="trackTNBEvent('clique_card_motoristas_app', { destino: 'parceiros_motoristas_delivery' })" class="bg-brand-500 hover:bg-brand-600 text-navy-950 font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-lg transition inline-flex items-center gap-2">
-                                <i class="fa-solid fa-arrow-right"></i> Cadastrar na Página de Parceiros
-                            </a>
-                            <a href="https://temnobairro.app.br/parceiros.html#secaoMotoristasDelivery" onclick="trackTNBEvent('clique_cadastro_taxi_card', { destino: 'cadastro_taxi' })" class="bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold text-xs sm:text-sm px-5 py-3.5 rounded-xl shadow transition inline-flex items-center gap-2">
-                                <i class="fa-solid fa-taxi"></i> Cadastro de Táxi & Motoristas
-                            </a>
-                        </div>
                     </div>
                 </div>
             </div>
@@ -517,7 +424,7 @@
                     <span class="block text-[11px] font-bold text-white leading-tight">Barbearia & Beleza</span>
                 </button>
 
-                <a href="https://temnobairro.app.br/parceiros.html#secaoMotoristasDelivery" onclick="trackTNBEvent('atalho_motoristas_delivery')" class="bg-navy-950/85 hover:bg-navy-950 border border-amber-400/40 hover:border-amber-400 rounded-2xl p-3 text-center transition group">
+                <a href="#tnb-mobilidade-section" onclick="trackTNBEvent('atalho_motoristas_delivery')" class="bg-navy-950/85 hover:bg-navy-950 border border-amber-400/40 hover:border-amber-400 rounded-2xl p-3 text-center transition group">
                     <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-300 group-hover:bg-amber-400 group-hover:text-navy-950 flex items-center justify-center mx-auto mb-1.5 transition">
                         <i class="fa-solid fa-motorcycle text-base"></i>
                     </div>
@@ -547,768 +454,769 @@
             </div>
         </div>
     </section>
-<!-- =========================================================
-     TEM NO BAIRRO — MÓDULO: MOTORISTAS DE APP, DELIVERY E TAXISTAS
-     ========================================================= -->
-<section id="tnb-mobilidade-section" class="tnb-mob-wrapper" aria-label="Motoristas de App, Delivery e Taxistas">
-  <style>
-    .tnb-mob-wrapper {
-      --tnb-primary: #ff6a00;
-      --tnb-primary-dark: #e05a00;
-      --tnb-bg: #fff9f5;
-      --tnb-card-bg: #ffffff;
-      --tnb-text: #1f2937;
-      --tnb-muted: #6b7280;
-      --tnb-border: #fed7aa;
-      --tnb-success-bg: #dcfce7;
-      --tnb-success-text: #166534;
-      --tnb-warn-bg: #fef3c7;
-      --tnb-warn-text: #92400e;
-      --tnb-radius: 14px;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--tnb-bg);
-      border: 1px solid var(--tnb-border);
-      border-radius: 18px;
-      padding: 24px;
-      margin: 24px 0;
-      color: var(--tnb-text);
-      box-sizing: border-box;
-    }
 
-    .tnb-mob-wrapper *,
-    .tnb-mob-wrapper *::before,
-    .tnb-mob-wrapper *::after {
-      box-sizing: border-box;
-    }
+    <!-- =========================================================
+         TEM NO BAIRRO — MÓDULO: MOTORISTAS DE APP, DELIVERY E TAXISTAS
+         ========================================================= -->
+    <section id="tnb-mobilidade-section" class="tnb-mob-wrapper max-w-7xl mx-auto" aria-label="Motoristas de App, Delivery e Taxistas">
+      <style>
+        .tnb-mob-wrapper {
+          --tnb-primary: #ff6a00;
+          --tnb-primary-dark: #e05a00;
+          --tnb-bg: #fff9f5;
+          --tnb-card-bg: #ffffff;
+          --tnb-text: #1f2937;
+          --tnb-muted: #6b7280;
+          --tnb-border: #fed7aa;
+          --tnb-success-bg: #dcfce7;
+          --tnb-success-text: #166534;
+          --tnb-warn-bg: #fef3c7;
+          --tnb-warn-text: #92400e;
+          --tnb-radius: 14px;
+          font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+          background: var(--tnb-bg);
+          border: 1px solid var(--tnb-border);
+          border-radius: 18px;
+          padding: 24px;
+          margin-top: 24px;
+          margin-bottom: 24px;
+          color: var(--tnb-text);
+          box-sizing: border-box;
+        }
 
-    .tnb-mob-header {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 16px;
-      margin-bottom: 20px;
-    }
+        .tnb-mob-wrapper *,
+        .tnb-mob-wrapper *::before,
+        .tnb-mob-wrapper *::after {
+          box-sizing: border-box;
+        }
 
-    .tnb-mob-badge {
-      display: inline-block;
-      background: #ffedd5;
-      color: var(--tnb-primary-dark);
-      font-weight: 700;
-      font-size: 12px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      margin-bottom: 8px;
-      text-transform: uppercase;
-      letter-spacing: 0.4px;
-    }
+        .tnb-mob-header {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: space-between;
+          align-items: flex-start;
+          gap: 16px;
+          margin-bottom: 20px;
+        }
 
-    .tnb-mob-title {
-      margin: 0 0 6px;
-      font-size: 22px;
-      line-height: 1.25;
-      font-weight: 800;
-      color: #111827;
-    }
+        .tnb-mob-badge {
+          display: inline-block;
+          background: #ffedd5;
+          color: var(--tnb-primary-dark);
+          font-weight: 700;
+          font-size: 12px;
+          padding: 4px 10px;
+          border-radius: 999px;
+          margin-bottom: 8px;
+          text-transform: uppercase;
+          letter-spacing: 0.4px;
+        }
 
-    .tnb-mob-subtitle {
-      margin: 0;
-      font-size: 14px;
-      color: var(--tnb-muted);
-      max-width: 680px;
-    }
+        .tnb-mob-title {
+          margin: 0 0 6px;
+          font-size: 22px;
+          line-height: 1.25;
+          font-weight: 800;
+          color: #111827;
+        }
 
-    .tnb-mob-btn-register {
-      background: var(--tnb-primary);
-      color: #ffffff;
-      border: none;
-      border-radius: 10px;
-      padding: 11px 16px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s ease, transform 0.15s ease;
-      white-space: nowrap;
-    }
+        .tnb-mob-subtitle {
+          margin: 0;
+          font-size: 14px;
+          color: var(--tnb-muted);
+          max-width: 680px;
+        }
 
-    .tnb-mob-btn-register:hover {
-      background: var(--tnb-primary-dark);
-      transform: translateY(-1px);
-    }
+        .tnb-mob-btn-register {
+          background: var(--tnb-primary);
+          color: #ffffff;
+          border: none;
+          border-radius: 10px;
+          padding: 11px 16px;
+          font-size: 14px;
+          font-weight: 700;
+          cursor: pointer;
+          transition: background 0.2s ease, transform 0.15s ease;
+          white-space: nowrap;
+        }
 
-    .tnb-mob-filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 20px;
-      align-items: center;
-      justify-content: space-between;
-    }
+        .tnb-mob-btn-register:hover {
+          background: var(--tnb-primary-dark);
+          transform: translateY(-1px);
+        }
 
-    .tnb-mob-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
+        .tnb-mob-filters {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 12px;
+          margin-bottom: 20px;
+          align-items: center;
+          justify-content: space-between;
+        }
 
-    .tnb-mob-tab {
-      background: #ffffff;
-      color: var(--tnb-text);
-      border: 1px solid #e5e7eb;
-      border-radius: 999px;
-      padding: 7px 14px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
+        .tnb-mob-tabs {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
+        }
 
-    .tnb-mob-tab.is-active {
-      background: var(--tnb-primary);
-      color: #ffffff;
-      border-color: var(--tnb-primary);
-    }
+        .tnb-mob-tab {
+          background: #ffffff;
+          color: var(--tnb-text);
+          border: 1px solid #e5e7eb;
+          border-radius: 999px;
+          padding: 7px 14px;
+          font-size: 13px;
+          font-weight: 600;
+          cursor: pointer;
+          transition: all 0.18s ease;
+        }
 
-    .tnb-mob-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      flex: 1 1 260px;
-      justify-content: flex-end;
-    }
+        .tnb-mob-tab.is-active {
+          background: var(--tnb-primary);
+          color: #ffffff;
+          border-color: var(--tnb-primary);
+        }
 
-    .tnb-mob-select,
-    .tnb-mob-search {
-      background: #ffffff;
-      border: 1px solid #d1d5db;
-      border-radius: 10px;
-      padding: 8px 12px;
-      font-size: 13px;
-      color: var(--tnb-text);
-      outline: none;
-    }
+        .tnb-mob-controls {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 8px;
+          flex: 1 1 260px;
+          justify-content: flex-end;
+        }
 
-    .tnb-mob-select:focus,
-    .tnb-mob-search:focus {
-      border-color: var(--tnb-primary);
-    }
+        .tnb-mob-select,
+        .tnb-mob-search {
+          background: #ffffff;
+          border: 1px solid #d1d5db;
+          border-radius: 10px;
+          padding: 8px 12px;
+          font-size: 13px;
+          color: var(--tnb-text);
+          outline: none;
+        }
 
-    .tnb-mob-search {
-      min-width: 190px;
-      flex: 1 1 190px;
-      max-width: 280px;
-    }
+        .tnb-mob-select:focus,
+        .tnb-mob-search:focus {
+          border-color: var(--tnb-primary);
+        }
 
-    .tnb-mob-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
-      gap: 16px;
-    }
+        .tnb-mob-search {
+          min-width: 190px;
+          flex: 1 1 190px;
+          max-width: 280px;
+        }
 
-    .tnb-mob-card {
-      background: var(--tnb-card-bg);
-      border: 1px solid #e5e7eb;
-      border-radius: var(--tnb-radius);
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-    }
+        .tnb-mob-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+          gap: 16px;
+        }
 
-    .tnb-mob-card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 8px;
-    }
+        .tnb-mob-card {
+          background: var(--tnb-card-bg);
+          border: 1px solid #e5e7eb;
+          border-radius: var(--tnb-radius);
+          padding: 16px;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          gap: 12px;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+        }
 
-    .tnb-mob-name {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 700;
-      color: #111827;
-    }
+        .tnb-mob-card-top {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-start;
+          gap: 8px;
+        }
 
-    .tnb-mob-role {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--tnb-primary-dark);
-      margin-top: 2px;
-    }
+        .tnb-mob-name {
+          margin: 0;
+          font-size: 16px;
+          font-weight: 700;
+          color: #111827;
+        }
 
-    .tnb-mob-status {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
+        .tnb-mob-role {
+          font-size: 12px;
+          font-weight: 700;
+          color: var(--tnb-primary-dark);
+          margin-top: 2px;
+        }
 
-    .tnb-mob-status.is-disponivel {
-      background: var(--tnb-success-bg);
-      color: var(--tnb-success-text);
-    }
+        .tnb-mob-status {
+          font-size: 11px;
+          font-weight: 700;
+          padding: 4px 9px;
+          border-radius: 999px;
+          white-space: nowrap;
+        }
 
-    .tnb-mob-status.is-agenda {
-      background: var(--tnb-warn-bg);
-      color: var(--tnb-warn-text);
-    }
+        .tnb-mob-status.is-disponivel {
+          background: var(--tnb-success-bg);
+          color: var(--tnb-success-text);
+        }
 
-    .tnb-mob-meta {
-      font-size: 13px;
-      color: #374151;
-      display: grid;
-      gap: 5px;
-    }
+        .tnb-mob-status.is-agenda {
+          background: var(--tnb-warn-bg);
+          color: var(--tnb-warn-text);
+        }
 
-    .tnb-mob-meta span {
-      display: block;
-    }
+        .tnb-mob-meta {
+          font-size: 13px;
+          color: #374151;
+          display: grid;
+          gap: 5px;
+        }
 
-    .tnb-mob-actions {
-      display: flex;
-      gap: 8px;
-      margin-top: 4px;
-    }
+        .tnb-mob-meta span {
+          display: block;
+        }
 
-    .tnb-mob-btn-wa {
-      flex: 1;
-      background: #16a34a;
-      color: #ffffff;
-      text-decoration: none;
-      text-align: center;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 9px 12px;
-      border-radius: 9px;
-      transition: background 0.18s ease;
-    }
+        .tnb-mob-actions {
+          display: flex;
+          gap: 8px;
+          margin-top: 4px;
+        }
 
-    .tnb-mob-btn-wa:hover {
-      background: #15803d;
-    }
+        .tnb-mob-btn-wa {
+          flex: 1;
+          background: #16a34a;
+          color: #ffffff;
+          text-decoration: none;
+          text-align: center;
+          font-size: 13px;
+          font-weight: 700;
+          padding: 9px 12px;
+          border-radius: 9px;
+          transition: background 0.18s ease;
+        }
 
-    .tnb-mob-empty {
-      grid-column: 1 / -1;
-      text-align: center;
-      padding: 32px 16px;
-      background: #ffffff;
-      border: 1px dashed #d1d5db;
-      border-radius: var(--tnb-radius);
-      color: var(--tnb-muted);
-      font-size: 14px;
-    }
+        .tnb-mob-btn-wa:hover {
+          background: #15803d;
+        }
 
-    /* Modal de Cadastro */
-    .tnb-mob-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(17, 24, 39, 0.6);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 9999;
-    }
+        .tnb-mob-empty {
+          grid-column: 1 / -1;
+          text-align: center;
+          padding: 32px 16px;
+          background: #ffffff;
+          border: 1px dashed #d1d5db;
+          border-radius: var(--tnb-radius);
+          color: var(--tnb-muted);
+          font-size: 14px;
+        }
 
-    .tnb-mob-modal-backdrop.is-open {
-      display: flex;
-    }
+        .tnb-mob-modal-backdrop {
+          position: fixed;
+          inset: 0;
+          background: rgba(17, 24, 39, 0.6);
+          display: none;
+          align-items: center;
+          justify-content: center;
+          padding: 16px;
+          z-index: 9999;
+        }
 
-    .tnb-mob-modal {
-      background: #ffffff;
-      width: 100%;
-      max-width: 460px;
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
-    }
+        .tnb-mob-modal-backdrop.is-open {
+          display: flex;
+        }
 
-    .tnb-mob-modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 14px;
-    }
+        .tnb-mob-modal {
+          background: #ffffff;
+          width: 100%;
+          max-width: 460px;
+          border-radius: 16px;
+          padding: 22px;
+          box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+        }
 
-    .tnb-mob-modal-title {
-      margin: 0;
-      font-size: 18px;
-      font-weight: 800;
-      color: #111827;
-    }
+        .tnb-mob-modal-header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 14px;
+        }
 
-    .tnb-mob-modal-close {
-      background: #f3f4f6;
-      border: none;
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      font-size: 18px;
-      cursor: pointer;
-      color: #374151;
-    }
+        .tnb-mob-modal-title {
+          margin: 0;
+          font-size: 18px;
+          font-weight: 800;
+          color: #111827;
+        }
 
-    .tnb-mob-form {
-      display: grid;
-      gap: 12px;
-    }
+        .tnb-mob-modal-close {
+          background: #f3f4f6;
+          border: none;
+          width: 32px;
+          height: 32px;
+          border-radius: 8px;
+          font-size: 18px;
+          cursor: pointer;
+          color: #374151;
+        }
 
-    .tnb-mob-field label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      margin-bottom: 4px;
-      color: #374151;
-    }
+        .tnb-mob-form {
+          display: grid;
+          gap: 12px;
+        }
 
-    .tnb-mob-field input,
-    .tnb-mob-field select {
-      width: 100%;
-      padding: 9px 11px;
-      border: 1px solid #d1d5db;
-      border-radius: 9px;
-      font-size: 14px;
-      color: #111827;
-    }
+        .tnb-mob-field label {
+          display: block;
+          font-size: 12px;
+          font-weight: 700;
+          margin-bottom: 4px;
+          color: #374151;
+        }
 
-    .tnb-mob-form-submit {
-      background: var(--tnb-primary);
-      color: #ffffff;
-      border: none;
-      border-radius: 10px;
-      padding: 11px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 4px;
-    }
+        .tnb-mob-field input,
+        .tnb-mob-field select {
+          width: 100%;
+          padding: 9px 11px;
+          border: 1px solid #d1d5db;
+          border-radius: 9px;
+          font-size: 14px;
+          color: #111827;
+        }
 
-    .tnb-mob-form-submit:hover {
-      background: var(--tnb-primary-dark);
-    }
+        .tnb-mob-form-submit {
+          background: var(--tnb-primary);
+          color: #ffffff;
+          border: none;
+          border-radius: 10px;
+          padding: 11px;
+          font-size: 14px;
+          font-weight: 700;
+          cursor: pointer;
+          margin-top: 4px;
+        }
 
-    @media (max-width: 640px) {
-      .tnb-mob-wrapper {
-        padding: 16px;
-      }
+        .tnb-mob-form-submit:hover {
+          background: var(--tnb-primary-dark);
+        }
 
-      .tnb-mob-title {
-        font-size: 19px;
-      }
+        @media (max-width: 640px) {
+          .tnb-mob-wrapper {
+            padding: 16px;
+          }
 
-      .tnb-mob-controls {
-        justify-content: stretch;
-      }
+          .tnb-mob-title {
+            font-size: 19px;
+          }
 
-      .tnb-mob-search {
-        max-width: none;
-      }
-    }
-  </style>
+          .tnb-mob-controls {
+            justify-content: stretch;
+          }
 
-  <div class="tnb-mob-header">
-    <div>
-      <span class="tnb-mob-badge">Mobilidade &amp; Entregas • Tem No Bairro</span>
-      <h2 class="tnb-mob-title">Motoristas de App, Delivery e Taxistas</h2>
-      <p class="tnb-mob-subtitle">
-        Chame profissionais da região em Maracanaú, Pacatuba e Maranguape direto no WhatsApp, sem atravessadores.
-      </p>
-    </div>
-    <button type="button" id="tnbMobOpenModalBtn" class="tnb-mob-btn-register">
-      + Cadastrar como Motorista / Entregador
-    </button>
-  </div>
+          .tnb-mob-search {
+            max-width: none;
+          }
+        }
+      </style>
 
-  <div class="tnb-mob-filters">
-    <div id="tnbMobTabs" class="tnb-mob-tabs" role="tablist" aria-label="Filtrar por categoria">
-      <button type="button" class="tnb-mob-tab is-active" data-categoria="todos">Todos</button>
-      <button type="button" class="tnb-mob-tab" data-categoria="app">Motorista de App</button>
-      <button type="button" class="tnb-mob-tab" data-categoria="delivery">Delivery / Moto</button>
-      <button type="button" class="tnb-mob-tab" data-categoria="bike">Delivery / Bicicleta</button>
-      <button type="button" class="tnb-mob-tab" data-categoria="taxi">Taxista</button>
-    </div>
-
-    <div class="tnb-mob-controls">
-      <select id="tnbMobCidadeSelect" class="tnb-mob-select" aria-label="Filtrar por cidade">
-        <option value="todas">Todas as cidades</option>
-        <option value="Maracanaú">Maracanaú</option>
-        <option value="Pacatuba">Pacatuba</option>
-        <option value="Maranguape">Maranguape</option>
-      </select>
-
-      <input
-        type="search"
-        id="tnbMobSearchInput"
-        class="tnb-mob-search"
-        placeholder="Buscar bairro, veículo ou nome..."
-        aria-label="Buscar motorista ou entregador"
-      />
-    </div>
-  </div>
-
-  <div id="tnbMobGrid" class="tnb-mob-grid" aria-live="polite"></div>
-
-  <!-- Modal de Cadastro -->
-  <div id="tnbMobModalBackdrop" class="tnb-mob-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tnbMobModalTitle">
-    <div class="tnb-mob-modal">
-      <div class="tnb-mob-modal-header">
-        <h3 id="tnbMobModalTitle" class="tnb-mob-modal-title">Cadastrar Motorista / Entregador</h3>
-        <button type="button" id="tnbMobCloseModalBtn" class="tnb-mob-modal-close" aria-label="Fechar janela">&times;</button>
+      <div class="tnb-mob-header">
+        <div>
+          <span class="tnb-mob-badge">Mobilidade &amp; Entregas • Tem No Bairro</span>
+          <h2 class="tnb-mob-title">Motoristas de App, Delivery e Taxistas</h2>
+          <p class="tnb-mob-subtitle">
+            Chame profissionais da região em Maracanaú, Pacatuba e Maranguape direto no WhatsApp, sem atravessadores.
+          </p>
+        </div>
+        <button type="button" id="tnbMobOpenModalBtn" class="tnb-mob-btn-register">
+          + Cadastrar como Motorista / Entregador
+        </button>
       </div>
 
-      <form id="tnbMobRegisterForm" class="tnb-mob-form">
-        <div class="tnb-mob-field">
-          <label for="tnbMobNome">Nome completo ou apelido *</label>
-          <input type="text" id="tnbMobNome" name="nome" required placeholder="Ex.: Carlos Henrique" />
+      <div class="tnb-mob-filters">
+        <div id="tnbMobTabs" class="tnb-mob-tabs" role="tablist" aria-label="Filtrar por categoria">
+          <button type="button" class="tnb-mob-tab is-active" data-categoria="todos">Todos</button>
+          <button type="button" class="tnb-mob-tab" data-categoria="app">Motorista de App</button>
+          <button type="button" class="tnb-mob-tab" data-categoria="delivery">Delivery / Moto</button>
+          <button type="button" class="tnb-mob-tab" data-categoria="bike">Delivery / Bicicleta</button>
+          <button type="button" class="tnb-mob-tab" data-categoria="taxi">Taxista</button>
         </div>
 
-        <div class="tnb-mob-field">
-          <label for="tnbMobCategoria">Modalidade *</label>
-          <select id="tnbMobCategoria" name="categoria" required>
-            <option value="app">Motorista de App</option>
-            <option value="delivery">Delivery / Moto</option>
-            <option value="bike">Delivery / Bicicleta</option>
-            <option value="taxi">Taxista</option>
-          </select>
-        </div>
-
-        <div class="tnb-mob-field">
-          <label for="tnbMobCidade">Cidade *</label>
-          <select id="tnbMobCidade" name="cidade" required>
+        <div class="tnb-mob-controls">
+          <select id="tnbMobCidadeSelect" class="tnb-mob-select" aria-label="Filtrar por cidade">
+            <option value="todas">Todas as cidades</option>
             <option value="Maracanaú">Maracanaú</option>
             <option value="Pacatuba">Pacatuba</option>
             <option value="Maranguape">Maranguape</option>
           </select>
+
+          <input
+            type="search"
+            id="tnbMobSearchInput"
+            class="tnb-mob-search"
+            placeholder="Buscar bairro, veículo ou nome..."
+            aria-label="Buscar motorista ou entregador"
+          />
         </div>
+      </div>
 
-        <div class="tnb-mob-field">
-          <label for="tnbMobBairro">Bairro / Região de atuação *</label>
-          <input type="text" id="tnbMobBairro" name="bairro" required placeholder="Ex.: Timbó, Centro, Jereissati" />
+      <div id="tnbMobGrid" class="tnb-mob-grid" aria-live="polite"></div>
+
+      <!-- Modal de Cadastro -->
+      <div id="tnbMobModalBackdrop" class="tnb-mob-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tnbMobModalTitle">
+        <div class="tnb-mob-modal">
+          <div class="tnb-mob-modal-header">
+            <h3 id="tnbMobModalTitle" class="tnb-mob-modal-title">Cadastrar Motorista / Entregador</h3>
+            <button type="button" id="tnbMobCloseModalBtn" class="tnb-mob-modal-close" aria-label="Fechar janela">&times;</button>
+          </div>
+
+          <form id="tnbMobRegisterForm" class="tnb-mob-form">
+            <div class="tnb-mob-field">
+              <label for="tnbMobNome">Nome completo ou apelido *</label>
+              <input type="text" id="tnbMobNome" name="nome" required placeholder="Ex.: Carlos Henrique" />
+            </div>
+
+            <div class="tnb-mob-field">
+              <label for="tnbMobCategoria">Modalidade *</label>
+              <select id="tnbMobCategoria" name="categoria" required>
+                <option value="app">Motorista de App</option>
+                <option value="delivery">Delivery / Moto</option>
+                <option value="bike">Delivery / Bicicleta</option>
+                <option value="taxi">Taxista</option>
+              </select>
+            </div>
+
+            <div class="tnb-mob-field">
+              <label for="tnbMobCidade">Cidade *</label>
+              <select id="tnbMobCidade" name="cidade" required>
+                <option value="Maracanaú">Maracanaú</option>
+                <option value="Pacatuba">Pacatuba</option>
+                <option value="Maranguape">Maranguape</option>
+              </select>
+            </div>
+
+            <div class="tnb-mob-field">
+              <label for="tnbMobBairro">Bairro / Região de atuação *</label>
+              <input type="text" id="tnbMobBairro" name="bairro" required placeholder="Ex.: Timbó, Centro, Jereissati" />
+            </div>
+
+            <div class="tnb-mob-field">
+              <label for="tnbMobVeiculo">Veículo *</label>
+              <input type="text" id="tnbMobVeiculo" name="veiculo" required placeholder="Ex.: Sedan Ar-Condicionado ou Moto 160cc" />
+            </div>
+
+            <div class="tnb-mob-field">
+              <label for="tnbMobWhatsapp">WhatsApp (com DDD) *</label>
+              <input type="tel" id="tnbMobWhatsapp" name="whatsapp" required placeholder="Ex.: 85999999999" />
+            </div>
+
+            <button type="submit" class="tnb-mob-form-submit">
+              Enviar Cadastro via WhatsApp do Tem No Bairro
+            </button>
+          </form>
         </div>
+      </div>
 
-        <div class="tnb-mob-field">
-          <label for="tnbMobVeiculo">Veículo *</label>
-          <input type="text" id="tnbMobVeiculo" name="veiculo" required placeholder="Ex.: Sedan Ar-Condicionado ou Moto 160cc" />
-        </div>
+      <script>
+        (function () {
+          "use strict";
 
-        <div class="tnb-mob-field">
-          <label for="tnbMobWhatsapp">WhatsApp (com DDD) *</label>
-          <input type="tel" id="tnbMobWhatsapp" name="whatsapp" required placeholder="Ex.: 85999999999" />
-        </div>
+          const STORAGE_KEY = "tnb_mobilidade_profissionais_v1";
+          const CENTRAL_WHATSAPP = "5585921033841";
 
-        <button type="submit" class="tnb-mob-form-submit">
-          Enviar Cadastro via WhatsApp do Tem No Bairro
-        </button>
-      </form>
-    </div>
-  </div>
+          const DADOS_INICIAIS = [
+            {
+              id: "mob-1",
+              nome: "Marcos Almeida",
+              categoria: "app",
+              categoriaLabel: "Motorista de App",
+              cidade: "Maracanaú",
+              bairro: "Timbó e Centro",
+              veiculo: "Carro Sedan • Ar-condicionado",
+              horario: "Seg a Sáb • 06h às 22h",
+              status: "Disponível",
+              whatsapp: "5585921033841"
+            },
+            {
+              id: "mob-2",
+              nome: "Diego Silva",
+              categoria: "delivery",
+              categoriaLabel: "Delivery / Moto",
+              cidade: "Maracanaú",
+              bairro: "Jereissati I e II",
+              veiculo: "Moto 160cc • Baú térmico",
+              horario: "Todos os dias • 11h às 23h",
+              status: "Disponível",
+              whatsapp: "5585921033841"
+            },
+            {
+              id: "mob-3",
+              nome: "Raimundo Nonato",
+              categoria: "taxi",
+              categoriaLabel: "Taxista",
+              cidade: "Maranguape",
+              bairro: "Centro e adjacências",
+              veiculo: "Táxi Executivo • 4 portas",
+              horario: "24h sob agendamento",
+              status: "Agenda / Sob consulta",
+              whatsapp: "5585921033841"
+            },
+            {
+              id: "mob-4",
+              nome: "Lucas Ferreira",
+              categoria: "delivery",
+              categoriaLabel: "Delivery / Moto",
+              cidade: "Pacatuba",
+              bairro: "Centro e Jutaí",
+              veiculo: "Moto 150cc • Entregas rápidas",
+              horario: "Seg a Dom • 08h às 21h",
+              status: "Disponível",
+              whatsapp: "5585921033841"
+            }
+          ];
 
-  <script>
-    (function () {
-      "use strict";
+          function sanitizarTelefone(fone) {
+            const digitos = String(fone || "").replace(/\D+/g, "");
+            if (!digitos) return CENTRAL_WHATSAPP;
+            return digitos.startsWith("55") ? digitos : "55" + digitos;
+          }
 
-      const STORAGE_KEY = "tnb_mobilidade_profissionais_v1";
-      const CENTRAL_WHATSAPP = "5585921033841";
+          function escaparHtml(texto) {
+            return String(texto || "")
+              .replace(/&/g, "&amp;")
+              .replace(/</g, "&lt;")
+              .replace(/>/g, "&gt;")
+              .replace(/"/g, "&quot;")
+              .replace(/'/g, "&#39;");
+          }
 
-      const DADOS_INICIAIS = [
-        {
-          id: "mob-1",
-          nome: "Marcos Almeida",
-          categoria: "app",
-          categoriaLabel: "Motorista de App",
-          cidade: "Maracanaú",
-          bairro: "Timbó e Centro",
-          veiculo: "Carro Sedan • Ar-condicionado",
-          horario: "Seg a Sáb • 06h às 22h",
-          status: "Disponível",
-          whatsapp: "5585921033841"
-        },
-        {
-          id: "mob-2",
-          nome: "Diego Silva",
-          categoria: "delivery",
-          categoriaLabel: "Delivery / Moto",
-          cidade: "Maracanaú",
-          bairro: "Jereissati I e II",
-          veiculo: "Moto 160cc • Baú térmico",
-          horario: "Todos os dias • 11h às 23h",
-          status: "Disponível",
-          whatsapp: "5585921033841"
-        },
-        {
-          id: "mob-3",
-          nome: "Raimundo Nonato",
-          categoria: "taxi",
-          categoriaLabel: "Taxista",
-          cidade: "Maranguape",
-          bairro: "Centro e adjacências",
-          veiculo: "Táxi Executivo • 4 portas",
-          horario: "24h sob agendamento",
-          status: "Agenda / Sob consulta",
-          whatsapp: "5585921033841"
-        },
-        {
-          id: "mob-4",
-          nome: "Lucas Ferreira",
-          categoria: "delivery",
-          categoriaLabel: "Delivery / Moto",
-          cidade: "Pacatuba",
-          bairro: "Centro e Jutaí",
-          veiculo: "Moto 150cc • Entregas rápidas",
-          horario: "Seg a Dom • 08h às 21h",
-          status: "Disponível",
-          whatsapp: "5585921033841"
-        }
-      ];
+          function carregarProfissionais() {
+            try {
+              const bruto = localStorage.getItem(STORAGE_KEY);
+              if (!bruto) return DADOS_INICIAIS.slice();
+              const parsed = JSON.parse(bruto);
+              return Array.isArray(parsed) && parsed.length > 0 ? parsed : DADOS_INICIAIS.slice();
+            } catch (err) {
+              return DADOS_INICIAIS.slice();
+            }
+          }
 
-      function sanitizarTelefone(fone) {
-        const digitos = String(fone || "").replace(/\D+/g, "");
-        if (!digitos) return CENTRAL_WHATSAPP;
-        return digitos.startsWith("55") ? digitos : "55" + digitos;
-      }
+          function salvarProfissionais(lista) {
+            try {
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
+            } catch (err) {
+              // Ignora erro de armazenamento privado/cheio sem quebrar a UI
+            }
+          }
 
-      function escaparHtml(texto) {
-        return String(texto || "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;")
-          .replace(/'/g, "&#39;");
-      }
+          let profissionais = carregarProfissionais();
+          let filtroCategoria = "todos";
+          let filtroCidade = "todas";
+          let termoBusca = "";
 
-      function carregarProfissionais() {
-        try {
-          const bruto = localStorage.getItem(STORAGE_KEY);
-          if (!bruto) return DADOS_INICIAIS.slice();
-          const parsed = JSON.parse(bruto);
-          return Array.isArray(parsed) && parsed.length > 0 ? parsed : DADOS_INICIAIS.slice();
-        } catch (err) {
-          return DADOS_INICIAIS.slice();
-        }
-      }
+          const gridEl = document.getElementById("tnbMobGrid");
+          const tabsEl = document.getElementById("tnbMobTabs");
+          const cidadeSelectEl = document.getElementById("tnbMobCidadeSelect");
+          const searchInputEl = document.getElementById("tnbMobSearchInput");
+          const modalBackdropEl = document.getElementById("tnbMobModalBackdrop");
+          const openModalBtn = document.getElementById("tnbMobOpenModalBtn");
+          const closeModalBtn = document.getElementById("tnbMobCloseModalBtn");
+          const registerFormEl = document.getElementById("tnbMobRegisterForm");
 
-      function salvarProfissionais(lista) {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
-        } catch (err) {
-          // Ignora erro de armazenamento privado/cheio sem quebrar a UI
-        }
-      }
+          function montarLinkWhatsApp(item) {
+            const fone = sanitizarTelefone(item.whatsapp);
+            const msg =
+              "Olá! Vi o perfil de " +
+              item.nome +
+              " (" +
+              item.categoriaLabel +
+              " - " +
+              item.cidade +
+              "/" +
+              item.bairro +
+              ") no app Tem No Bairro e gostaria de solicitar atendimento.";
+            return "https://wa.me/" + fone + "?text=" + encodeURIComponent(msg);
+          }
 
-      let profissionais = carregarProfissionais();
-      let filtroCategoria = "todos";
-      let filtroCidade = "todas";
-      let termoBusca = "";
+          function renderizarCards() {
+            if (!gridEl) return;
 
-      const gridEl = document.getElementById("tnbMobGrid");
-      const tabsEl = document.getElementById("tnbMobTabs");
-      const cidadeSelectEl = document.getElementById("tnbMobCidadeSelect");
-      const searchInputEl = document.getElementById("tnbMobSearchInput");
-      const modalBackdropEl = document.getElementById("tnbMobModalBackdrop");
-      const openModalBtn = document.getElementById("tnbMobOpenModalBtn");
-      const closeModalBtn = document.getElementById("tnbMobCloseModalBtn");
-      const registerFormEl = document.getElementById("tnbMobRegisterForm");
+            const buscaNormalizada = termoBusca.trim().toLowerCase();
+            const filtrados = profissionais.filter((item) => {
+              const matchCategoria = filtroCategoria === "todos" || item.categoria === filtroCategoria;
+              const matchCidade = filtroCidade === "todas" || item.cidade === filtroCidade;
+              const textoAlvo = (
+                item.nome +
+                " " +
+                item.categoriaLabel +
+                " " +
+                item.cidade +
+                " " +
+                item.bairro +
+                " " +
+                item.veiculo
+              ).toLowerCase();
+              const matchBusca = !buscaNormalizada || textoAlvo.includes(buscaNormalizada);
+              return matchCategoria && matchCidade && matchBusca;
+            });
 
-      function montarLinkWhatsApp(item) {
-        const fone = sanitizarTelefone(item.whatsapp);
-        const msg =
-          "Olá! Vi o perfil de " +
-          item.nome +
-          " (" +
-          item.categoriaLabel +
-          " - " +
-          item.cidade +
-          "/" +
-          item.bairro +
-          ") no app Tem No Bairro e gostaria de solicitar atendimento.";
-        return "https://wa.me/" + fone + "?text=" + encodeURIComponent(msg);
-      }
+            if (filtrados.length === 0) {
+              gridEl.innerHTML =
+                '<div class="tnb-mob-empty">Nenhum motorista ou entregador encontrado com esses filtros. Tente limpar a busca ou cadastrar um profissional.</div>';
+              return;
+            }
 
-      function renderizarCards() {
-        if (!gridEl) return;
+            gridEl.innerHTML = filtrados
+              .map((item) => {
+                const isDisponivel = String(item.status || "").toLowerCase().includes("dispon");
+                const statusClass = isDisponivel ? "is-disponivel" : "is-agenda";
+                const waUrl = montarLinkWhatsApp(item);
 
-        const buscaNormalizada = termoBusca.trim().toLowerCase();
-        const filtrados = profissionais.filter((item) => {
-          const matchCategoria = filtroCategoria === "todos" || item.categoria === filtroCategoria;
-          const matchCidade = filtroCidade === "todas" || item.cidade === filtroCidade;
-          const textoAlvo = (
-            item.nome +
-            " " +
-            item.categoriaLabel +
-            " " +
-            item.cidade +
-            " " +
-            item.bairro +
-            " " +
-            item.veiculo
-          ).toLowerCase();
-          const matchBusca = !buscaNormalizada || textoAlvo.includes(buscaNormalizada);
-          return matchCategoria && matchCidade && matchBusca;
-        });
+                return (
+                  '<article class="tnb-mob-card">' +
+                  '  <div>' +
+                  '    <div class="tnb-mob-card-top">' +
+                  '      <div>' +
+                  '        <h3 class="tnb-mob-name">' + escaparHtml(item.nome) + "</h3>" +
+                  '        <div class="tnb-mob-role">' + escaparHtml(item.categoriaLabel) + "</div>" +
+                  "      </div>" +
+                  '      <span class="tnb-mob-status ' + statusClass + '">' + escaparHtml(item.status) + "</span>" +
+                  "    </div>" +
+                  '    <div class="tnb-mob-meta" style="margin-top: 10px;">' +
+                  "      <span><strong>Região:</strong> " + escaparHtml(item.cidade) + " — " + escaparHtml(item.bairro) + "</span>" +
+                  "      <span><strong>Veículo:</strong> " + escaparHtml(item.veiculo) + "</span>" +
+                  "      <span><strong>Atendimento:</strong> " + escaparHtml(item.horario) + "</span>" +
+                  "    </div>" +
+                  "  </div>" +
+                  '  <div class="tnb-mob-actions">' +
+                  '    <a class="tnb-mob-btn-wa" href="' + escaparHtml(waUrl) + '" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>' +
+                  "  </div>" +
+                  "</article>"
+                );
+              })
+              .join("");
+          }
 
-        if (filtrados.length === 0) {
-          gridEl.innerHTML =
-            '<div class="tnb-mob-empty">Nenhum motorista ou entregador encontrado com esses filtros. Tente limpar a busca ou cadastrar um profissional.</div>';
-          return;
-        }
+          if (tabsEl) {
+            tabsEl.addEventListener("click", function (event) {
+              const btn = event.target.closest(".tnb-mob-tab");
+              if (!btn) return;
 
-        gridEl.innerHTML = filtrados
-          .map((item) => {
-            const isDisponivel = String(item.status || "").toLowerCase().includes("dispon");
-            const statusClass = isDisponivel ? "is-disponivel" : "is-agenda";
-            const waUrl = montarLinkWhatsApp(item);
+              filtroCategoria = btn.getAttribute("data-categoria") || "todos";
+              tabsEl.querySelectorAll(".tnb-mob-tab").forEach((el) => {
+                el.classList.toggle("is-active", el === btn);
+              });
+              renderizarCards();
+            });
+          }
 
-            return (
-              '<article class="tnb-mob-card">' +
-              '  <div>' +
-              '    <div class="tnb-mob-card-top">' +
-              '      <div>' +
-              '        <h3 class="tnb-mob-name">' + escaparHtml(item.nome) + "</h3>" +
-              '        <div class="tnb-mob-role">' + escaparHtml(item.categoriaLabel) + "</div>" +
-              "      </div>" +
-              '      <span class="tnb-mob-status ' + statusClass + '">' + escaparHtml(item.status) + "</span>" +
-              "    </div>" +
-              '    <div class="tnb-mob-meta" style="margin-top: 10px;">' +
-              "      <span><strong>Região:</strong> " + escaparHtml(item.cidade) + " — " + escaparHtml(item.bairro) + "</span>" +
-              "      <span><strong>Veículo:</strong> " + escaparHtml(item.veiculo) + "</span>" +
-              "      <span><strong>Atendimento:</strong> " + escaparHtml(item.horario) + "</span>" +
-              "    </div>" +
-              "  </div>" +
-              '  <div class="tnb-mob-actions">' +
-              '    <a class="tnb-mob-btn-wa" href="' + escaparHtml(waUrl) + '" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>' +
-              "  </div>" +
-              "</article>"
-            );
-          })
-          .join("");
-      }
+          if (cidadeSelectEl) {
+            cidadeSelectEl.addEventListener("change", function (event) {
+              filtroCidade = event.target.value || "todas";
+              renderizarCards();
+            });
+          }
 
-      if (tabsEl) {
-        tabsEl.addEventListener("click", function (event) {
-          const btn = event.target.closest(".tnb-mob-tab");
-          if (!btn) return;
+          if (searchInputEl) {
+            searchInputEl.addEventListener("input", function (event) {
+              termoBusca = event.target.value || "";
+              renderizarCards();
+            });
+          }
 
-          filtroCategoria = btn.getAttribute("data-categoria") || "todos";
-          tabsEl.querySelectorAll(".tnb-mob-tab").forEach((el) => {
-            el.classList.toggle("is-active", el === btn);
+          function abrirModal() {
+            if (!modalBackdropEl) return;
+            modalBackdropEl.classList.add("is-open");
+            const nomeInput = document.getElementById("tnbMobNome");
+            if (nomeInput) nomeInput.focus();
+          }
+
+          function fecharModal() {
+            if (!modalBackdropEl) return;
+            modalBackdropEl.classList.remove("is-open");
+          }
+
+          if (openModalBtn) openModalBtn.addEventListener("click", abrirModal);
+          if (closeModalBtn) closeModalBtn.addEventListener("click", fecharModal);
+
+          if (modalBackdropEl) {
+            modalBackdropEl.addEventListener("click", function (event) {
+              if (event.target === modalBackdropEl) fecharModal();
+            });
+          }
+
+          document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape" && modalBackdropEl && modalBackdropEl.classList.contains("is-open")) {
+              fecharModal();
+            }
           });
-          renderizarCards();
-        });
-      }
 
-      if (cidadeSelectEl) {
-        cidadeSelectEl.addEventListener("change", function (event) {
-          filtroCidade = event.target.value || "todas";
-          renderizarCards();
-        });
-      }
+          if (registerFormEl) {
+            registerFormEl.addEventListener("submit", function (event) {
+              event.preventDefault();
 
-      if (searchInputEl) {
-        searchInputEl.addEventListener("input", function (event) {
-          termoBusca = event.target.value || "";
-          renderizarCards();
-        });
-      }
+              const nome = (document.getElementById("tnbMobNome")?.value || "").trim();
+              const categoria = document.getElementById("tnbMobCategoria")?.value || "app";
+              const cidade = document.getElementById("tnbMobCidade")?.value || "Maracanaú";
+              const bairro = (document.getElementById("tnbMobBairro")?.value || "").trim();
+              const veiculo = (document.getElementById("tnbMobVeiculo")?.value || "").trim();
+              const whatsapp = sanitizarTelefone(document.getElementById("tnbMobWhatsapp")?.value || "");
 
-      function abrirModal() {
-        if (!modalBackdropEl) return;
-        modalBackdropEl.classList.add("is-open");
-        const nomeInput = document.getElementById("tnbMobNome");
-        if (nomeInput) nomeInput.focus();
-      }
+              if (!nome || !bairro || !veiculo) return;
 
-      function fecharModal() {
-        if (!modalBackdropEl) return;
-        modalBackdropEl.classList.remove("is-open");
-      }
+              const mapaCategorias = {
+                app: "Motorista de App",
+                delivery: "Delivery / Moto",
+                bike: "Delivery / Bicicleta",
+                taxi: "Taxista"
+              };
 
-      if (openModalBtn) openModalBtn.addEventListener("click", abrirModal);
-      if (closeModalBtn) closeModalBtn.addEventListener("click", fecharModal);
+              const novoRegistro = {
+                id: "mob-" + Date.now(),
+                nome: nome,
+                categoria: categoria,
+                categoriaLabel: mapaCategorias[categoria] || "Motorista de App",
+                cidade: cidade,
+                bairro: bairro,
+                veiculo: veiculo,
+                horario: "A combinar via WhatsApp",
+                status: "Disponível",
+                whatsapp: whatsapp
+              };
 
-      if (modalBackdropEl) {
-        modalBackdropEl.addEventListener("click", function (event) {
-          if (event.target === modalBackdropEl) fecharModal();
-        });
-      }
+              profissionais.unshift(novoRegistro);
+              salvarProfissionais(profissionais);
+              renderizarCards();
+              registerFormEl.reset();
+              fecharModal();
 
-      document.addEventListener("keydown", function (event) {
-        if (event.key === "Escape" && modalBackdropEl && modalBackdropEl.classList.contains("is-open")) {
-          fecharModal();
-        }
-      });
+              const resumoCadastro =
+                "Olá Tem No Bairro! Quero cadastrar meu perfil na aba de Mobilidade/Delivery:\n" +
+                "• Nome: " + nome + "\n" +
+                "• Modalidade: " + novoRegistro.categoriaLabel + "\n" +
+                "• Cidade/Bairro: " + cidade + " - " + bairro + "\n" +
+                "• Veículo: " + veiculo + "\n" +
+                "• WhatsApp: " + whatsapp;
 
-      if (registerFormEl) {
-        registerFormEl.addEventListener("submit", function (event) {
-          event.preventDefault();
+              const urlCadastro = "https://wa.me/" + CENTRAL_WHATSAPP + "?text=" + encodeURIComponent(resumoCadastro);
+              window.open(urlCadastro, "_blank", "noopener,noreferrer");
+            });
+          }
 
-          const nome = (document.getElementById("tnbMobNome")?.value || "").trim();
-          const categoria = document.getElementById("tnbMobCategoria")?.value || "app";
-          const cidade = document.getElementById("tnbMobCidade")?.value || "Maracanaú";
-          const bairro = (document.getElementById("tnbMobBairro")?.value || "").trim();
-          const veiculo = (document.getElementById("tnbMobVeiculo")?.value || "").trim();
-          const whatsapp = sanitizarTelefone(document.getElementById("tnbMobWhatsapp")?.value || "");
-
-          if (!nome || !bairro || !veiculo) return;
-
-          const mapaCategorias = {
-            app: "Motorista de App",
-            delivery: "Delivery / Moto",
-            bike: "Delivery / Bicicleta",
-            taxi: "Taxista"
+          window.TNB_MOBILIDADE = {
+            setLista: function (novaLista) {
+              if (!Array.isArray(novaLista)) return;
+              profissionais = novaLista.slice();
+              salvarProfissionais(profissionais);
+              renderizarCards();
+            },
+            getLista: function () {
+              return profissionais.slice();
+            }
           };
 
-          const novoRegistro = {
-            id: "mob-" + Date.now(),
-            nome: nome,
-            categoria: categoria,
-            categoriaLabel: mapaCategorias[categoria] || "Motorista de App",
-            cidade: cidade,
-            bairro: bairro,
-            veiculo: veiculo,
-            horario: "A combinar via WhatsApp",
-            status: "Disponível",
-            whatsapp: whatsapp
-          };
-
-          profissionais.unshift(novoRegistro);
-          salvarProfissionais(profissionais);
           renderizarCards();
-          registerFormEl.reset();
-          fecharModal();
+        })();
+      </script>
+    </section>
 
-          const resumoCadastro =
-            "Olá Tem No Bairro! Quero cadastrar meu perfil na aba de Mobilidade/Delivery:\n" +
-            "• Nome: " + nome + "\n" +
-            "• Modalidade: " + novoRegistro.categoriaLabel + "\n" +
-            "• Cidade/Bairro: " + cidade + " - " + bairro + "\n" +
-            "• Veículo: " + veiculo + "\n" +
-            "• WhatsApp: " + whatsapp;
-
-          const urlCadastro = "https://wa.me/" + CENTRAL_WHATSAPP + "?text=" + encodeURIComponent(resumoCadastro);
-          window.open(urlCadastro, "_blank", "noopener,noreferrer");
-        });
-      }
-
-      // Hook opcional para sincronizar com Google Sheets / painel futuro via window.TNB_MOBILIDADE
-      window.TNB_MOBILIDADE = {
-        setLista: function (novaLista) {
-          if (!Array.isArray(novaLista)) return;
-          profissionais = novaLista.slice();
-          salvarProfissionais(profissionais);
-          renderizarCards();
-        },
-        getLista: function () {
-          return profissionais.slice();
-        }
-      };
-
-      renderizarCards();
-    })();
-  </script>
-</section>
     <!-- VITRINE DE COMÉRCIOS -->
     <section id="vitrineComercios" class="bg-slate-50 py-10 sm:py-14 border-b border-slate-200/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-7">
@@ -1439,7 +1347,7 @@
                 </div>
 
                 <a href="https://temnobairro.app.br/parceiros.html#secaoGrupoB" class="bg-emerald-500 hover:bg-emerald-600 text-navy-950 font-extrabold text-xs sm:text-sm px-5 py-3.5 rounded-2xl shadow-lg transition flex items-center gap-2 self-start lg:self-auto whitespace-nowrap">
-                    <i class="fa-solid fa-house-medical"></i> Anunciar Meu Imóvel / Espaço (Grupo B)
+                    <i class="fa-solid fa-house-medical"></i> Anunciar Meu Imóvel / Espaço
                 </a>
             </div>
 
@@ -1478,43 +1386,17 @@
                         Ver todos os imóveis e espaços
                     </button>
                     <a href="https://temnobairro.app.br/parceiros.html#secaoGrupoB" class="bg-emerald-500 hover:bg-emerald-600 text-navy-950 font-extrabold text-xs px-5 py-3 rounded-xl transition">
-                        Anunciar Meu Espaço (Grupo B)
+                        Anunciar Meu Espaço
                     </a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- CHAMADA PARA PÁGINA DE PARCEIROS / DIVULGAÇÃO -->
-    <section id="secaoPlanos" class="bg-navy-950 text-white py-14 sm:py-16 relative overflow-hidden">
-        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-5 relative z-10">
-            <span class="bg-brand-500/20 text-brand-400 border border-brand-500/30 text-xs font-extrabold px-4 py-1.5 rounded-full uppercase tracking-wider inline-block">
-                Divulgação Direcionada
-            </span>
-            <h3 class="text-2xl sm:text-4xl font-extrabold text-white tracking-tight">
-                Lojistas (Grupo A), Proprietários (Grupo B) e Motoristas têm página dedicada
-            </h3>
-            <p class="text-sm sm:text-base text-slate-300 max-w-2xl mx-auto">
-                Veja os planos mensais para comércios, cadastre seu veículo/táxi/delivery sem taxas abusivas ou divulgue seu imóvel, sala ou espaço por 30, 60 e 90 dias.
-            </p>
-            <div class="pt-2 flex flex-wrap justify-center gap-3">
-                <a href="https://temnobairro.app.br/parceiros.html#secaoMotoristasDelivery" onclick="trackTNBEvent('secao_planos_motoristas')" class="bg-amber-400 hover:bg-amber-300 text-navy-950 font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-lg transition flex items-center gap-2">
-                    <i class="fa-solid fa-motorcycle"></i> Motoristas, Táxi & Delivery
-                </a>
-                <a href="https://temnobairro.app.br/parceiros.html#secaoGrupoA" class="bg-brand-500 hover:bg-brand-600 text-navy-950 font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-lg transition flex items-center gap-2">
-                    <i class="fa-solid fa-store"></i> Ver Planos para Comércio (Grupo A)
-                </a>
-                <a href="https://temnobairro.app.br/parceiros.html#secaoGrupoB" class="bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-lg transition flex items-center gap-2">
-                    <i class="fa-solid fa-house-flag"></i> Anunciar Imóvel / Espaço (Grupo B)
-                </a>
-            </div>
-        </div>
-    </section>
-
     <!-- UTILIDADE PÚBLICA & SERVIÇOS ESSENCIAIS -->
-    <section id="utilidadePublica" class="bg-white py-14 sm:py-16 border-t border-slate-200">
+    <section id="utilidadePublica" class="bg-slate-50 py-14 sm:py-16 border-b border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-            <div class="bg-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm space-y-6">
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-sm space-y-6">
                 <div class="flex items-center justify-between flex-wrap gap-3 border-b border-slate-200 pb-4">
                     <div class="flex items-center gap-3.5">
                         <div class="w-11 h-11 rounded-2xl bg-brand-500 text-navy-950 flex items-center justify-center text-lg shadow">
@@ -1553,6 +1435,52 @@
         </div>
     </section>
 
+    <!-- BANNER ÚNICO UNIFICADO DE CONVERSÃO (COMÉRCIOS, SERVIÇOS, MOBILIDADE/DELIVERY E IMÓVEIS) -->
+    <section id="secaoPlanos" class="bg-navy-900 py-12 sm:py-16 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="rounded-3xl bg-navy-950 text-white p-6 sm:p-10 border border-brand-500/35 shadow-2xl">
+                <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                    <div class="max-w-2xl space-y-2.5">
+                        <span class="inline-flex items-center gap-1.5 rounded-full bg-brand-500/20 border border-brand-400/40 px-3.5 py-1 text-[11px] font-extrabold uppercase tracking-wider text-brand-300">
+                            <i class="fa-solid fa-bullhorn"></i> Divulgação Direcionada • Zero Comissão
+                        </span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-snug">
+                            Tem comércio, serviço, veículo de entrega ou imóvel na região?
+                        </h3>
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            Receba pedidos, corridas, entregas e contatos direto no seu WhatsApp em Maracanaú, Pacatuba e Maranguape — com planos acessíveis e sem repasse abusivo por venda.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-3 shrink-0">
+                        <a href="https://temnobairro.app.br/parceiros.html" onclick="trackTNBEvent('banner_unificado_ver_planos')" class="inline-flex items-center justify-center gap-2 rounded-2xl bg-brand-500 hover:bg-brand-600 text-navy-950 font-black px-6 py-3.5 text-xs sm:text-sm shadow-lg transition">
+                            <i class="fa-solid fa-rocket"></i> Ver Planos e Cadastrar
+                        </a>
+                        <a href="https://temnobairro.app.br/parceiros.html#secaoMotoristasDelivery" onclick="trackTNBEvent('banner_unificado_motoristas')" class="inline-flex items-center justify-center gap-2 rounded-2xl bg-white/10 hover:bg-white/15 text-white border border-white/15 font-bold px-5 py-3.5 text-xs sm:text-sm transition">
+                            <i class="fa-solid fa-bicycle text-brand-400"></i> Motoristas &amp; Bike Bairro
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Resumo objetivo dos 3 perfis dentro do mesmo banner -->
+                <div class="mt-7 pt-6 border-t border-white/10 grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs">
+                    <div class="rounded-2xl bg-white/5 p-4 border border-white/10">
+                        <p class="font-extrabold text-brand-400 text-sm">Comércios &amp; Serviços</p>
+                        <p class="text-slate-300 mt-1 leading-relaxed">Planos mensais a partir de R$ 39,90/mês com vitrine no bairro e contato direto no WhatsApp.</p>
+                    </div>
+                    <div class="rounded-2xl bg-white/5 p-4 border border-white/10">
+                        <p class="font-extrabold text-brand-400 text-sm">Motoristas, Táxi &amp; Delivery</p>
+                        <p class="text-slate-300 mt-1 leading-relaxed">Faça seu horário sem taxas abusivas; inclui plano Bike Bairro a R$ 29,90/mês por 6 meses.</p>
+                    </div>
+                    <div class="rounded-2xl bg-white/5 p-4 border border-white/10">
+                        <p class="font-extrabold text-brand-400 text-sm">Imóveis &amp; Espaços</p>
+                        <p class="text-slate-300 mt-1 leading-relaxed">Divulgação direta do proprietário por 30, 60 ou 90 dias sem intermediários.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- BOTÃO FLUTUANTE WHATSAPP -->
     <a href="https://wa.me/5585921033841?text=Olá%20Robinson!%20Tenho%20dúvidas%20sobre%20o%20cadastro%20no%20Tem%20No%20Bairro." 
        target="_blank" 
@@ -1579,24 +1507,24 @@
                 <button type="button" onclick="openIndicateModal()" class="hover:text-brand-400 transition flex items-center gap-1.5 cursor-pointer text-brand-400 font-semibold"><i class="fa-solid fa-gift text-base"></i> Indicar Comércio</button>
                 <button type="button" onclick="openTermsModal()" class="hover:text-white transition cursor-pointer underline">Termos de Uso</button>
                 <button type="button" onclick="openPrivacyModal()" class="hover:text-white transition cursor-pointer underline">Privacidade (LGPD)</button>
-    </div>
+            </div>
 
-  <div class="w-full flex flex-col items-center gap-3 mt-2">
-      <div class="flex flex-wrap justify-center items-center gap-3 text-xs sm:text-sm text-slate-300 font-semibold">
-        <span class="text-white font-bold">Cidades atendidas:</span>
-        <a href="/maracanau.html" class="hover:text-brand-400 transition">Comércio em Maracanaú</a>
-        <span>•</span>
-        <a href="/pacatuba.html" class="hover:text-brand-400 transition">Comércio em Pacatuba</a>
-        <span>•</span>
-        <a href="/maranguape.html" class="hover:text-brand-400 transition">Comércio em Maranguape</a>
-      </div>
+            <div class="w-full flex flex-col items-center gap-3 mt-2">
+                <div class="flex flex-wrap justify-center items-center gap-3 text-xs sm:text-sm text-slate-300 font-semibold">
+                    <span class="text-white font-bold">Cidades atendidas:</span>
+                    <a href="/maracanau.html" class="hover:text-brand-400 transition">Comércio em Maracanaú</a>
+                    <span>•</span>
+                    <a href="/pacatuba.html" class="hover:text-brand-400 transition">Comércio em Pacatuba</a>
+                    <span>•</span>
+                    <a href="/maranguape.html" class="hover:text-brand-400 transition">Comércio em Maranguape</a>
+                </div>
 
-      <div class="bg-navy-900/80 rounded-2xl p-4 max-w-2xl mx-auto border border-white/10 text-xs text-slate-400 text-center">
-        <strong class="text-slate-300">CNPJ:</strong> 69.805.020/0001-36 | Maracanaú - CE
-      </div>
-    </div>
-  </div>
-</footer>
+                <div class="bg-navy-900/80 rounded-2xl p-4 max-w-2xl mx-auto border border-white/10 text-xs text-slate-400 text-center">
+                    <strong class="text-slate-300">CNPJ:</strong> 69.805.020/0001-36 | Maracanaú - CE
+                </div>
+            </div>
+        </div>
+    </footer>
 
     <!-- MODAIS -->
     <div id="installAppModal" class="fixed inset-0 bg-navy-950/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
@@ -1622,137 +1550,132 @@
             </button>
         </div>
     </div>
-  <!-- BOTÃO FLUTUANTE TIRA-DÚVIDAS (CANTO INFERIOR ESQUERDO) -->
-<button type="button" onclick="openFaqModal()" aria-label="Abrir Tira-Dúvidas" class="fixed bottom-5 left-4 z-40 inline-flex items-center gap-2 rounded-full bg-navy-950 hover:bg-brand-500 text-white hover:text-navy-950 border-2 border-brand-500 shadow-xl px-4 py-3 text-xs sm:text-sm font-extrabold transition cursor-pointer">
-  <i class="fa-solid fa-circle-question text-brand-400 group-hover:text-navy-950 text-base"></i>
-  <span>Dúvidas?</span>
-</button>
 
-<!-- MODAL TIRA-DÚVIDAS (FAQ) -->
-<div id="faqModal" onclick="if(event.target === this) closeFaqModal()" class="fixed inset-0 bg-navy-950/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
-  <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
-    
-    <!-- Cabeçalho do Modal -->
-    <div class="bg-navy-950 text-white px-6 py-5 flex items-center justify-between border-b border-white/10">
-      <div>
-        <span class="text-[11px] uppercase tracking-wider font-extrabold text-brand-400 block">Central de Ajuda Rápida</span>
-        <h3 class="text-xl sm:text-2xl font-black">Como funciona o Tem No Bairro?</h3>
-      </div>
-      <button type="button" onclick="closeFaqModal()" aria-label="Fechar" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition cursor-pointer">
-        <i class="fa-solid fa-xmark text-lg"></i>
-      </button>
-    </div>
+    <!-- BOTÃO FLUTUANTE TIRA-DÚVIDAS (CANTO INFERIOR ESQUERDO) -->
+    <button type="button" onclick="openFaqModal()" aria-label="Abrir Tira-Dúvidas" class="fixed bottom-5 left-4 z-40 inline-flex items-center gap-2 rounded-full bg-navy-950 hover:bg-brand-500 text-white hover:text-navy-950 border-2 border-brand-500 shadow-xl px-4 py-3 text-xs sm:text-sm font-extrabold transition cursor-pointer">
+      <i class="fa-solid fa-circle-question text-brand-400 text-base"></i>
+      <span>Dúvidas?</span>
+    </button>
 
-    <!-- Lista de Perguntas e Respostas (Sanfona) -->
-    <div class="p-5 sm:p-6 overflow-y-auto space-y-3 text-slate-700">
-      
-      <details class="group rounded-2xl border border-slate-200 bg-slate-50 p-4 open:bg-white open:border-brand-400 transition" open>
-        <summary class="flex items-center justify-between gap-3 font-extrabold text-navy-950 cursor-pointer list-none text-sm sm:text-base">
-          <span>1. Para que serve o Tem No Bairro?</span>
-          <i class="fa-solid fa-chevron-down text-brand-600 text-xs transition-transform group-open:rotate-180"></i>
-        </summary>
-        <p class="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
-          O <strong>Tem No Bairro</strong> é um guia comercial e de serviços locais criado para conectar moradores de <strong>Maracanaú, Pacatuba e Maranguape</strong> diretamente aos comércios, prestadores de serviços, imóveis, motoristas e entregadores da própria região — sem aplicativos intermediários e sem taxas abusivas.
-        </p>
-      </details>
-
-      <details class="group rounded-2xl border border-slate-200 bg-slate-50 p-4 open:bg-white open:border-brand-400 transition">
-        <summary class="flex items-center justify-between gap-3 font-extrabold text-navy-950 cursor-pointer list-none text-sm sm:text-base">
-          <span>2. Para quais públicos a plataforma foi feita?</span>
-          <i class="fa-solid fa-chevron-down text-brand-600 text-xs transition-transform group-open:rotate-180"></i>
-        </summary>
-        <div class="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed space-y-1.5">
-          <p>• <strong>Moradores:</strong> encontram lojas, lanchonetes, oficinas, serviços, imóveis e transporte rápido com contato direto no WhatsApp.</p>
-          <p>• <strong>Comércios e Prestadores:</strong> ganham vitrine digital local e recebem pedidos direto no WhatsApp sem pagar comissão por venda.</p>
-          <p>• <strong>Proprietários de Imóveis:</strong> divulgam casas, pontos comerciais e galpões direto com o dono.</p>
-          <p>• <strong>Motoristas e Entregadores:</strong> profissionais de carro (Uber/99), táxi, moto e delivery de bicicleta (Bike Bairro) recebem corridas e entregas direto do cliente.</p>
+    <!-- MODAL TIRA-DÚVIDAS (FAQ) -->
+    <div id="faqModal" onclick="if(event.target === this) closeFaqModal()" class="fixed inset-0 bg-navy-950/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+      <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col shadow-2xl border border-slate-200 overflow-hidden">
+        
+        <div class="bg-navy-950 text-white px-6 py-5 flex items-center justify-between border-b border-white/10">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider font-extrabold text-brand-400 block">Central de Ajuda Rápida</span>
+            <h3 class="text-xl sm:text-2xl font-black">Como funciona o Tem No Bairro?</h3>
+          </div>
+          <button type="button" onclick="closeFaqModal()" aria-label="Fechar" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition cursor-pointer">
+            <i class="fa-solid fa-xmark text-lg"></i>
+          </button>
         </div>
-      </details>
 
-      <details class="group rounded-2xl border border-slate-200 bg-slate-50 p-4 open:bg-white open:border-brand-400 transition">
-        <summary class="flex items-center justify-between gap-3 font-extrabold text-navy-950 cursor-pointer list-none text-sm sm:text-base">
-          <span>3. O morador paga alguma coisa para usar ou pedir?</span>
-          <i class="fa-solid fa-chevron-down text-brand-600 text-xs transition-transform group-open:rotate-180"></i>
-        </summary>
-        <p class="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
-          <strong>Não! É 100% gratuito para quem busca.</strong> Você navega pelos bairros, escolhe a loja, o imóvel ou o motorista e clica no botão para conversar diretamente pelo WhatsApp.
-        </p>
-      </details>
+        <div class="p-5 sm:p-6 overflow-y-auto space-y-3 text-slate-700">
+          <details class="group rounded-2xl border border-slate-200 bg-slate-50 p-4 open:bg-white open:border-brand-400 transition" open>
+            <summary class="flex items-center justify-between gap-3 font-extrabold text-navy-950 cursor-pointer list-none text-sm sm:text-base">
+              <span>1. Para que serve o Tem No Bairro?</span>
+              <i class="fa-solid fa-chevron-down text-brand-600 text-xs transition-transform group-open:rotate-180"></i>
+            </summary>
+            <p class="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              O <strong>Tem No Bairro</strong> é um guia comercial e de serviços locais criado para conectar moradores de <strong>Maracanaú, Pacatuba e Maranguape</strong> diretamente aos comércios, prestadores de serviços, imóveis, motoristas e entregadores da própria região — sem aplicativos intermediários e sem taxas abusivas.
+            </p>
+          </details>
 
-      <details class="group rounded-2xl border border-slate-200 bg-slate-50 p-4 open:bg-white open:border-brand-400 transition">
-        <summary class="flex items-center justify-between gap-3 font-extrabold text-navy-950 cursor-pointer list-none text-sm sm:text-base">
-          <span>4. Como faço para cadastrar meu comércio, imóvel ou serviço?</span>
-          <i class="fa-solid fa-chevron-down text-brand-600 text-xs transition-transform group-open:rotate-180"></i>
-        </summary>
-        <p class="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
-          É simples e rápido: acesse a aba <a href="/parceiros.html" class="text-brand-600 font-bold underline">Parceiros &amp; Divulgação</a>, escolha o plano ideal para o seu perfil (Comércio, Imóveis ou Mobilidade/Delivery) e preencha o formulário de cadastro. Nossa equipe ativa sua vitrine em até 24h úteis.
-        </p>
-      </details>
+          <details class="group rounded-2xl border border-slate-200 bg-slate-50 p-4 open:bg-white open:border-brand-400 transition">
+            <summary class="flex items-center justify-between gap-3 font-extrabold text-navy-950 cursor-pointer list-none text-sm sm:text-base">
+              <span>2. Para quais públicos a plataforma foi feita?</span>
+              <i class="fa-solid fa-chevron-down text-brand-600 text-xs transition-transform group-open:rotate-180"></i>
+            </summary>
+            <div class="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed space-y-1.5">
+              <p>• <strong>Moradores:</strong> encontram lojas, lanchonetes, oficinas, serviços, imóveis e transporte rápido com contato direto no WhatsApp.</p>
+              <p>• <strong>Comércios e Prestadores:</strong> ganham vitrine digital local e recebem pedidos direto no WhatsApp sem pagar comissão por venda.</p>
+              <p>• <strong>Proprietários de Imóveis:</strong> divulgam casas, pontos comerciais e galpões direto com o dono.</p>
+              <p>• <strong>Motoristas e Entregadores:</strong> profissionais de carro (Uber/99), táxi, moto e delivery de bicicleta (Bike Bairro) recebem corridas e entregas direto do cliente.</p>
+            </div>
+          </details>
 
-      <details class="group rounded-2xl border border-slate-200 bg-slate-50 p-4 open:bg-white open:border-brand-400 transition">
-        <summary class="flex items-center justify-between gap-3 font-extrabold text-navy-950 cursor-pointer list-none text-sm sm:text-base">
-          <span>5. Vocês cobram comissão sobre vendas, corridas ou entregas?</span>
-          <i class="fa-solid fa-chevron-down text-brand-600 text-xs transition-transform group-open:rotate-180"></i>
-        </summary>
-        <p class="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
-          <strong>Zero comissão!</strong> O parceiro paga apenas uma assinatura mensal fixa (ou pacote único no caso de imóveis) e fica com <strong>100% do lucro</strong> de cada venda, serviço, corrida ou entrega combinada pelo WhatsApp.
-        </p>
-      </details>
+          <details class="group rounded-2xl border border-slate-200 bg-slate-50 p-4 open:bg-white open:border-brand-400 transition">
+            <summary class="flex items-center justify-between gap-3 font-extrabold text-navy-950 cursor-pointer list-none text-sm sm:text-base">
+              <span>3. O morador paga alguma coisa para usar ou pedir?</span>
+              <i class="fa-solid fa-chevron-down text-brand-600 text-xs transition-transform group-open:rotate-180"></i>
+            </summary>
+            <p class="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              <strong>Não! É 100% gratuito para quem busca.</strong> Você navega pelos bairros, escolhe a loja, o imóvel ou o motorista e clica no botão para conversar diretamente pelo WhatsApp.
+            </p>
+          </details>
 
-      <details class="group rounded-2xl border border-slate-200 bg-slate-50 p-4 open:bg-white open:border-brand-400 transition">
-        <summary class="flex items-center justify-between gap-3 font-extrabold text-navy-950 cursor-pointer list-none text-sm sm:text-base">
-          <span>6. Como funciona o plano promocional Bike Bairro (Delivery de Bicicleta)?</span>
-          <i class="fa-solid fa-chevron-down text-brand-600 text-xs transition-transform group-open:rotate-180"></i>
-        </summary>
-        <p class="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
-          Entregadores que trabalham de bicicleta nos bairros contam com uma condição especial de adesão por <strong>R$ 29,90/mês durante 6 meses</strong>, aparecendo na vitrine de entregas da região para receber chamados diretos de lanchonetes, comércios e moradores.
-        </p>
-      </details>
+          <details class="group rounded-2xl border border-slate-200 bg-slate-50 p-4 open:bg-white open:border-brand-400 transition">
+            <summary class="flex items-center justify-between gap-3 font-extrabold text-navy-950 cursor-pointer list-none text-sm sm:text-base">
+              <span>4. Como faço para cadastrar meu comércio, imóvel ou serviço?</span>
+              <i class="fa-solid fa-chevron-down text-brand-600 text-xs transition-transform group-open:rotate-180"></i>
+            </summary>
+            <p class="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              É simples e rápido: acesse a aba <a href="/parceiros.html" class="text-brand-600 font-bold underline">Parceiros &amp; Divulgação</a>, escolha o plano ideal para o seu perfil (Comércio, Imóveis ou Mobilidade/Delivery) e preencha o formulário de cadastro. Nossa equipe ativa sua vitrine em até 24h úteis.
+            </p>
+          </details>
 
-      <details class="group rounded-2xl border border-slate-200 bg-slate-50 p-4 open:bg-white open:border-brand-400 transition">
-        <summary class="flex items-center justify-between gap-3 font-extrabold text-navy-950 cursor-pointer list-none text-sm sm:text-base">
-          <span>7. Como instalo o Tem No Bairro no meu celular?</span>
-          <i class="fa-solid fa-chevron-down text-brand-600 text-xs transition-transform group-open:rotate-180"></i>
-        </summary>
-        <p class="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
-          Você não precisa ocupar memória baixando na loja de aplicativos. Clique no botão <strong>Instalar Aplicativo</strong> no topo ou no rodapé do site (ou em <em>"Adicionar à tela inicial"</em> no navegador do seu celular) e use como um app nativo.
-        </p>
-      </details>
+          <details class="group rounded-2xl border border-slate-200 bg-slate-50 p-4 open:bg-white open:border-brand-400 transition">
+            <summary class="flex items-center justify-between gap-3 font-extrabold text-navy-950 cursor-pointer list-none text-sm sm:text-base">
+              <span>5. Vocês cobram comissão sobre vendas, corridas ou entregas?</span>
+              <i class="fa-solid fa-chevron-down text-brand-600 text-xs transition-transform group-open:rotate-180"></i>
+            </summary>
+            <p class="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              <strong>Zero comissão!</strong> O parceiro paga apenas uma assinatura mensal fixa (ou pacote único no caso de imóveis) e fica com <strong>100% do lucro</strong> de cada venda, serviço, corrida ou entrega combinada pelo WhatsApp.
+            </p>
+          </details>
 
-    </div>
+          <details class="group rounded-2xl border border-slate-200 bg-slate-50 p-4 open:bg-white open:border-brand-400 transition">
+            <summary class="flex items-center justify-between gap-3 font-extrabold text-navy-950 cursor-pointer list-none text-sm sm:text-base">
+              <span>6. Como funciona o plano promocional Bike Bairro (Delivery de Bicicleta)?</span>
+              <i class="fa-solid fa-chevron-down text-brand-600 text-xs transition-transform group-open:rotate-180"></i>
+            </summary>
+            <p class="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Entregadores que trabalham de bicicleta nos bairros contam com uma condição especial de adesão por <strong>R$ 29,90/mês durante 6 meses</strong>, aparecendo na vitrine de entregas da região para receber chamados diretos de lanchonetes, comércios e moradores.
+            </p>
+          </details>
 
-    <!-- Rodapé do Modal -->
-    <div class="bg-slate-50 px-6 py-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
-      <span class="text-xs text-slate-500 text-center sm:text-left">Ainda ficou com alguma dúvida?</span>
-      <div class="flex items-center gap-2 w-full sm:w-auto">
-        <a href="/parceiros.html" class="flex-1 sm:flex-initial text-center rounded-xl bg-navy-950 hover:bg-navy-800 text-white font-bold px-4 py-2.5 text-xs transition">
-          Ver Planos
-        </a>
-        <a href="https://wa.me/5585921033841?text=Ol%C3%A1!%20Vi%20o%20Tira-D%C3%BAvidas%20no%20site%20TEM%20NO%20BAIRRO%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold px-4 py-2.5 text-xs transition">
-          <i class="fa-brands fa-whatsapp text-sm"></i> Falar no WhatsApp
-        </a>
+          <details class="group rounded-2xl border border-slate-200 bg-slate-50 p-4 open:bg-white open:border-brand-400 transition">
+            <summary class="flex items-center justify-between gap-3 font-extrabold text-navy-950 cursor-pointer list-none text-sm sm:text-base">
+              <span>7. Como instalo o Tem No Bairro no meu celular?</span>
+              <i class="fa-solid fa-chevron-down text-brand-600 text-xs transition-transform group-open:rotate-180"></i>
+            </summary>
+            <p class="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Você não precisa ocupar memória baixando na loja de aplicativos. Clique no botão <strong>Instalar Aplicativo</strong> no topo ou no rodapé do site (ou em <em>"Adicionar à tela inicial"</em> no navegador do seu celular) e use como um app nativo.
+            </p>
+          </details>
+        </div>
+
+        <div class="bg-slate-50 px-6 py-4 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3">
+          <span class="text-xs text-slate-500 text-center sm:text-left">Ainda ficou com alguma dúvida?</span>
+          <div class="flex items-center gap-2 w-full sm:w-auto">
+            <a href="/parceiros.html" class="flex-1 sm:flex-initial text-center rounded-xl bg-navy-950 hover:bg-navy-800 text-white font-bold px-4 py-2.5 text-xs transition">
+              Ver Planos
+            </a>
+            <a href="https://wa.me/5585921033841?text=Ol%C3%A1!%20Vi%20o%20Tira-D%C3%BAvidas%20no%20site%20TEM%20NO%20BAIRRO%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold px-4 py-2.5 text-xs transition">
+              <i class="fa-brands fa-whatsapp text-sm"></i> Falar no WhatsApp
+            </a>
+          </div>
+        </div>
       </div>
     </div>
 
-  </div>
-</div>
-
-<script>
-  function openFaqModal() {
-    const modal = document.getElementById('faqModal');
-    if (modal) {
-      modal.classList.remove('hidden');
-      document.body.style.overflow = 'hidden';
-    }
-  }
-  function closeFaqModal() {
-    const modal = document.getElementById('faqModal');
-    if (modal) {
-      modal.classList.add('hidden');
-      document.body.style.overflow = '';
-    }
-  }
-</script>
+    <script>
+      function openFaqModal() {
+        const modal = document.getElementById('faqModal');
+        if (modal) {
+          modal.classList.remove('hidden');
+          document.body.style.overflow = 'hidden';
+        }
+      }
+      function closeFaqModal() {
+        const modal = document.getElementById('faqModal');
+        if (modal) {
+          modal.classList.add('hidden');
+          document.body.style.overflow = '';
+        }
+      }
+    </script>
 
     <div id="detailModal" class="fixed inset-0 bg-navy-950/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-3 sm:p-6 overflow-y-auto">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl relative my-8 border border-slate-100 space-y-5">
