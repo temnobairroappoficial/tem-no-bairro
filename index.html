@@ -1274,6 +1274,20 @@
                     </button>
                 </div>
 
+                <!-- FILTRO RÁPIDO POR BAIRRO -->
+                <div class="flex items-center gap-2 overflow-x-auto pb-1 hide-scrollbar pt-1">
+                    <span class="text-[11px] font-extrabold text-navy-900 whitespace-nowrap flex items-center gap-1">
+                        <i class="fa-solid fa-map-pin text-brand-500"></i> Bairro:
+                    </span>
+                    <button type="button" onclick="selectNeighborhood('Todos')" id="neighBtn-Todos" class="neigh-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-navy-900 text-white whitespace-nowrap transition cursor-pointer">Todos</button>
+                    <button type="button" onclick="selectNeighborhood('Alto da Mangueira')" id="neighBtn-Alto da Mangueira" class="neigh-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 whitespace-nowrap transition cursor-pointer">Alto da Mangueira</button>
+                    <button type="button" onclick="selectNeighborhood('Timbó')" id="neighBtn-Timbó" class="neigh-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 whitespace-nowrap transition cursor-pointer">Timbó</button>
+                    <button type="button" onclick="selectNeighborhood('Jereissati')" id="neighBtn-Jereissati" class="neigh-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 whitespace-nowrap transition cursor-pointer">Jereissati</button>
+                    <button type="button" onclick="selectNeighborhood('Centro')" id="neighBtn-Centro" class="neigh-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 whitespace-nowrap transition cursor-pointer">Centro</button>
+                    <button type="button" onclick="selectNeighborhood('Pajuçara')" id="neighBtn-Pajuçara" class="neigh-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 whitespace-nowrap transition cursor-pointer">Pajuçara</button>
+                    <button type="button" onclick="selectNeighborhood('Lameirão')" id="neighBtn-Lameirão" class="neigh-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 whitespace-nowrap transition cursor-pointer">Lameirão</button>
+                </div>
+
                 <div class="flex items-center justify-between gap-3 overflow-x-auto pb-1 hide-scrollbar">
                     <div class="flex items-center gap-2">
                         <button type="button" onclick="selectCategory('Todos')" class="category-btn active bg-navy-900 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap shadow-sm transition cursor-pointer">
@@ -1464,9 +1478,14 @@
 
                 <!-- Resumo objetivo dos 3 perfis dentro do mesmo banner -->
                 <div class="mt-7 pt-6 border-t border-white/10 grid grid-cols-1 md:grid-cols-3 gap-3.5 text-xs">
-                    <div class="rounded-2xl bg-white/5 p-4 border border-white/10">
-                        <p class="font-extrabold text-brand-400 text-sm">Comércios &amp; Serviços</p>
-                        <p class="text-slate-300 mt-1 leading-relaxed">Planos mensais a partir de R$ 39,90/mês com vitrine no bairro e contato direto no WhatsApp.</p>
+                    <div class="rounded-2xl bg-brand-500/15 p-4 border border-brand-400/40">
+                        <div class="flex items-center justify-between gap-2">
+                            <p class="font-extrabold text-brand-400 text-sm">Comércios &amp; Serviços</p>
+                            <span class="bg-brand-500 text-navy-950 text-[10px] font-black px-2 py-0.5 rounded-full uppercase">15 Vagas Fundador</span>
+                        </div>
+                        <p class="text-slate-200 mt-1.5 leading-relaxed">
+                            <strong>R$ 39,90/mês</strong> (sem comissão por venda): perfil completo com fotos, Instagram, horário, cupom e botão direto para o seu WhatsApp.
+                        </p>
                     </div>
                     <div class="rounded-2xl bg-white/5 p-4 border border-white/10">
                         <p class="font-extrabold text-brand-400 text-sm">Motoristas, Táxi &amp; Delivery</p>
@@ -2135,6 +2154,7 @@
 
         let currentCategory = 'Todos';
         let currentCity = 'Todas';
+        let currentNeighborhood = 'Todos';
         let showOnlyFavorites = false;
         let showOnlyOpenNow = false;
         let businesses = [];
@@ -2732,6 +2752,16 @@
             renderProperties();
         }
 
+        function selectNeighborhood(neighName) {
+            currentNeighborhood = neighName;
+            document.querySelectorAll('.neigh-btn').forEach(btn => {
+                btn.className = btn.id === 'neighBtn-' + neighName
+                    ? 'neigh-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-navy-900 text-white whitespace-nowrap transition cursor-pointer'
+                    : 'neigh-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 whitespace-nowrap transition cursor-pointer';
+            });
+            renderBusinesses();
+        }
+
         function selectCategory(categoryName) {
             currentCategory = categoryName;
             document.querySelectorAll('.category-btn').forEach(btn => {
@@ -2765,10 +2795,13 @@
                 if (currentCategory === 'Fundadores' && !item.isFounder) return false;
                 if (currentCategory !== 'Todos' && currentCategory !== 'Fundadores' && (item.category || '').toLowerCase() !== currentCategory.toLowerCase()) return false;
                 if (currentCity !== 'Todas' && !(item.address || '').toLowerCase().includes(currentCity.toLowerCase())) return false;
-                return (item.name || '').toLowerCase().includes(searchVal) || (item.description || '').toLowerCase().includes(searchVal) || (item.address || '').toLowerCase().includes(searchVal);
+                if (currentNeighborhood !== 'Todos' && !(item.address || '').toLowerCase().includes(currentNeighborhood.toLowerCase())) return false;
+
+                const textoBusca = `${item.name || ''} ${item.description || ''} ${item.address || ''} ${item.category || ''} ${item.promo || ''}`.toLowerCase();
+                return textoBusca.includes(searchVal);
             });
 
-            document.getElementById('resultsCount').textContent = `Mostrando ${filtered.length} ${filtered.length === 1 ? 'comércio' : 'comércios'}${currentCity !== 'Todas' ? ' em ' + currentCity : ''}`;
+            document.getElementById('resultsCount').textContent = `Mostrando ${filtered.length} ${filtered.length === 1 ? 'comércio' : 'comércios'}${currentCity !== 'Todas' ? ' em ' + currentCity : ''}${currentNeighborhood !== 'Todos' ? ' • Bairro: ' + currentNeighborhood : ''}`;
             if (filtered.length === 0) { grid.classList.add('hidden'); emptyState.classList.remove('hidden'); return; }
             grid.classList.remove('hidden'); emptyState.classList.add('hidden');
 
@@ -3404,6 +3437,7 @@
             if (showOnlyOpenNow) toggleOpenNowFilter();
             if (showOnlyFavorites) toggleFavoritesTab();
             selectCategory('Todos');
+            selectNeighborhood('Todos');
             selectCity('Todas');
         }
         function openIndicateModal() { document.getElementById('indicateModal').classList.remove('hidden'); }
