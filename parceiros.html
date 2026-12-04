@@ -1,21 +1,34 @@
 <!DOCTYPE html>
 <html lang="pt-BR" class="overflow-x-hidden">
 <head>
-<!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=GTM-5XW55R4D"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=GTM-5XW55R4D"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'GTM-5XW55R4D');
+    </script>
 
-  gtag('config', 'GTM-5XW55R4D');
-</script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Parceiros, Motoristas, Táxi, Delivery e Espaços - TEM NO BAIRRO</title>
+    <meta name="description" content="Divulgue seu comércio, serviço, carro de app, táxi, moto, delivery de bicicleta ou imóvel em Maracanaú, Pacatuba e Maranguape. Contato direto no WhatsApp e zero comissão.">
+    <link rel="canonical" href="https://temnobairro.app.br/parceiros.html">
 
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Tem No Bairro">
+    <meta property="og:title" content="Anuncie no Tem No Bairro — Zero Comissão e Direto no WhatsApp">
+    <meta property="og:description" content="Planos acessíveis para comércios, motoristas de app, taxistas, entregadores e proprietários de imóveis em Maracanaú, Pacatuba e Maranguape.">
+    <meta property="og:url" content="https://temnobairro.app.br/parceiros.html">
+    <meta property="og:image" content="https://temnobairro.app.br/logo-casa-pino.jpeg">
+    <meta property="og:locale" content="pt_BR">
+
+    <!-- PWA / App -->
     <link rel="manifest" href="manifest.json">
     <meta name="theme-color" content="#0D134B">
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Tem No Bairro">
@@ -71,12 +84,12 @@
     <!-- TOPO / HEADER -->
     <header class="bg-navy-950 text-white shadow-lg border-b border-white/10 sticky top-0 z-30 w-full">
         <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-3 flex flex-wrap items-center justify-between gap-3">
-            <a href="https://temnobairro.app.br/index.html" class="flex items-center gap-2.5 min-w-0">
+            <a href="/index.html" class="flex items-center gap-2.5 min-w-0">
                 <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl overflow-hidden shadow-lg border-2 border-brand-500/60 bg-navy-900 flex items-center justify-center flex-shrink-0">
                     <img src="logo-casa-pino.jpeg" alt="Logo Tem No Bairro" class="w-full h-full object-cover">
                 </div>
                 <div class="min-w-0">
-                    <span class="block text-base sm:text-xl font-extrabold tracking-tight text-white whitespace-nowrap">
+                    <span class="block text-base sm:text-xl font-extrabold tracking-tight text-white whitespace-nowrap font-editorial">
                         TEM NO <span class="text-brand-500">BAIRRO</span>
                     </span>
                     <span class="block text-[11px] text-slate-300 font-medium truncate">
@@ -86,11 +99,11 @@
             </a>
 
             <nav class="flex items-center flex-wrap gap-2">
-                <a href="https://temnobairro.app.br/index.html" class="bg-white/10 hover:bg-white/20 text-white border border-white/15 font-semibold text-xs px-3.5 py-2.5 rounded-xl transition flex items-center gap-1.5 whitespace-nowrap">
-                    <i class="fa-solid fa-arrow-left text-brand-400"></i> Ver Vitrine & Imóveis
+                <a href="/index.html" class="bg-white/10 hover:bg-white/20 text-white border border-white/15 font-semibold text-xs px-3.5 py-2.5 rounded-xl transition flex items-center gap-1.5 whitespace-nowrap">
+                    <i class="fa-solid fa-arrow-left text-brand-400"></i> Ver Vitrine &amp; Imóveis
                 </a>
                 <a href="#secaoMotoristasDelivery" onclick="trackParceirosEvent('navegar_secao_motoristas_delivery')" class="bg-amber-400 hover:bg-amber-300 text-navy-950 font-extrabold text-xs px-3.5 py-2.5 rounded-xl shadow transition flex items-center gap-1.5 whitespace-nowrap">
-                    <i class="fa-solid fa-motorcycle"></i> Motoristas & Táxi
+                    <i class="fa-solid fa-motorcycle"></i> Motoristas &amp; Táxi
                 </a>
                 <a href="#secaoGrupoB" onclick="trackParceirosEvent('navegar_secao_grupo_b')" class="bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold text-xs px-3.5 py-2.5 rounded-xl shadow transition flex items-center gap-1.5 whitespace-nowrap">
                     <i class="fa-solid fa-house-flag"></i> Grupo B: Imóvel / Espaço
@@ -117,7 +130,7 @@
                 </p>
                 <div class="pt-2 flex flex-wrap gap-3">
                     <a href="#secaoMotoristasDelivery" onclick="trackParceirosEvent('hero_cta_motoristas_delivery')" class="bg-amber-400 hover:bg-amber-300 text-navy-950 font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-lg transition flex items-center gap-2">
-                        <i class="fa-solid fa-motorcycle"></i> Motoristas, Táxi & Delivery
+                        <i class="fa-solid fa-motorcycle"></i> Motoristas, Táxi &amp; Delivery
                     </a>
                     <a href="#secaoGrupoB" onclick="trackParceirosEvent('hero_cta_grupo_b')" class="bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow-lg transition flex items-center gap-2">
                         <i class="fa-solid fa-house-flag"></i> Grupo B: Planos de Imóvel / Espaço
@@ -135,7 +148,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             <div class="text-center max-w-3xl mx-auto space-y-3">
                 <span class="bg-amber-100 text-amber-900 border border-amber-200 text-xs font-extrabold px-4 py-1.5 rounded-full uppercase tracking-wider inline-block">
-                    Motoristas de App • Moto • Táxi & Delivery
+                    Motoristas de App • Moto • Táxi &amp; Delivery
                 </span>
                 <h2 class="text-2xl sm:text-4xl font-extrabold text-navy-950 tracking-tight">
                     Chega de taxas abusivas: <span class="text-brand-600">faça seu horário sem comissão</span>
@@ -149,8 +162,8 @@
                 <!-- OPÇÃO 1: MOTORISTA / MOTO APP -->
                 <div class="bg-slate-50 text-slate-800 rounded-3xl p-7 sm:p-8 border border-slate-200 shadow-md flex flex-col justify-between">
                     <div class="space-y-4">
-                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-brand-700">Carro & Moto App</span>
-                        <h3 class="text-xl font-extrabold text-navy-950">Motorista Particular & Moto</h3>
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-brand-700">Carro &amp; Moto App</span>
+                        <h3 class="text-xl font-extrabold text-navy-950">Motorista Particular &amp; Moto</h3>
                         <p class="text-xs text-slate-600 leading-relaxed">
                             Receba chamadas diretas de moradores do bairro para corridas, rotas fixas e deslocamentos sem descontos pesados por viagem.
                         </p>
@@ -160,7 +173,7 @@
                             <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i> Zero comissão sobre corridas</li>
                         </ul>
                     </div>
-                    <a href="https://tally.so/r/VpjbRy" target="_blank" rel="noopener noreferrer" onclick="trackParceirosEvent('cadastro_motorista_app', { categoria: 'carro_moto_app' })" class="mt-8 w-full text-center bg-navy-900 hover:bg-navy-800 text-white font-bold py-3.5 rounded-xl transition text-xs sm:text-sm block">
+                    <a href="https://tally.so/r/VpjbRy?grupo=mobilidade&modalidade=carro_moto_app" target="_blank" rel="noopener noreferrer" onclick="trackParceirosEvent('cadastro_motorista_app', { categoria: 'carro_moto_app' })" class="mt-8 w-full text-center bg-navy-900 hover:bg-navy-800 text-white font-bold py-3.5 rounded-xl transition text-xs sm:text-sm block">
                         Cadastrar Motorista / Moto App
                     </a>
                 </div>
@@ -174,7 +187,7 @@
                                 Destaque Local
                             </span>
                         </div>
-                        <h3 class="text-xl font-extrabold text-white">Táxi & Ponto Local</h3>
+                        <h3 class="text-xl font-extrabold text-white">Táxi &amp; Ponto Local</h3>
                         <p class="text-xs text-slate-300 leading-relaxed">
                             Esteja visível para quem busca táxi confiável no bairro, viagens rápidas ou atendimento direto por telefone e WhatsApp.
                         </p>
@@ -184,7 +197,7 @@
                             <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-brand-500"></i> Zero comissão por corrida</li>
                         </ul>
                     </div>
-                    <a href="https://tally.so/r/VpjbRy" target="_blank" rel="noopener noreferrer" onclick="trackParceirosEvent('cadastro_taxi', { categoria: 'taxi_local' })" class="mt-8 w-full text-center bg-brand-500 hover:bg-brand-600 text-navy-950 font-extrabold py-3.5 rounded-xl shadow-lg text-xs sm:text-sm transition block">
+                    <a href="https://tally.so/r/VpjbRy?grupo=mobilidade&modalidade=taxi_local" target="_blank" rel="noopener noreferrer" onclick="trackParceirosEvent('cadastro_taxi', { categoria: 'taxi_local' })" class="mt-8 w-full text-center bg-brand-500 hover:bg-brand-600 text-navy-950 font-extrabold py-3.5 rounded-xl shadow-lg text-xs sm:text-sm transition block">
                         Cadastrar Táxi Agora
                     </a>
                 </div>
@@ -193,7 +206,7 @@
                 <div class="bg-slate-50 text-slate-800 rounded-3xl p-7 sm:p-8 border border-slate-200 shadow-md flex flex-col justify-between">
                     <div class="space-y-4">
                         <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">Entregas Rápidas</span>
-                        <h3 class="text-xl font-extrabold text-navy-950">Delivery & Entregadores</h3>
+                        <h3 class="text-xl font-extrabold text-navy-950">Delivery &amp; Entregadores</h3>
                         <p class="text-xs text-slate-600 leading-relaxed">
                             Para motoboys e entregadores independentes que fazem entregas de encomendas, lanches e serviços no bairro.
                         </p>
@@ -203,51 +216,52 @@
                             <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i> Zero comissão sobre entregas</li>
                         </ul>
                     </div>
-                    <a href="https://tally.so/r/VpjbRy" target="_blank" rel="noopener noreferrer" onclick="trackParceirosEvent('cadastro_delivery', { categoria: 'delivery_entregas' })" class="mt-8 w-full text-center bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 rounded-xl transition text-xs sm:text-sm block">
+                    <a href="https://tally.so/r/VpjbRy?grupo=mobilidade&modalidade=delivery_moto" target="_blank" rel="noopener noreferrer" onclick="trackParceirosEvent('cadastro_delivery', { categoria: 'delivery_entregas' })" class="mt-8 w-full text-center bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 rounded-xl transition text-xs sm:text-sm block">
                         Cadastrar Delivery / Entregas
                     </a>
                 </div>
             </div>
-          <!-- Card Exclusivo: Delivery de Bicicleta (Bike Bairro) -->
-    <div class="rounded-3xl bg-gradient-to-br from-emerald-950 via-navy-950 to-navy-900 text-white p-6 md:p-8 border-2 border-emerald-400/60 shadow-xl">
-      <div class="inline-flex items-center gap-2 rounded-full bg-emerald-500/20 border border-emerald-400/40 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-emerald-300 mb-4">
-        <i class="fa-solid fa-bicycle"></i> Condição Especial de Adesão • 6 Meses
-      </div>
 
-      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
-        <div class="max-w-xl">
-          <h3 class="text-2xl md:text-3xl font-black leading-tight">
-            Delivery de Bicicleta <span class="text-brand-400">(Bike Bairro)</span>
-          </h3>
-          <p class="mt-2 text-slate-200 text-sm md:text-base">
-            Feito para quem faz entregas rápidas dentro do próprio bairro com agilidade e baixo custo. Receba chamados direto dos comércios e moradores no seu WhatsApp, sem taxas por entrega.
-          </p>
+            <!-- Card Exclusivo: Delivery de Bicicleta (Bike Bairro) -->
+            <div class="rounded-3xl bg-gradient-to-br from-emerald-950 via-navy-950 to-navy-900 text-white p-6 md:p-8 border-2 border-emerald-400/60 shadow-xl">
+                <div class="inline-flex items-center gap-2 rounded-full bg-emerald-500/20 border border-emerald-400/40 px-3 py-1 text-xs font-extrabold uppercase tracking-wider text-emerald-300 mb-4">
+                    <i class="fa-solid fa-bicycle"></i> Condição Especial de Adesão • 6 Meses
+                </div>
 
-          <ul class="mt-4 space-y-2 text-sm text-slate-200">
-            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Perfil na vitrine de entregas do seu bairro</li>
-            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Botão direto para o seu WhatsApp (100% do valor da entrega é seu)</li>
-            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Valor promocional garantido por 6 meses</li>
-          </ul>
-        </div>
+                <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+                    <div class="max-w-xl">
+                        <h3 class="text-2xl md:text-3xl font-black leading-tight">
+                            Delivery de Bicicleta <span class="text-brand-400">(Bike Bairro)</span>
+                        </h3>
+                        <p class="mt-2 text-slate-200 text-sm md:text-base">
+                            Feito para quem faz entregas rápidas dentro do próprio bairro com agilidade e baixo custo. Receba chamados direto dos comércios e moradores no seu WhatsApp, sem taxas por entrega.
+                        </p>
 
-        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-5 text-center min-w-[230px]">
-          <span class="text-xs uppercase tracking-wider text-emerald-300 font-bold block">Promoção de Adesão</span>
-          <div class="mt-1 flex items-baseline justify-center gap-1">
-            <span class="text-sm font-bold text-slate-300">R$</span>
-            <span class="text-4xl font-black text-white">29,90</span>
-            <span class="text-xs text-slate-300">/mês</span>
-          </div>
-          <p class="mt-1 text-xs text-slate-300">Válido por 6 meses • Sem comissão</p>
-          <a href="https://wa.me/5585921033841?text=Ol%C3%A1!%20Fa%C3%A7o%20delivery%20de%20bicicleta%20e%20quero%20garantir%20o%20plano%20promocional%20de%20R%24%2029%2C90%2Fm%C3%AAs%20no%20TEM%20NO%20BAIRRO." target="_blank" rel="noopener noreferrer" class="mt-4 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold px-4 py-3 text-sm transition">
-            <i class="fa-brands fa-whatsapp text-base"></i> Garantir Vaga Bike
-          </a>
-        </div>
-      </div>
-    </div>
+                        <ul class="mt-4 space-y-2 text-sm text-slate-200">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Perfil na vitrine de entregas do seu bairro</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Botão direto para o seu WhatsApp (100% do valor da entrega é seu)</li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-emerald-400"></i> Valor promocional garantido por 6 meses</li>
+                        </ul>
+                    </div>
+
+                    <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-5 text-center min-w-[230px]">
+                        <span class="text-xs uppercase tracking-wider text-emerald-300 font-bold block">Promoção de Adesão</span>
+                        <div class="mt-1 flex items-baseline justify-center gap-1">
+                            <span class="text-sm font-bold text-slate-300">R$</span>
+                            <span class="text-4xl font-black text-white">29,90</span>
+                            <span class="text-xs text-slate-300">/mês</span>
+                        </div>
+                        <p class="mt-1 text-xs text-slate-300">Válido por 6 meses • Sem comissão</p>
+                        <a href="https://wa.me/5585921033841?text=Ol%C3%A1!%20Fa%C3%A7o%20delivery%20de%20bicicleta%20e%20quero%20garantir%20o%20plano%20promocional%20de%20R%24%2029%2C90%2Fm%C3%AAs%20no%20TEM%20NO%20BAIRRO." target="_blank" rel="noopener noreferrer" onclick="trackParceirosEvent('cadastro_bike_bairro', { plano: 'bike_bairro', valor: '29.90' })" class="mt-4 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold px-4 py-3 text-sm transition">
+                            <i class="fa-brands fa-whatsapp text-base"></i> Garantir Vaga Bike
+                        </a>
+                    </div>
+                </div>
+            </div>
         </div>
     </section>
 
-    <!-- SEÇÃO DEDICADA GRUPO B: IMÓVEIS, SALAS E ESPAÇOS (3 CARDS + PROPAGANDA DE CONVERSÃO) -->
+    <!-- SEÇÃO DEDICADA GRUPO B: IMÓVEIS, SALAS E ESPAÇOS -->
     <section id="secaoGrupoB" class="py-14 sm:py-20 bg-slate-50 border-b border-slate-200">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
 
@@ -255,7 +269,7 @@
             <div class="text-center max-w-3xl mx-auto space-y-3">
                 <div class="flex flex-wrap items-center justify-center gap-2">
                     <span class="bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-extrabold px-4 py-1.5 rounded-full uppercase tracking-wider">
-                        Grupo B • Imóveis, Salas & Espaços
+                        Grupo B • Imóveis, Salas &amp; Espaços
                     </span>
                     <span class="bg-navy-950 text-brand-400 text-xs font-bold px-3.5 py-1.5 rounded-full">
                         Taxa Única • Zero Comissão
@@ -269,7 +283,7 @@
                 </p>
             </div>
 
-            <!-- PROPAGANDA DE CONVERSÃO (ANCORAGEM / POR MAIS TANTO VOCÊ LEVA TANTO) -->
+            <!-- PROPAGANDA DE CONVERSÃO -->
             <div class="rounded-3xl bg-gradient-to-r from-navy-950 via-navy-900 to-navy-950 text-white p-6 sm:p-8 border-2 border-emerald-400/50 shadow-2xl relative overflow-hidden">
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
                     <div class="space-y-3 max-w-2xl">
@@ -284,7 +298,6 @@
                         </p>
                     </div>
 
-                    <!-- Comparativo Visual "Por mais R$ X você ganha Y" -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 lg:w-[540px] flex-shrink-0">
                         <div class="bg-white/10 border border-emerald-400/40 rounded-2xl p-4 space-y-1.5">
                             <div class="flex items-center justify-between">
@@ -315,10 +328,10 @@
                 </div>
             </div>
 
-            <!-- 3 CARDS DO GRUPO B (COM DESTAQUE NO INTERMEDIÁRIO) -->
+            <!-- 3 CARDS DO GRUPO B -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-7 items-stretch pt-2">
 
-                <!-- CARD 1: ENTRADA / ÂNCORA (30 DIAS) -->
+                <!-- CARD 1: 30 DIAS -->
                 <div class="bg-white text-slate-800 rounded-3xl p-7 sm:p-8 border border-slate-200 shadow-md flex flex-col justify-between">
                     <div class="space-y-5">
                         <div>
@@ -334,18 +347,18 @@
                             <span class="block text-[11px] text-slate-500 mt-1">Pagamento único • Equivale a R$ 1,16 por dia</span>
                         </div>
                         <ul class="space-y-3 text-xs sm:text-sm text-slate-600">
-                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600 mt-0.5"></i> Card ativo por <strong>30 dias</strong> no mural Imóveis & Espaços</li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600 mt-0.5"></i> Card ativo por <strong>30 dias</strong> no mural Imóveis &amp; Espaços</li>
                             <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600 mt-0.5"></i> Galeria com fotos, endereço completo e rota "Como Chegar"</li>
                             <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600 mt-0.5"></i> Botão direto para o WhatsApp do proprietário</li>
                             <li class="flex items-start gap-2.5 text-slate-400"><i class="fa-solid fa-circle-xmark text-slate-300 mt-0.5"></i> Sem divulgação extra no Instagram oficial</li>
                         </ul>
                     </div>
-                    <a href="https://tally.so/r/VpjbRy" target="_blank" rel="noopener noreferrer" onclick="trackParceirosEvent('clique_plano_grupo_b', { plano: '30_dias_essencial', valor: '34.90' })" class="mt-8 w-full text-center bg-navy-900 hover:bg-navy-800 text-white font-bold py-3.5 px-4 rounded-xl transition text-xs sm:text-sm block">
+                    <a href="https://tally.so/r/VpjbRy?grupo=B&plano=30_dias_essencial" target="_blank" rel="noopener noreferrer" onclick="trackParceirosEvent('clique_plano_grupo_b', { plano: '30_dias_essencial', valor: '34.90' })" class="mt-8 w-full text-center bg-navy-900 hover:bg-navy-800 text-white font-bold py-3.5 px-4 rounded-xl transition text-xs sm:text-sm block">
                         Anunciar por 30 Dias (Grupo B)
                     </a>
                 </div>
 
-                <!-- CARD 2: INTERMEDIÁRIO ALVO DE CONVERSÃO (60 DIAS - MAIS ESCOLHIDO) -->
+                <!-- CARD 2: 60 DIAS -->
                 <div class="bg-navy-950 text-white rounded-3xl p-7 sm:p-8 border-2 border-emerald-400 shadow-2xl flex flex-col justify-between relative lg:-translate-y-2">
                     <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-emerald-400 text-navy-950 text-[11px] font-black uppercase px-4 py-1 rounded-full shadow-lg tracking-wider whitespace-nowrap">
                         <i class="fa-solid fa-star mr-1"></i> Mais Escolhido • Melhor Custo-Benefício
@@ -372,12 +385,12 @@
                             <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-emerald-400 mt-0.5"></i> Zero comissão sobre aluguel ou venda</li>
                         </ul>
                     </div>
-                    <a href="https://tally.so/r/VpjbRy" target="_blank" rel="noopener noreferrer" onclick="trackParceirosEvent('clique_plano_grupo_b', { plano: '60_dias_destaque', valor: '49.90' })" class="mt-8 w-full text-center bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold py-4 px-4 rounded-xl shadow-xl transition text-xs sm:text-sm block">
+                    <a href="https://tally.so/r/VpjbRy?grupo=B&plano=60_dias_destaque" target="_blank" rel="noopener noreferrer" onclick="trackParceirosEvent('clique_plano_grupo_b', { plano: '60_dias_destaque', valor: '49.90' })" class="mt-8 w-full text-center bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold py-4 px-4 rounded-xl shadow-xl transition text-xs sm:text-sm block">
                         Quero o Plano de 60 Dias (Grupo B)
                     </a>
                 </div>
 
-                <!-- CARD 3: ANCORAGEM SUPERIOR (90 DIAS - VITRINE TOTAL) -->
+                <!-- CARD 3: 90 DIAS -->
                 <div class="bg-white text-slate-800 rounded-3xl p-7 sm:p-8 border-2 border-brand-500/60 shadow-md flex flex-col justify-between">
                     <div class="space-y-5">
                         <div class="flex items-center justify-between gap-2">
@@ -386,7 +399,7 @@
                                 <h3 class="text-xl font-extrabold text-navy-950 mt-1">Anúncio Vitrine Total</h3>
                             </div>
                             <span class="bg-brand-100 text-brand-800 text-[10px] font-black uppercase px-2.5 py-1 rounded-full">
-                                Salas & Vendas
+                                Salas &amp; Vendas
                             </span>
                         </div>
                         <p class="text-xs text-slate-500">Para salas comerciais, pontos e imóveis à venda que exigem exposição máxima.</p>
@@ -399,13 +412,13 @@
                         </div>
                         <ul class="space-y-3 text-xs sm:text-sm text-slate-600">
                             <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-brand-600 mt-0.5"></i> <strong>90 dias no ar</strong> sem precisar renovar todo mês</li>
-                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-brand-600 mt-0.5"></i> <strong>Posição fixa no topo</strong> do mural Imóveis & Espaços</li>
+                            <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-brand-600 mt-0.5"></i> <strong>Posição fixa no topo</strong> do mural Imóveis &amp; Espaços</li>
                             <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-brand-600 mt-0.5"></i> <strong>2 divulgações no Instagram @temnobairro_oficial</strong></li>
                             <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-brand-600 mt-0.5"></i> Galeria completa, rota no mapa e WhatsApp direto</li>
                             <li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-brand-600 mt-0.5"></i> Zero comissão sobre aluguel ou venda</li>
                         </ul>
                     </div>
-                    <a href="https://tally.so/r/VpjbRy" target="_blank" rel="noopener noreferrer" onclick="trackParceirosEvent('clique_plano_grupo_b', { plano: '90_dias_vitrine_total', valor: '79.90' })" class="mt-8 w-full text-center bg-brand-500 hover:bg-brand-600 text-navy-950 font-extrabold py-3.5 px-4 rounded-xl shadow transition text-xs sm:text-sm block">
+                    <a href="https://tally.so/r/VpjbRy?grupo=B&plano=90_dias_vitrine_total" target="_blank" rel="noopener noreferrer" onclick="trackParceirosEvent('clique_plano_grupo_b', { plano: '90_dias_vitrine_total', valor: '79.90' })" class="mt-8 w-full text-center bg-brand-500 hover:bg-brand-600 text-navy-950 font-extrabold py-3.5 px-4 rounded-xl shadow transition text-xs sm:text-sm block">
                         Anunciar por 90 Dias (Grupo B)
                     </a>
                 </div>
@@ -421,7 +434,7 @@
                         <p class="text-emerald-900 mt-0.5">Clique no plano desejado acima, selecione <strong>GRUPO B - Quero anunciar meu Imóvel, Sala ou Espaço para Aluguel</strong> na primeira pergunta do formulário, envie os dados e fotos do espaço e finalize a ativação direto no WhatsApp.</p>
                     </div>
                 </div>
-                <a href="https://tally.so/r/VpjbRy" target="_blank" rel="noopener noreferrer" onclick="trackParceirosEvent('abrir_formulario_grupo_b')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-4 py-2.5 rounded-xl whitespace-nowrap transition">
+                <a href="https://tally.so/r/VpjbRy?grupo=B" target="_blank" rel="noopener noreferrer" onclick="trackParceirosEvent('abrir_formulario_grupo_b')" class="bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold px-4 py-2.5 rounded-xl whitespace-nowrap transition">
                     Abrir Formulário <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i>
                 </a>
             </div>
@@ -433,7 +446,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
             <div class="text-center max-w-2xl mx-auto space-y-3">
                 <span class="bg-brand-100 text-brand-800 border border-brand-200 text-xs font-extrabold px-4 py-1.5 rounded-full uppercase tracking-wider inline-block">
-                    Grupo A • Comércios & Prestadores de Serviço
+                    Grupo A • Comércios &amp; Prestadores de Serviço
                 </span>
                 <h2 class="text-2xl sm:text-4xl font-extrabold text-navy-950 tracking-tight">
                     Planos mensais para lojistas e serviços do bairro
@@ -450,7 +463,7 @@
                         <div class="flex items-center justify-between gap-2">
                             <h3 class="text-xl font-extrabold text-white">Parceiro Fundador</h3>
                             <span class="bg-brand-500 text-navy-950 text-[10px] font-black uppercase px-2.5 py-1 rounded-full">
-                                Condição Especial
+                                15 Vagas Fundador
                             </span>
                         </div>
                         <p class="text-xs text-slate-300">Para os primeiros parceiros que ajudam a consolidar a rede local.</p>
@@ -465,7 +478,7 @@
                             <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-brand-500"></i> Zero comissão sobre vendas</li>
                         </ul>
                     </div>
-                    <a href="https://tally.so/r/VpjbRy" target="_blank" rel="noopener noreferrer" onclick="trackParceirosEvent('clique_plano_grupo_a', { plano: 'parceiro_fundador', valor: '39.90' })" class="mt-8 w-full text-center bg-brand-500 hover:bg-brand-600 text-navy-950 font-extrabold py-3.5 rounded-xl shadow-lg text-xs sm:text-sm transition block">
+                    <a href="https://tally.so/r/VpjbRy?grupo=A&plano=parceiro_fundador" target="_blank" rel="noopener noreferrer" onclick="trackParceirosEvent('clique_plano_grupo_a', { plano: 'parceiro_fundador', valor: '39.90' })" class="mt-8 w-full text-center bg-brand-500 hover:bg-brand-600 text-navy-950 font-extrabold py-3.5 rounded-xl shadow-lg text-xs sm:text-sm transition block">
                         Cadastrar Comércio (Grupo A)
                     </a>
                 </div>
@@ -488,7 +501,7 @@
                             <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i> Zero comissão sobre vendas</li>
                         </ul>
                     </div>
-                    <a href="https://tally.so/r/VpjbRy" target="_blank" rel="noopener noreferrer" onclick="trackParceirosEvent('clique_plano_grupo_a', { plano: 'plano_regular', valor: '59.90' })" class="mt-8 w-full text-center bg-navy-900 hover:bg-navy-800 text-white font-bold py-3.5 rounded-xl transition text-xs sm:text-sm block">
+                    <a href="https://tally.so/r/VpjbRy?grupo=A&plano=plano_regular" target="_blank" rel="noopener noreferrer" onclick="trackParceirosEvent('clique_plano_grupo_a', { plano: 'plano_regular', valor: '59.90' })" class="mt-8 w-full text-center bg-navy-900 hover:bg-navy-800 text-white font-bold py-3.5 rounded-xl transition text-xs sm:text-sm block">
                         Escolher Plano Regular (Grupo A)
                     </a>
                 </div>
@@ -511,13 +524,22 @@
                             <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i> Zero comissão sobre vendas</li>
                         </ul>
                     </div>
-                    <a href="https://tally.so/r/VpjbRy" target="_blank" rel="noopener noreferrer" onclick="trackParceirosEvent('clique_plano_grupo_a', { plano: 'plano_premium', valor: '97.00' })" class="mt-8 w-full text-center bg-navy-900 hover:bg-navy-800 text-white font-bold py-3.5 rounded-xl transition text-xs sm:text-sm block">
+                    <a href="https://tally.so/r/VpjbRy?grupo=A&plano=plano_premium" target="_blank" rel="noopener noreferrer" onclick="trackParceirosEvent('clique_plano_grupo_a', { plano: 'plano_premium', valor: '97.00' })" class="mt-8 w-full text-center bg-navy-900 hover:bg-navy-800 text-white font-bold py-3.5 rounded-xl transition text-xs sm:text-sm block">
                         Escolher Plano Premium (Grupo A)
                     </a>
                 </div>
             </div>
         </div>
     </section>
+
+    <!-- BOTÃO FLUTUANTE WHATSAPP -->
+    <a href="https://wa.me/5585921033841?text=Olá%20Robinson!%20Estou%20na%20página%20de%20parceiros%20do%20Tem%20No%20Bairro%20e%20tenho%20uma%20dúvida."
+       target="_blank"
+       rel="noopener noreferrer"
+       onclick="trackParceirosEvent('clique_whatsapp_flutuante_parceiros')"
+       class="fixed bottom-4 right-4 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 px-4 rounded-full shadow-2xl flex items-center gap-2 z-40 transition text-xs border border-emerald-400/30">
+       <i class="fa-brands fa-whatsapp text-lg"></i> Tirar Dúvidas no WhatsApp
+    </a>
 
     <!-- RODAPÉ -->
     <footer class="bg-navy-950 text-slate-400 text-xs py-10 border-t border-white/10 mt-auto">
@@ -527,7 +549,7 @@
                 <p>Maracanaú, Pacatuba e Maranguape - CE • CNPJ: 69.805.020/0001-36</p>
             </div>
             <div class="flex flex-wrap items-center justify-center gap-4 font-semibold text-slate-300">
-                <a href="https://temnobairro.app.br/index.html" class="hover:text-brand-400 transition">Início</a>
+                <a href="/index.html" class="hover:text-brand-400 transition">Início</a>
                 <a href="https://instagram.com/temnobairro_oficial" target="_blank" rel="noopener noreferrer" class="hover:text-brand-400 transition">@temnobairro_oficial</a>
                 <a href="https://wa.me/5585921033841?text=Olá%20Robinson!%20Gostaria%20de%20tirar%20uma%20dúvida%20sobre%20parcerias%20e%20divulgação%20no%20Tem%20No%20Bairro." target="_blank" rel="noopener noreferrer" onclick="trackParceirosEvent('clique_whatsapp_parcerias')" class="text-emerald-400 hover:text-emerald-300 transition">WhatsApp Oficial</a>
             </div>
