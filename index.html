@@ -253,6 +253,7 @@
     const radioStatus = document.getElementById('radioStatus');
     const radioDot = document.getElementById('radioDot');
     const radioMuteIcon = document.getElementById('radioMuteIcon');
+    let radioAutoStarted = false;
 
     function updateRadioUI(isPlaying) {
       if (isPlaying) {
@@ -269,9 +270,6 @@
     function toggleRadio() {
       if (!radioAudio) return;
       if (radioAudio.paused) {
-        if (typeof trackTNBEvent === 'function') {
-          trackTNBEvent('radio_play');
-        }
         radioAudio.play().then(() => {
           updateRadioUI(true);
         }).catch(() => {
@@ -290,6 +288,18 @@
         ? 'fa-solid fa-volume-xmark text-xs text-brand-400'
         : 'fa-solid fa-volume-high text-xs';
     }
+
+    function startRadioOnFirstInteraction() {
+      if (radioAutoStarted || !radioAudio) return;
+      radioAutoStarted = true;
+      radioAudio.play().then(() => {
+        updateRadioUI(true);
+      }).catch(() => {
+        radioAutoStarted = false;
+      });
+    }
+
+    document.addEventListener('click', startRadioOnFirstInteraction, { once: true });
   </script>
 
     <!-- ABERTURA ANIMADA COM VÍDEO -->
@@ -324,7 +334,7 @@
                     <button type="button" onclick="triggerInstallApp()" class="install-app-btn bg-emerald-500 hover:bg-emerald-600 text-navy-950 font-extrabold text-[11px] px-2.5 py-2 rounded-xl transition flex items-center gap-1 whitespace-nowrap cursor-pointer">
                         <i class="fa-solid fa-download"></i> App
                     </button>
-                    <a href="https://temnobairro.app.br/parceiros.html" onclick="trackTNBEvent('clique_anunciar_topo_mobile')" class="bg-brand-500 hover:bg-brand-600 text-navy-950 font-bold text-[11px] px-2.5 py-2 rounded-xl transition flex items-center gap-1 whitespace-nowrap">
+                    <a href="https://temnobairro.app.br/parceiros.html" class="bg-brand-500 hover:bg-brand-600 text-navy-950 font-bold text-[11px] px-2.5 py-2 rounded-xl transition flex items-center gap-1 whitespace-nowrap">
                         <i class="fa-solid fa-plus"></i> Anunciar
                     </a>
                     <button type="button" onclick="openAdminLoginModal()" class="bg-navy-900 text-slate-300 text-xs px-2.5 py-2 rounded-xl border border-white/10 cursor-pointer" title="Admin">
@@ -338,13 +348,13 @@
                 <button type="button" onclick="triggerInstallApp()" class="install-app-btn bg-emerald-500 hover:bg-emerald-600 text-navy-950 font-extrabold text-xs px-3.5 py-2.5 rounded-xl shadow-md transition flex items-center gap-1.5 whitespace-nowrap flex-shrink-0 cursor-pointer">
                     <i class="fa-solid fa-download"></i> Baixar Aplicativo
                 </button>
-                <a href="https://g.page/r/CRK_11do12bRECE/review" target="_blank" rel="noopener noreferrer" onclick="trackTNBEvent('clique_avaliar_google')" class="bg-white/10 hover:bg-white/20 text-amber-300 border border-white/15 font-semibold text-xs px-3 py-2.5 rounded-xl transition flex items-center gap-1.5 whitespace-nowrap flex-shrink-0">
+                <a href="https://g.page/r/CRK_11do12bRECE/review" target="_blank" rel="noopener noreferrer" class="bg-white/10 hover:bg-white/20 text-amber-300 border border-white/15 font-semibold text-xs px-3 py-2.5 rounded-xl transition flex items-center gap-1.5 whitespace-nowrap flex-shrink-0">
                     <i class="fa-solid fa-star text-brand-500"></i> Avaliar no Google
                 </a>
                 <button type="button" onclick="openAdminLoginModal()" class="bg-navy-900 hover:bg-navy-800 text-slate-300 hover:text-white text-xs px-3 py-2.5 rounded-xl transition border border-white/10 flex items-center gap-1.5 whitespace-nowrap flex-shrink-0 cursor-pointer">
                     <i class="fa-solid fa-lock text-brand-500"></i> Admin
                 </button>
-                <a href="https://temnobairro.app.br/parceiros.html" onclick="trackTNBEvent('clique_seja_parceiro_topo')" class="flex items-center gap-1.5 bg-brand-500 hover:bg-brand-600 text-navy-950 font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-lg transition whitespace-nowrap flex-shrink-0">
+                <a href="https://temnobairro.app.br/parceiros.html" class="flex items-center gap-1.5 bg-brand-500 hover:bg-brand-600 text-navy-950 font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-lg transition whitespace-nowrap flex-shrink-0">
                     <i class="fa-solid fa-rocket"></i> Seja Parceiro / Anuncie
                 </a>
             </div>
@@ -385,13 +395,13 @@
                         Encontre comércios, serviços, cupons de desconto, motoristas de app, entregadores e imóveis direto no WhatsApp — com atendimento rápido, sem intermediários e sem taxas para você.
                     </p>
                     <div class="pt-2 flex flex-wrap gap-2.5">
-                        <a href="#vitrineComercios" onclick="trackTNBEvent('clique_explorar_comercios')" class="bg-brand-500 hover:bg-brand-600 text-navy-950 font-extrabold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-lg transition flex items-center gap-2">
+                        <a href="#vitrineComercios" class="bg-brand-500 hover:bg-brand-600 text-navy-950 font-extrabold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-lg transition flex items-center gap-2">
                             <i class="fa-solid fa-magnifying-glass"></i> Explorar Comércios
                         </a>
-                        <a href="#tnb-mobilidade-section" onclick="trackTNBEvent('atalho_motoristas_delivery')" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs sm:text-sm px-4 py-3 rounded-xl transition flex items-center gap-2">
+                        <a href="#tnb-mobilidade-section" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs sm:text-sm px-4 py-3 rounded-xl transition flex items-center gap-2">
                             <i class="fa-solid fa-motorcycle text-amber-400"></i> Motoristas &amp; Delivery
                         </a>
-                        <a href="#muralImoveis" onclick="trackTNBEvent('atalho_imoveis_espacos')" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs sm:text-sm px-4 py-3 rounded-xl transition flex items-center gap-2">
+                        <a href="#muralImoveis" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-bold text-xs sm:text-sm px-4 py-3 rounded-xl transition flex items-center gap-2">
                             <i class="fa-solid fa-house-flag text-emerald-400"></i> Imóveis &amp; Espaços
                         </a>
                     </div>
@@ -428,14 +438,14 @@
                     <span class="block text-[11px] font-bold text-white leading-tight">Reparos & Obras</span>
                 </button>
 
-                <a href="#muralImoveis" onclick="trackTNBEvent('atalho_imoveis_espacos')" class="bg-navy-950/85 hover:bg-navy-950 border border-emerald-400/30 hover:border-emerald-400 rounded-2xl p-3 text-center transition group">
+                <a href="#muralImoveis" class="bg-navy-950/85 hover:bg-navy-950 border border-emerald-400/30 hover:border-emerald-400 rounded-2xl p-3 text-center transition group">
                     <div class="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 group-hover:bg-emerald-500 group-hover:text-navy-950 flex items-center justify-center mx-auto mb-1.5 transition">
                         <i class="fa-solid fa-house-flag text-base"></i>
                     </div>
                     <span class="block text-[11px] font-bold text-emerald-300 leading-tight">Imóveis & Salas</span>
                 </a>
 
-                <a href="#utilidadePublica" onclick="trackTNBEvent('atalho_utilidade_publica')" class="bg-navy-950/85 hover:bg-navy-950 border border-white/10 hover:border-brand-500/60 rounded-2xl p-3 text-center transition group">
+                <a href="#utilidadePublica" class="bg-navy-950/85 hover:bg-navy-950 border border-white/10 hover:border-brand-500/60 rounded-2xl p-3 text-center transition group">
                     <div class="w-10 h-10 rounded-xl bg-rose-500/20 text-rose-400 group-hover:bg-rose-500 group-hover:text-white flex items-center justify-center mx-auto mb-1.5 transition">
                         <i class="fa-solid fa-truck-medical text-base"></i>
                     </div>
@@ -898,7 +908,7 @@
             </div>
 
             <button type="submit" class="tnb-mob-form-submit">
-              Enviar Cadastro para Análise no WhatsApp
+              Enviar Cadastro via WhatsApp do Tem No Bairro
             </button>
           </form>
         </div>
@@ -908,60 +918,57 @@
         (function () {
           "use strict";
 
+          const STORAGE_KEY = "tnb_mobilidade_profissionais_v1";
           const CENTRAL_WHATSAPP = "5585921033841";
 
           const DADOS_INICIAIS = [
             {
               id: "mob-1",
-              nome: "Central Mobilidade — App",
+              nome: "Marcos Almeida",
               categoria: "app",
               categoriaLabel: "Motorista de App",
               cidade: "Maracanaú",
               bairro: "Timbó e Centro",
               veiculo: "Carro Sedan • Ar-condicionado",
-              horario: "Consulte disponibilidade na região",
+              horario: "Seg a Sáb • 06h às 22h",
               status: "Disponível",
-              whatsapp: CENTRAL_WHATSAPP,
-              isCentralLead: true
+              whatsapp: "5585921033841"
             },
             {
               id: "mob-2",
-              nome: "Central Delivery — Moto",
+              nome: "Diego Silva",
               categoria: "delivery",
               categoriaLabel: "Delivery / Moto",
               cidade: "Maracanaú",
               bairro: "Jereissati I e II",
-              veiculo: "Moto • Entregas rápidas",
-              horario: "Consulte disponibilidade na região",
+              veiculo: "Moto 160cc • Baú térmico",
+              horario: "Todos os dias • 11h às 23h",
               status: "Disponível",
-              whatsapp: CENTRAL_WHATSAPP,
-              isCentralLead: true
+              whatsapp: "5585921033841"
             },
             {
               id: "mob-3",
-              nome: "Central Táxi — Região",
+              nome: "Raimundo Nonato",
               categoria: "taxi",
               categoriaLabel: "Taxista",
               cidade: "Maranguape",
               bairro: "Centro e adjacências",
-              veiculo: "Táxi • Atendimento local",
-              horario: "Sob consulta na central",
+              veiculo: "Táxi Executivo • 4 portas",
+              horario: "24h sob agendamento",
               status: "Agenda / Sob consulta",
-              whatsapp: CENTRAL_WHATSAPP,
-              isCentralLead: true
+              whatsapp: "5585921033841"
             },
             {
               id: "mob-4",
-              nome: "Bike Bairro — Entrega Local",
-              categoria: "bike",
-              categoriaLabel: "Delivery / Bicicleta",
+              nome: "Lucas Ferreira",
+              categoria: "delivery",
+              categoriaLabel: "Delivery / Moto",
               cidade: "Pacatuba",
-              bairro: "Centro e bairros próximos",
-              veiculo: "Bicicleta • Entregas curtas no bairro",
-              horario: "Consulte disponibilidade na região",
+              bairro: "Centro e Jutaí",
+              veiculo: "Moto 150cc • Entregas rápidas",
+              horario: "Seg a Dom • 08h às 21h",
               status: "Disponível",
-              whatsapp: CENTRAL_WHATSAPP,
-              isCentralLead: true
+              whatsapp: "5585921033841"
             }
           ];
 
@@ -980,7 +987,26 @@
               .replace(/'/g, "&#39;");
           }
 
-          let profissionais = DADOS_INICIAIS.slice();
+          function carregarProfissionais() {
+            try {
+              const bruto = localStorage.getItem(STORAGE_KEY);
+              if (!bruto) return DADOS_INICIAIS.slice();
+              const parsed = JSON.parse(bruto);
+              return Array.isArray(parsed) && parsed.length > 0 ? parsed : DADOS_INICIAIS.slice();
+            } catch (err) {
+              return DADOS_INICIAIS.slice();
+            }
+          }
+
+          function salvarProfissionais(lista) {
+            try {
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
+            } catch (err) {
+              // Ignora erro de armazenamento privado/cheio sem quebrar a UI
+            }
+          }
+
+          let profissionais = carregarProfissionais();
           let filtroCategoria = "todos";
           let filtroCidade = "todas";
           let termoBusca = "";
@@ -996,20 +1022,16 @@
 
           function montarLinkWhatsApp(item) {
             const fone = sanitizarTelefone(item.whatsapp);
-            const regiao = item.cidade + "/" + item.bairro;
-            const msg = item.isCentralLead || fone === CENTRAL_WHATSAPP
-              ? "Olá! Vi a aba de Motoristas/Delivery no Tem No Bairro para " +
-                item.categoriaLabel +
-                " em " +
-                regiao +
-                " e gostaria de atendimento."
-              : "Olá! Vi o perfil de " +
-                item.nome +
-                " (" +
-                item.categoriaLabel +
-                " - " +
-                regiao +
-                ") no app Tem No Bairro e gostaria de solicitar atendimento.";
+            const msg =
+              "Olá! Vi o perfil de " +
+              item.nome +
+              " (" +
+              item.categoriaLabel +
+              " - " +
+              item.cidade +
+              "/" +
+              item.bairro +
+              ") no app Tem No Bairro e gostaria de solicitar atendimento.";
             return "https://wa.me/" + fone + "?text=" + encodeURIComponent(msg);
           }
 
@@ -1046,8 +1068,6 @@
                 const isDisponivel = String(item.status || "").toLowerCase().includes("dispon");
                 const statusClass = isDisponivel ? "is-disponivel" : "is-agenda";
                 const waUrl = montarLinkWhatsApp(item);
-                const nomeSafe = escaparHtml(item.nome).replace(/'/g, "&#39;");
-                const catSafe = escaparHtml(item.categoriaLabel).replace(/'/g, "&#39;");
 
                 return (
                   '<article class="tnb-mob-card">' +
@@ -1066,7 +1086,7 @@
                   "    </div>" +
                   "  </div>" +
                   '  <div class="tnb-mob-actions">' +
-                  '    <a class="tnb-mob-btn-wa" href="' + escaparHtml(waUrl) + '" target="_blank" rel="noopener noreferrer" onclick="if(typeof trackTNBEvent===\'function\') trackTNBEvent(\'clique_whatsapp_mobilidade\',{profissional:\'' + nomeSafe + '\',modalidade:\'' + catSafe + '\'})">Chamar no WhatsApp</a>' +
+                  '    <a class="tnb-mob-btn-wa" href="' + escaparHtml(waUrl) + '" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>' +
                   "  </div>" +
                   "</article>"
                 );
@@ -1103,9 +1123,6 @@
 
           function abrirModal() {
             if (!modalBackdropEl) return;
-            if (typeof trackTNBEvent === "function") {
-              trackTNBEvent("abrir_cadastro_mobilidade");
-            }
             modalBackdropEl.classList.add("is-open");
             const nomeInput = document.getElementById("tnbMobNome");
             if (nomeInput) nomeInput.focus();
@@ -1150,22 +1167,30 @@
                 bike: "Delivery / Bicicleta",
                 taxi: "Taxista"
               };
-              const categoriaLabel = mapaCategorias[categoria] || "Motorista de App";
 
-              if (typeof trackTNBEvent === "function") {
-                trackTNBEvent("enviar_cadastro_mobilidade", {
-                  modalidade: categoriaLabel,
-                  cidade: cidade
-                });
-              }
+              const novoRegistro = {
+                id: "mob-" + Date.now(),
+                nome: nome,
+                categoria: categoria,
+                categoriaLabel: mapaCategorias[categoria] || "Motorista de App",
+                cidade: cidade,
+                bairro: bairro,
+                veiculo: veiculo,
+                horario: "A combinar via WhatsApp",
+                status: "Disponível",
+                whatsapp: whatsapp
+              };
 
+              profissionais.unshift(novoRegistro);
+              salvarProfissionais(profissionais);
+              renderizarCards();
               registerFormEl.reset();
               fecharModal();
 
               const resumoCadastro =
-                "Olá Tem No Bairro! Quero cadastrar meu perfil na aba de Mobilidade/Delivery (aguardando revisão e publicação no painel):\n" +
+                "Olá Tem No Bairro! Quero cadastrar meu perfil na aba de Mobilidade/Delivery:\n" +
                 "• Nome: " + nome + "\n" +
-                "• Modalidade: " + categoriaLabel + "\n" +
+                "• Modalidade: " + novoRegistro.categoriaLabel + "\n" +
                 "• Cidade/Bairro: " + cidade + " - " + bairro + "\n" +
                 "• Veículo: " + veiculo + "\n" +
                 "• WhatsApp: " + whatsapp;
@@ -1178,7 +1203,8 @@
           window.TNB_MOBILIDADE = {
             setLista: function (novaLista) {
               if (!Array.isArray(novaLista)) return;
-              profissionais = novaLista.length > 0 ? novaLista.slice() : DADOS_INICIAIS.slice();
+              profissionais = novaLista.slice();
+              salvarProfissionais(profissionais);
               renderizarCards();
             },
             getLista: function () {
@@ -1334,7 +1360,7 @@
                     </p>
                 </div>
 
-                <a href="https://temnobairro.app.br/parceiros.html#secaoGrupoB" onclick="trackTNBEvent('clique_anunciar_imovel')" class="bg-emerald-500 hover:bg-emerald-600 text-navy-950 font-extrabold text-xs sm:text-sm px-5 py-3.5 rounded-2xl shadow-lg transition flex items-center gap-2 self-start lg:self-auto whitespace-nowrap">
+                <a href="https://temnobairro.app.br/parceiros.html#secaoGrupoB" class="bg-emerald-500 hover:bg-emerald-600 text-navy-950 font-extrabold text-xs sm:text-sm px-5 py-3.5 rounded-2xl shadow-lg transition flex items-center gap-2 self-start lg:self-auto whitespace-nowrap">
                     <i class="fa-solid fa-house-medical"></i> Anunciar Meu Imóvel / Espaço
                 </a>
             </div>
@@ -1373,7 +1399,7 @@
                     <button type="button" onclick="resetPropertyFilters()" class="bg-navy-900 hover:bg-navy-800 text-white font-bold text-xs px-5 py-3 rounded-xl transition cursor-pointer">
                         Ver todos os imóveis e espaços
                     </button>
-                    <a href="https://temnobairro.app.br/parceiros.html#secaoGrupoB" onclick="trackTNBEvent('clique_anunciar_imovel_vazio')" class="bg-emerald-500 hover:bg-emerald-600 text-navy-950 font-extrabold text-xs px-5 py-3 rounded-xl transition">
+                    <a href="https://temnobairro.app.br/parceiros.html#secaoGrupoB" class="bg-emerald-500 hover:bg-emerald-600 text-navy-950 font-extrabold text-xs px-5 py-3 rounded-xl transition">
                         Anunciar Meu Espaço
                     </a>
                 </div>
@@ -1493,9 +1519,9 @@
                 Iniciativa de apoio e fortalecimento da economia comunitária em Maracanaú, Pacatuba e Maranguape - CE.
             </p>
             <div class="flex flex-wrap justify-center items-center gap-4 py-2 text-slate-300 font-semibold">
-                <a href="https://temnobairro.app.br/parceiros.html" onclick="trackTNBEvent('clique_rodape_parceiros')" class="hover:text-brand-400 transition flex items-center gap-1.5 text-brand-400 font-bold"><i class="fa-solid fa-handshake"></i> Parceiros & Divulgação</a>
-                <a href="https://temnobairro.app.br/parceiros.html#secaoMotoristasDelivery" onclick="trackTNBEvent('clique_rodape_motoristas')" class="hover:text-amber-300 transition flex items-center gap-1.5 text-amber-300 font-bold"><i class="fa-solid fa-motorcycle"></i> Motoristas & Táxi</a>
-                <a href="https://instagram.com/temnobairro_oficial" target="_blank" rel="noopener noreferrer" onclick="trackTNBEvent('clique_rodape_instagram')" class="hover:text-brand-500 transition flex items-center gap-1.5"><i class="fa-brands fa-instagram text-base text-brand-500"></i> @temnobairro_oficial</a>
+                <a href="https://temnobairro.app.br/parceiros.html" class="hover:text-brand-400 transition flex items-center gap-1.5 text-brand-400 font-bold"><i class="fa-solid fa-handshake"></i> Parceiros & Divulgação</a>
+                <a href="https://temnobairro.app.br/parceiros.html#secaoMotoristasDelivery" class="hover:text-amber-300 transition flex items-center gap-1.5 text-amber-300 font-bold"><i class="fa-solid fa-motorcycle"></i> Motoristas & Táxi</a>
+                <a href="https://instagram.com/temnobairro_oficial" target="_blank" rel="noopener noreferrer" class="hover:text-brand-500 transition flex items-center gap-1.5"><i class="fa-brands fa-instagram text-base text-brand-500"></i> @temnobairro_oficial</a>
                 <button type="button" onclick="triggerInstallApp()" class="hover:text-emerald-400 transition flex items-center gap-1.5 cursor-pointer text-emerald-400 font-bold"><i class="fa-solid fa-download text-base"></i> Instalar Aplicativo</button>
                 <button type="button" onclick="openIndicateModal()" class="hover:text-brand-400 transition flex items-center gap-1.5 cursor-pointer text-brand-400 font-semibold"><i class="fa-solid fa-gift text-base"></i> Indicar Comércio</button>
                 <button type="button" onclick="openTermsModal()" class="hover:text-white transition cursor-pointer underline">Termos de Uso</button>
@@ -1505,11 +1531,11 @@
             <div class="w-full flex flex-col items-center gap-3 mt-2">
                 <div class="flex flex-wrap justify-center items-center gap-3 text-xs sm:text-sm text-slate-300 font-semibold">
                     <span class="text-white font-bold">Cidades atendidas:</span>
-                    <a href="/maracanau.html" onclick="trackTNBEvent('clique_cidade_rodape',{cidade:'Maracanaú'})" class="hover:text-brand-400 transition">Comércio em Maracanaú</a>
+                    <a href="/maracanau.html" class="hover:text-brand-400 transition">Comércio em Maracanaú</a>
                     <span>•</span>
-                    <a href="/pacatuba.html" onclick="trackTNBEvent('clique_cidade_rodape',{cidade:'Pacatuba'})" class="hover:text-brand-400 transition">Comércio em Pacatuba</a>
+                    <a href="/pacatuba.html" class="hover:text-brand-400 transition">Comércio em Pacatuba</a>
                     <span>•</span>
-                    <a href="/maranguape.html" onclick="trackTNBEvent('clique_cidade_rodape',{cidade:'Maranguape'})" class="hover:text-brand-400 transition">Comércio em Maranguape</a>
+                    <a href="/maranguape.html" class="hover:text-brand-400 transition">Comércio em Maranguape</a>
                 </div>
 
                 <div class="bg-navy-900/80 rounded-2xl p-4 max-w-2xl mx-auto border border-white/10 text-xs text-slate-400 text-center">
@@ -1604,7 +1630,7 @@
               <i class="fa-solid fa-chevron-down text-brand-600 text-xs transition-transform group-open:rotate-180"></i>
             </summary>
             <p class="mt-2.5 text-xs sm:text-sm text-slate-600 leading-relaxed">
-              É simples e rápido: acesse a aba <a href="/parceiros.html" class="text-brand-600 font-bold underline">Parceiros &amp; Divulgação</a>, escolha o plano ideal para o seu perfil (Comércio, Imóveis ou Mobilidade/Delivery) e preencha o formulário de cadastro. Após conferência do pagamento, fotos e dados pela administração, o perfil entra na vitrine.
+              É simples e rápido: acesse a aba <a href="/parceiros.html" class="text-brand-600 font-bold underline">Parceiros &amp; Divulgação</a>, escolha o plano ideal para o seu perfil (Comércio, Imóveis ou Mobilidade/Delivery) e preencha o formulário de cadastro. Nossa equipe ativa sua vitrine em até 24h úteis.
             </p>
           </details>
 
@@ -1645,7 +1671,7 @@
             <a href="/parceiros.html" class="flex-1 sm:flex-initial text-center rounded-xl bg-navy-950 hover:bg-navy-800 text-white font-bold px-4 py-2.5 text-xs transition">
               Ver Planos
             </a>
-            <a href="https://wa.me/5585921033841?text=Ol%C3%A1!%20Vi%20o%20Tira-D%C3%BAvidas%20no%20site%20TEM%20NO%20BAIRRO%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener noreferrer" onclick="trackTNBEvent('clique_whatsapp_faq')" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold px-4 py-2.5 text-xs transition">
+            <a href="https://wa.me/5585921033841?text=Ol%C3%A1!%20Vi%20o%20Tira-D%C3%BAvidas%20no%20site%20TEM%20NO%20BAIRRO%20e%20gostaria%20de%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-initial inline-flex items-center justify-center gap-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold px-4 py-2.5 text-xs transition">
               <i class="fa-brands fa-whatsapp text-sm"></i> Falar no WhatsApp
             </a>
           </div>
@@ -1657,7 +1683,6 @@
       function openFaqModal() {
         const modal = document.getElementById('faqModal');
         if (modal) {
-          if (typeof trackTNBEvent === 'function') trackTNBEvent('abrir_faq');
           modal.classList.remove('hidden');
           document.body.style.overflow = 'hidden';
         }
@@ -1802,7 +1827,7 @@
             <div class="flex items-center justify-between pb-4 border-b border-slate-200 mb-4 flex-wrap gap-3">
                 <div>
                     <h3 class="text-lg font-extrabold text-navy-950">Painel Administrativo — TEM NO BAIRRO</h3>
-                    <p id="adminSyncStatusText" class="text-xs text-slate-500">Publicação manual após conferência de pagamento, fotos e dados na planilha.</p>
+                    <p id="adminSyncStatusText" class="text-xs text-slate-500">Gerencie lojistas (Grupo A), imóveis/espaços (Grupo B) e cupons/promoções.</p>
                 </div>
                 <div class="flex items-center gap-2 flex-wrap">
                     <button type="button" id="syncSheetsBtn" onclick="syncWithGoogleSheets({ manual: true })" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3.5 py-2.5 rounded-xl cursor-pointer" title="Sincronizar agora com a planilha">
@@ -2026,23 +2051,11 @@
 
     <script>
         const SHEETS_API_URL = 'https://script.google.com/macros/s/AKfycbyMkLioUBTDiAv8uIy6KosQEHwQjRQz7udL7853V_e7h9y2THZD6bjKeUUd4rzGsl7A6A/exec';
-        const ADMIN_ACCESS_HASH = '1299194711';
+        const ADMIN_SECRET_TOKEN = 'tnb_admin_258963_robinson';
         const DB_KEY = 'tem_no_bairro_db_v32';
         const PROP_DB_KEY = 'tem_no_bairro_imoveis_v2';
         const COUPON_DB_KEY = 'tem_no_bairro_cupons_v1';
         const SAVED_CITY_KEY = 'tem_no_bairro_saved_city_v1';
-
-        let adminSessionKey = '';
-
-        function computeAccessDigest(secret) {
-            let hash = 2166136261;
-            const str = String(secret || '');
-            for (let i = 0; i < str.length; i++) {
-                hash ^= str.charCodeAt(i);
-                hash = Math.imul(hash, 16777619);
-            }
-            return (hash >>> 0).toString();
-        }
 
         function trackTNBEvent(eventName, params = {}) {
             const payload = {
@@ -2371,7 +2384,6 @@
         }
 
         function quickJumpCategory(categoryName) {
-            trackTNBEvent('atalho_categoria', { categoria: categoryName });
             selectCategory(categoryName);
             const target = document.getElementById('vitrineComercios');
             if (target) target.scrollIntoView({ behavior: 'smooth' });
@@ -2392,7 +2404,7 @@
                     method: 'POST',
                     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
                     body: JSON.stringify({
-                        authKey: adminSessionKey,
+                        token: ADMIN_SECRET_TOKEN,
                         sheet: sheet,
                         action: action,
                         item: item
@@ -2406,7 +2418,7 @@
                 setAdminSyncFeedback(`Salvo na planilha (${sheet}) às ${horaAtual}.`);
             } catch (err) {
                 console.error('Falha ao gravar na planilha:', err);
-                setAdminSyncFeedback('Salvo localmente no navegador (verifique o retorno da API do Apps Script).', true);
+                setAdminSyncFeedback('Salvo apenas localmente (verifique a nova versão do Apps Script).', true);
             }
         }
 
@@ -2445,7 +2457,7 @@
 
                 if (Array.isArray(data.comercios)) {
                     const activeBiz = data.comercios.filter(b => {
-                        const st = (b.status || '').toLowerCase();
+                        const st = (b.status || 'ativo').toLowerCase();
                         return st === 'ativo' || st === 'convidado';
                     });
                     if (activeBiz.length > 0) {
@@ -2692,7 +2704,6 @@
         function updateFavCount() { const el = document.getElementById('favCount'); if (el) el.textContent = favorites.length; }
         function toggleFavoritesTab() {
             showOnlyFavorites = !showOnlyFavorites;
-            trackTNBEvent('filtro_favoritos', { ativo: showOnlyFavorites });
             const btn = document.getElementById('favTabBtn');
             if (btn) {
                 btn.className = showOnlyFavorites
@@ -2704,7 +2715,6 @@
 
         function toggleOpenNowFilter() {
             showOnlyOpenNow = !showOnlyOpenNow;
-            trackTNBEvent('filtro_abertos_agora', { ativo: showOnlyOpenNow });
             const btn = document.getElementById('openNowBtn');
             if (btn) {
                 btn.className = showOnlyOpenNow
@@ -2744,7 +2754,6 @@
 
         function selectNeighborhood(neighName) {
             currentNeighborhood = neighName;
-            trackTNBEvent('selecionar_bairro', { bairro: neighName });
             document.querySelectorAll('.neigh-btn').forEach(btn => {
                 btn.className = btn.id === 'neighBtn-' + neighName
                     ? 'neigh-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-navy-900 text-white whitespace-nowrap transition cursor-pointer'
@@ -2755,7 +2764,6 @@
 
         function selectCategory(categoryName) {
             currentCategory = categoryName;
-            trackTNBEvent('selecionar_categoria', { categoria: categoryName });
             document.querySelectorAll('.category-btn').forEach(btn => {
                 btn.className = btn.textContent.includes(categoryName)
                     ? 'category-btn active bg-navy-900 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap shadow-sm transition cursor-pointer'
@@ -2822,7 +2830,7 @@
                             ${activePromo ? `<span class="absolute top-3.5 left-3.5 bg-brand-500 text-navy-950 text-[10px] font-black uppercase px-2.5 py-1 rounded-full shadow"><i class="fa-solid fa-ticket mr-1"></i>Cupom Ativo</span>` : ''}
                             ${imgList.length > 1 ? `<span class="absolute bottom-3 right-3 bg-navy-950/80 text-white text-[10px] font-bold px-2.5 py-1 rounded-full"><i class="fa-regular fa-images mr-1"></i>+${imgList.length - 1} fotos</span>` : ''}
                             <div class="absolute top-3.5 right-3.5 flex items-center gap-1.5">
-                                <a href="${shareUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation(); trackTNBEvent('compartilhar_comercio', { comercio: '${safeName}' })" title="Compartilhar no WhatsApp" class="w-9 h-9 rounded-full bg-navy-950/75 hover:bg-emerald-600 text-white flex items-center justify-center transition">
+                                <a href="${shareUrl}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" title="Compartilhar no WhatsApp" class="w-9 h-9 rounded-full bg-navy-950/75 hover:bg-emerald-600 text-white flex items-center justify-center transition">
                                     <i class="fa-solid fa-share-nodes text-xs"></i>
                                 </a>
                                 <button type="button" onclick="toggleFavorite('${item.id}', event)" title="Favoritar" class="w-9 h-9 rounded-full bg-navy-950/75 text-white flex items-center justify-center cursor-pointer">
@@ -2842,7 +2850,7 @@
                                 </div>
                                 <div class="flex items-center flex-wrap gap-1.5 mt-2">
                                     ${statusBadgeHtml}
-                                    ${insta ? `<a href="${insta.url}" target="_blank" rel="noopener noreferrer" onclick="trackTNBEvent('clique_instagram_comercio', { comercio: '${safeName}' })" class="inline-flex items-center gap-1 text-[11px] font-bold text-pink-600 bg-pink-50 border border-pink-200 px-2.5 py-0.5 rounded-full"><i class="fa-brands fa-instagram"></i> ${insta.handle}</a>` : ''}
+                                    ${insta ? `<a href="${insta.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-bold text-pink-600 bg-pink-50 border border-pink-200 px-2.5 py-0.5 rounded-full"><i class="fa-brands fa-instagram"></i> ${insta.handle}</a>` : ''}
                                 </div>
                                 <p class="text-xs sm:text-sm text-slate-600 mt-2.5 line-clamp-2">${item.description}</p>
                             </div>
@@ -2852,7 +2860,7 @@
                                     <span class="font-semibold text-navy-950">${item.address}</span>
                                 </div>
                                 <div class="grid grid-cols-2 gap-2">
-                                    <a href="${mapsHref}" target="_blank" rel="noopener noreferrer" onclick="trackTNBEvent('clique_como_chegar', { comercio: '${safeName}' })" class="bg-slate-100 hover:bg-slate-200 text-navy-950 font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 transition">
+                                    <a href="${mapsHref}" target="_blank" rel="noopener noreferrer" class="bg-slate-100 hover:bg-slate-200 text-navy-950 font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 transition">
                                         <i class="fa-solid fa-map-location-dot text-brand-600"></i> Como Chegar
                                     </a>
                                     <button type="button" onclick="openDetailModal('${item.id}')" class="bg-slate-100 hover:bg-slate-200 text-navy-950 font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
@@ -2871,7 +2879,6 @@
 
         function selectPropertyType(type) {
             currentPropertyType = type;
-            trackTNBEvent('selecionar_finalidade_imovel', { finalidade: type });
             document.querySelectorAll('.prop-type-btn').forEach(btn => {
                 btn.className = btn.id === 'propTypeBtn-' + type
                     ? 'prop-type-btn px-4 py-2 rounded-xl text-xs font-bold bg-navy-900 text-white shadow-sm transition cursor-pointer'
@@ -2945,7 +2952,7 @@
                                     <span class="font-semibold text-navy-950">${item.address}</span>
                                 </div>
                                 <div class="grid grid-cols-2 gap-2">
-                                    <a href="${mapsHref}" target="_blank" rel="noopener noreferrer" onclick="trackTNBEvent('clique_como_chegar_imovel', { titulo: '${safeTitle}' })" class="bg-slate-100 hover:bg-slate-200 text-navy-950 font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 transition">
+                                    <a href="${mapsHref}" target="_blank" rel="noopener noreferrer" class="bg-slate-100 hover:bg-slate-200 text-navy-950 font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 transition">
                                         <i class="fa-solid fa-map-location-dot text-brand-600"></i> Como Chegar
                                     </a>
                                     <button type="button" onclick="openPropertyDetailModal('${item.id}')" class="bg-slate-100 hover:bg-slate-200 text-navy-950 font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
@@ -3066,30 +3073,12 @@
         function nextPropImage() { currentPropImageIndex = (currentPropImageIndex + 1) % currentActivePropImages.length; updatePropCarouselImage(); }
         function prevPropImage() { currentPropImageIndex = (currentPropImageIndex - 1 + currentActivePropImages.length) % currentActivePropImages.length; updatePropCarouselImage(); }
 
-        function openAdminLoginModal() {
-            const input = document.getElementById('adminPassword');
-            if (input) input.value = '';
-            document.getElementById('adminLoginModal').classList.remove('hidden');
-        }
-        function closeAdminLoginModal() {
-            const input = document.getElementById('adminPassword');
-            if (input) input.value = '';
-            document.getElementById('adminLoginModal').classList.add('hidden');
-        }
+        function openAdminLoginModal() { document.getElementById('adminLoginModal').classList.remove('hidden'); }
+        function closeAdminLoginModal() { document.getElementById('adminLoginModal').classList.add('hidden'); }
         function handleAdminLogin(e) {
             e.preventDefault();
-            const pwdInput = document.getElementById('adminPassword');
-            const typed = pwdInput ? pwdInput.value : '';
-            if (computeAccessDigest(typed) === ADMIN_ACCESS_HASH) {
-                adminSessionKey = typed;
-                if (pwdInput) pwdInput.value = '';
-                trackTNBEvent('login_admin_sucesso');
-                closeAdminLoginModal();
-                openAdminPanel();
-            } else {
-                if (pwdInput) pwdInput.value = '';
-                alert('Senha incorreta!');
-            }
+            if (document.getElementById('adminPassword').value === 'temnobairro..') { closeAdminLoginModal(); openAdminPanel(); }
+            else alert('Senha incorreta!');
         }
         function openAdminPanel() { switchAdminTab(currentAdminTab); document.getElementById('adminPanelModal').classList.remove('hidden'); }
         function closeAdminPanel() {
