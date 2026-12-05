@@ -463,24 +463,28 @@
           <i id="radioIcon" class="fa-solid fa-play text-xs ml-0.5"></i>
         </button>
         <div class="min-w-0">
-          <div class="flex items-center gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
             <span class="inline-flex items-center gap-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-emerald-300">
               <span id="radioDot" class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> 24H
             </span>
             <span class="text-xs sm:text-sm font-black truncate">Rádio Tem No Bairro</span>
+            <span id="radioTrackLabel" class="text-[11px] font-bold text-brand-400">Faixa 01/92</span>
           </div>
           <p id="radioStatus" class="text-[11px] text-slate-300 truncate">Toque no play para ouvir música e ofertas da região</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 shrink-0">
-        <button type="button" onclick="toggleMuteRadio()" aria-label="Silenciar rádio" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 flex items-center justify-center transition cursor-pointer">
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button type="button" onclick="nextRadioTrack()" aria-label="Próxima música" title="Próxima música" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 flex items-center justify-center transition cursor-pointer">
+          <i class="fa-solid fa-forward-step text-xs"></i>
+        </button>
+        <button type="button" onclick="toggleMuteRadio()" aria-label="Silenciar rádio" title="Mudo / Som" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 flex items-center justify-center transition cursor-pointer">
           <i id="radioMuteIcon" class="fa-solid fa-volume-high text-xs"></i>
         </button>
       </div>
     </div>
 
-    <!-- Substitua o src abaixo pelo link direto HTTPS do seu stream quando ativar -->
+    <!-- Playlist das 92 músicas hospedadas no Cloudflare R2 -->
     <audio id="radioStream" preload="none"></audio>
   </div>
 
@@ -1587,19 +1591,36 @@
         }
 
         /* =========================================================
-           CONTROLE DA RÁDIO TEM NO BAIRRO (SEM AUTOPLAY INVASIVO)
+           CONTROLE DA RÁDIO TEM NO BAIRRO (92 MÚSICAS NO R2)
            ========================================================= */
+        const R2_RADIO_BASE_URL = 'https://pub-244625878c4149ef8736a71a79342649.r2.dev/musicas/';
+        const TOTAL_RADIO_FAIXAS = 92;
+        const radioPlaylist = Array.from({ length: TOTAL_RADIO_FAIXAS }, (_, i) => {
+            const numero = String(i + 1).padStart(2, '0');
+            return {
+                numero: numero,
+                label: `Faixa ${numero}/${TOTAL_RADIO_FAIXAS}`,
+                url: `${R2_RADIO_BASE_URL}faixa-${numero}.mp3`
+            };
+        });
+
+        let currentRadioIndex = 0;
         const radioAudio = document.getElementById('radioStream');
         const radioIcon = document.getElementById('radioIcon');
         const radioStatus = document.getElementById('radioStatus');
+        const radioTrackLabel = document.getElementById('radioTrackLabel');
         const radioDot = document.getElementById('radioDot');
         const radioMuteIcon = document.getElementById('radioMuteIcon');
 
         function updateRadioUI(isPlaying, customMsg) {
+            const faixa = radioPlaylist[currentRadioIndex];
+            if (radioTrackLabel && faixa) {
+                radioTrackLabel.textContent = faixa.label;
+            }
             if (!radioIcon || !radioStatus || !radioDot) return;
             if (isPlaying) {
                 radioIcon.className = 'fa-solid fa-pause text-xs';
-                radioStatus.textContent = customMsg || 'Ao vivo • Tocando agora em Maracanaú, Pacatuba e Maranguape';
+                radioStatus.textContent = customMsg || `Ao vivo • Tocando ${faixa ? faixa.label : 'Rádio Tem No Bairro'}`;
                 radioDot.classList.add('animate-ping');
             } else {
                 radioIcon.className = 'fa-solid fa-play text-xs ml-0.5';
@@ -1608,21 +1629,45 @@
             }
         }
 
+        function loadRadioTrack(index, autoPlay = false) {
+            if (!radioAudio) return;
+            currentRadioIndex = ((index % radioPlaylist.length) + radioPlaylist.length) % radioPlaylist.length;
+            const faixa = radioPlaylist[currentRadioIndex];
+            radioAudio.src = faixa.url;
+            radioAudio.load();
+            updateRadioUI(!radioAudio.paused && autoPlay, autoPlay ? `Carregando ${faixa.label}...` : undefined);
+            if (autoPlay) {
+                radioAudio.play().then(() => {
+                    updateRadioUI(true);
+                }).catch(() => {
+                    updateRadioUI(false, 'Toque no play para iniciar a faixa');
+                });
+            }
+        }
+
         function toggleRadio() {
             if (!radioAudio) return;
-            if (!radioAudio.src && !radioAudio.querySelector('source')) {
-                updateRadioUI(false, 'Transmissão em manutenção • Em breve nova programação');
+            if (!radioAudio.src) {
+                loadRadioTrack(currentRadioIndex, true);
                 return;
             }
             if (radioAudio.paused) {
                 radioAudio.play().then(() => {
                     updateRadioUI(true);
                 }).catch(() => {
-                    updateRadioUI(false, 'Transmissão indisponível no momento');
+                    updateRadioUI(false, 'Não foi possível iniciar o áudio agora');
                 });
             } else {
                 radioAudio.pause();
                 updateRadioUI(false);
+            }
+        }
+
+        function nextRadioTrack() {
+            const shouldPlay = radioAudio && !radioAudio.paused;
+            loadRadioTrack(currentRadioIndex + 1, shouldPlay);
+            if (!shouldPlay) {
+                updateRadioUI(false, `Selecionada ${radioPlaylist[currentRadioIndex].label} • Toque no play`);
             }
         }
 
@@ -1632,6 +1677,15 @@
             radioMuteIcon.className = radioAudio.muted
                 ? 'fa-solid fa-volume-xmark text-xs text-brand-400'
                 : 'fa-solid fa-volume-high text-xs';
+        }
+
+        if (radioAudio) {
+            radioAudio.addEventListener('ended', () => {
+                loadRadioTrack(currentRadioIndex + 1, true);
+            });
+            radioAudio.addEventListener('error', () => {
+                updateRadioUI(false, `Erro ao carregar ${radioPlaylist[currentRadioIndex].label}`);
+            });
         }
 
         /* =========================================================
@@ -3351,6 +3405,7 @@
            INICIALIZAÇÃO DO APP
            ========================================================= */
         function initApp() {
+            loadRadioTrack(0, false);
             splashTimerId = setTimeout(dismissSplashScreen, 8000);
             try { businesses = JSON.parse(localStorage.getItem(DB_KEY)) || defaultBusinesses; } catch (e) { businesses = defaultBusinesses; }
             try { properties = JSON.parse(localStorage.getItem(PROP_DB_KEY)) || defaultProperties; } catch (e) { properties = defaultProperties; }
