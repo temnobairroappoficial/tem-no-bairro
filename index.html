@@ -526,7 +526,7 @@
                     <a href="/parceiros.html" class="bg-brand-500 hover:bg-brand-600 text-navy-950 font-bold text-[11px] px-2.5 py-2 rounded-xl transition flex items-center gap-1 whitespace-nowrap">
                         <i class="fa-solid fa-plus"></i> Anunciar
                     </a>
-                    <button type="button" onclick="openAdminAccess()" class="bg-navy-900 text-slate-300 text-xs px-2.5 py-2 rounded-xl border border-white/10 cursor-pointer" title="Admin">
+                    <button type="button" onclick="openAdminLoginModal()" class="bg-navy-900 text-slate-300 text-xs px-2.5 py-2 rounded-xl border border-white/10 cursor-pointer" title="Admin">
                         <i class="fa-solid fa-lock"></i>
                     </button>
                 </div>
@@ -540,7 +540,7 @@
                 <a href="https://g.page/r/CRK_11do12bRECE/review" target="_blank" rel="noopener noreferrer" class="bg-white/10 hover:bg-white/20 text-amber-300 border border-white/15 font-semibold text-xs px-3 py-2.5 rounded-xl transition flex items-center gap-1.5 whitespace-nowrap flex-shrink-0">
                     <i class="fa-solid fa-star text-brand-500"></i> Avaliar no Google
                 </a>
-                <button type="button" onclick="openAdminAccess()" class="bg-navy-900 hover:bg-navy-800 text-slate-300 hover:text-white text-xs px-3 py-2.5 rounded-xl transition border border-white/10 flex items-center gap-1.5 whitespace-nowrap flex-shrink-0 cursor-pointer">
+                <button type="button" onclick="openAdminLoginModal()" class="bg-navy-900 hover:bg-navy-800 text-slate-300 hover:text-white text-xs px-3 py-2.5 rounded-xl transition border border-white/10 flex items-center gap-1.5 whitespace-nowrap flex-shrink-0 cursor-pointer">
                     <i class="fa-solid fa-lock text-brand-500"></i> Admin
                 </button>
                 <a href="/parceiros.html" class="flex items-center gap-1.5 bg-brand-500 hover:bg-brand-600 text-navy-950 font-extrabold text-xs px-4 py-2.5 rounded-xl shadow-lg transition whitespace-nowrap flex-shrink-0">
@@ -1326,8 +1326,8 @@
             <button type="button" onclick="closeAdminLoginModal()" class="absolute top-4 right-4 text-slate-400 bg-slate-100 p-2 rounded-full w-8 h-8 flex items-center justify-center cursor-pointer"><i class="fa-solid fa-xmark"></i></button>
             <h3 class="text-lg font-extrabold text-navy-950 text-center">Acesso Administrativo</h3>
             <form onsubmit="handleAdminLogin(event)" class="space-y-3">
-                <input type="password" id="adminPassword" required autocomplete="current-password" placeholder="Senha de acesso" class="w-full px-3 py-3 border border-slate-300 rounded-xl text-sm text-center">
-                <button type="submit" id="adminLoginSubmitBtn" class="w-full bg-navy-900 hover:bg-navy-800 text-white font-bold py-3 rounded-xl text-xs cursor-pointer">Entrar</button>
+                <input type="password" id="adminPassword" required placeholder="Senha de acesso" class="w-full px-3 py-3 border border-slate-300 rounded-xl text-sm text-center">
+                <button type="submit" class="w-full bg-navy-900 hover:bg-navy-800 text-white font-bold py-3 rounded-xl text-xs cursor-pointer">Entrar</button>
             </form>
         </div>
     </div>
@@ -1346,9 +1346,6 @@
                     </button>
                     <button type="button" id="adminAddActionBtn" onclick="openAddBusinessModal()" class="bg-brand-500 hover:bg-brand-600 text-navy-950 text-xs font-extrabold px-4 py-2.5 rounded-xl cursor-pointer">
                         <i class="fa-solid fa-plus"></i> Adicionar Novo Lojista
-                    </button>
-                    <button type="button" onclick="logoutAdminSession()" class="bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold px-3 py-2.5 rounded-xl cursor-pointer" title="Encerrar sessão admin">
-                        <i class="fa-solid fa-right-from-bracket mr-1"></i> Sair
                     </button>
                     <button type="button" onclick="closeAdminPanel()" class="bg-slate-100 text-slate-600 p-2.5 rounded-full w-9 h-9 flex items-center justify-center cursor-pointer">
                         <i class="fa-solid fa-xmark"></i>
@@ -1565,16 +1562,11 @@
 
     <script>
         const SHEETS_API_URL = 'https://script.google.com/macros/s/AKfycbyMkLioUBTDiAv8uIy6KosQEHwQjRQz7udL7853V_e7h9y2THZD6bjKeUUd4rzGsl7A6A/exec';
-        const SESSION_TOKEN_KEY = 'tnb_admin_session_token_v1';
+        const ADMIN_SECRET_TOKEN = 'tnb_admin_258963_robinson';
         const DB_KEY = 'tem_no_bairro_db_v32';
         const PROP_DB_KEY = 'tem_no_bairro_imoveis_v2';
         const COUPON_DB_KEY = 'tem_no_bairro_cupons_v1';
         const SAVED_CITY_KEY = 'tem_no_bairro_saved_city_v1';
-
-        let sessionAdminToken = '';
-        try {
-            sessionAdminToken = sessionStorage.getItem(SESSION_TOKEN_KEY) || '';
-        } catch (e) {}
 
         function escapeHtml(value) {
             return String(value ?? '')
@@ -1705,6 +1697,8 @@
             if (isOpen) {
                 modal.classList.remove('hidden');
                 document.body.style.overflow = 'hidden';
+                const firstInput = modal.querySelector('input:not([type="hidden"]), select, textarea');
+                if (firstInput) setTimeout(() => firstInput.focus(), 50);
             } else {
                 modal.classList.add('hidden');
                 const anyOpen = document.querySelectorAll('.tnb-modal:not(.hidden)').length > 0;
@@ -1738,28 +1732,8 @@
         function closeTermsModal() { setModalOpen('termsModal', false); }
         function openPrivacyModal() { setModalOpen('privacyModal', true); }
         function closePrivacyModal() { setModalOpen('privacyModal', false); }
-        function openAdminLoginModal() {
-            setModalOpen('adminLoginModal', true);
-            setTimeout(() => {
-                const pwd = document.getElementById('adminPassword');
-                if (pwd) pwd.focus();
-            }, 60);
-        }
+        function openAdminLoginModal() { setModalOpen('adminLoginModal', true); }
         function closeAdminLoginModal() { setModalOpen('adminLoginModal', false); }
-
-        function openAdminAccess() {
-            if (sessionAdminToken) {
-                openAdminPanel();
-            } else {
-                openAdminLoginModal();
-            }
-        }
-
-        function logoutAdminSession() {
-            sessionAdminToken = '';
-            try { sessionStorage.removeItem(SESSION_TOKEN_KEY); } catch (e) {}
-            closeAdminPanel();
-        }
 
         /* =========================================================
            DADOS INICIAIS E ESTADO GLOBAL
@@ -2039,3 +2013,1425 @@
             const section = document.getElementById('dailyCouponsSection');
             const grid = document.getElementById('dailyCouponsGrid');
             if (!section || !grid) return;
+
+            const activeList = getActiveCouponsList();
+            if (activeList.length === 0) {
+                section.classList.add('hidden');
+                return;
+            }
+
+            section.classList.remove('hidden');
+            grid.innerHTML = '';
+
+            activeList.forEach(c => {
+                const codePart = c.code ? ` (Código: *${c.code}*)` : '';
+                const couponUrl = buildWhatsAppUrl(c.phone, `Olá! Vi a oferta "${c.title}"${codePart} do *${c.businessName}* no app TEM NO BAIRRO e quero resgatar!`);
+
+                const card = document.createElement('div');
+                card.className = 'min-w-[270px] sm:min-w-[310px] bg-white border border-brand-200 rounded-2xl p-4 shadow-sm flex flex-col justify-between gap-3 flex-shrink-0';
+                card.innerHTML = `
+                    <div class="space-y-1.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-[11px] font-extrabold text-navy-950 truncate">${escapeHtml(c.businessName)}</span>
+                            <span class="bg-brand-500 text-navy-950 text-[10px] font-black px-2 py-0.5 rounded-full uppercase">Cupom</span>
+                        </div>
+                        <p class="text-xs font-extrabold text-brand-800 leading-snug">${escapeHtml(c.title)}</p>
+                        <div class="flex items-center flex-wrap gap-1.5">
+                            ${c.code ? `<span class="text-[10px] font-black bg-navy-950 text-brand-400 px-2 py-0.5 rounded-md tracking-wider">${escapeHtml(c.code)}</span>` : ''}
+                            ${c.validity ? `<span class="text-[10px] text-slate-500 truncate">${escapeHtml(c.validity)}</span>` : ''}
+                        </div>
+                        <p class="text-[11px] text-slate-500 truncate"><i class="fa-solid fa-location-dot text-brand-500 mr-1"></i>${escapeHtml(c.address)}</p>
+                    </div>
+                    <a href="${escapeHtml(couponUrl)}" target="_blank" rel="noopener noreferrer" class="coupon-wa-link w-full bg-navy-900 hover:bg-brand-500 text-white hover:text-navy-950 font-extrabold text-xs py-2.5 px-3 rounded-xl flex items-center justify-center gap-1.5 transition">
+                        <i class="fa-brands fa-whatsapp"></i> Resgatar no WhatsApp
+                    </a>
+                `;
+                const link = card.querySelector('.coupon-wa-link');
+                if (link) {
+                    link.addEventListener('click', () => {
+                        trackTNBEvent('resgate_cupom', { comercio: c.businessName, codigo: c.code || 'sem_codigo' });
+                    });
+                }
+                grid.appendChild(card);
+            });
+        }
+
+        function quickJumpCategory(categoryName) {
+            selectCategory(categoryName);
+            const target = document.getElementById('vitrineComercios');
+            if (target) target.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function setAdminSyncFeedback(message, isError = false) {
+            const el = document.getElementById('adminSyncStatusText');
+            if (!el) return;
+            el.textContent = message;
+            el.className = isError ? 'text-xs text-rose-600 font-semibold' : 'text-xs text-emerald-700 font-semibold';
+        }
+
+        async function pushToGoogleSheets(sheet, action, item) {
+            if (!SHEETS_API_URL || SHEETS_API_URL.includes('COLE_AQUI')) return;
+            setAdminSyncFeedback('Salvando alteração na planilha Google...');
+            try {
+                const res = await fetch(SHEETS_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        token: ADMIN_SECRET_TOKEN,
+                        sheet: sheet,
+                        action: action,
+                        item: item
+                    })
+                });
+                const result = await res.json();
+                if (!result.ok) {
+                    throw new Error(result.error || 'Erro desconhecido ao gravar na planilha');
+                }
+                const horaAtual = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                setAdminSyncFeedback(`Salvo na planilha (${sheet}) às ${horaAtual}.`);
+            } catch (err) {
+                console.error('Falha ao gravar na planilha:', err);
+                setAdminSyncFeedback('Salvo apenas localmente (verifique a nova versão do Apps Script).', true);
+            }
+        }
+
+        async function syncWithGoogleSheets(options = {}) {
+            if (!SHEETS_API_URL || SHEETS_API_URL.includes('COLE_AQUI')) return;
+            if (isSyncingSheets) return;
+
+            isSyncingSheets = true;
+            const syncBtn = document.getElementById('syncSheetsBtn');
+            if (syncBtn) {
+                syncBtn.disabled = true;
+                syncBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-1"></i> Sincronizando...';
+            }
+
+            try {
+                const sep = SHEETS_API_URL.includes('?') ? '&' : '?';
+                const requestUrl = `${SHEETS_API_URL}${sep}_t=${Date.now()}`;
+                const res = await fetch(requestUrl, {
+                    method: 'GET',
+                    cache: 'no-store',
+                    redirect: 'follow'
+                });
+
+                if (!res.ok) {
+                    throw new Error(`HTTP ${res.status} ao consultar a planilha`);
+                }
+
+                const rawText = await res.text();
+                let data;
+                try {
+                    data = JSON.parse(rawText);
+                } catch (parseErr) {
+                    throw new Error('Resposta da API não está em formato JSON válido');
+                }
+
+                if (Array.isArray(data.comercios)) {
+                    const activeBiz = data.comercios.filter(b => {
+                        const st = (b.status || 'ativo').toLowerCase();
+                        return st === 'ativo' || st === 'convidado';
+                    });
+                    if (activeBiz.length > 0) {
+                        businesses = activeBiz;
+                        localStorage.setItem(DB_KEY, JSON.stringify(businesses));
+                    }
+                }
+
+                if (Array.isArray(data.imoveis) && data.imoveis.length > 0) {
+                    properties = data.imoveis;
+                    localStorage.setItem(PROP_DB_KEY, JSON.stringify(properties));
+                }
+
+                if (Array.isArray(data.cupons)) {
+                    coupons = data.cupons;
+                    localStorage.setItem(COUPON_DB_KEY, JSON.stringify(coupons));
+                }
+
+                updateLiveSocialProof();
+                renderDailyCoupons();
+                renderBusinesses();
+                renderProperties();
+                if (!document.getElementById('adminPanelModal').classList.contains('hidden')) {
+                    switchAdminTab(currentAdminTab);
+                }
+
+                const horaAtual = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                setAdminSyncFeedback(`Planilha sincronizada com sucesso às ${horaAtual}.`);
+            } catch (err) {
+                console.warn('Sem conexão com a planilha no momento; exibindo cache local:', err);
+                setAdminSyncFeedback('Sem conexão com a planilha no momento; exibindo cache local.', true);
+            } finally {
+                isSyncingSheets = false;
+                if (syncBtn) {
+                    syncBtn.disabled = false;
+                    syncBtn.innerHTML = '<i class="fa-solid fa-rotate mr-1"></i> Sincronizar Planilha';
+                }
+            }
+        }
+
+        function renderServiceCard(opts) {
+            const iconBg = opts.iconBg || 'bg-navy-900 text-brand-400';
+            const borderCls = opts.borderCls || 'border-slate-200';
+            const serviceNameSafe = escapeHtml(opts.title || 'servico');
+            const linksHtml = (opts.links || []).map((lnk, idx) => {
+                const btnStyle = idx === 0
+                    ? 'bg-navy-900 hover:bg-brand-500 text-white hover:text-navy-950 font-extrabold'
+                    : 'bg-slate-100 hover:bg-slate-200 text-navy-950 font-bold';
+                return `
+                    <a href="${escapeHtml(lnk.url)}" target="_blank" rel="noopener noreferrer" data-servico="${serviceNameSafe}" class="service-ext-link inline-flex items-center justify-center gap-1.5 ${btnStyle} text-[11px] px-3 py-2 rounded-xl transition">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> ${escapeHtml(lnk.label)}
+                    </a>
+                `;
+            }).join('');
+
+            return `
+                <div class="bg-white border ${borderCls} rounded-2xl p-4 shadow-sm flex flex-col justify-between gap-3.5">
+                    <div class="space-y-1.5">
+                        <div class="flex items-start gap-3">
+                            <div class="w-10 h-10 rounded-xl ${iconBg} flex items-center justify-center text-base flex-shrink-0 shadow-sm">
+                                <i class="fa-solid ${opts.icon}"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <strong class="block text-navy-950 text-xs sm:text-sm font-extrabold leading-snug">${escapeHtml(opts.title)}</strong>
+                                <p class="text-[11px] text-slate-600 leading-relaxed mt-0.5">${escapeHtml(opts.desc)}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex flex-wrap gap-2 pt-1 border-t border-slate-100">
+                        ${linksHtml}
+                    </div>
+                </div>
+            `;
+        }
+
+        const serviceData = {
+            essenciais: `
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    ${renderServiceCard({
+                        icon: 'fa-car',
+                        iconBg: 'bg-sky-900 text-sky-300',
+                        borderCls: 'border-sky-200',
+                        title: 'Detran-CE',
+                        desc: 'Consulta de veículos, placas, multas, IPVA e agendamento de CNH.',
+                        links: [{ label: 'Acessar detran.ce.gov.br', url: 'https://www.detran.ce.gov.br' }]
+                    })}
+                    ${renderServiceCard({
+                        icon: 'fa-bolt',
+                        iconBg: 'bg-amber-500 text-navy-950',
+                        borderCls: 'border-amber-200',
+                        title: 'Enel Ceará (Energia)',
+                        desc: 'Segunda via de conta, falta de energia e religação.',
+                        links: [{ label: 'Acessar enel.com.br', url: 'https://www.enel.com.br' }]
+                    })}
+                    ${renderServiceCard({
+                        icon: 'fa-droplet',
+                        iconBg: 'bg-cyan-700 text-white',
+                        borderCls: 'border-cyan-200',
+                        title: 'Cagece (Água e Esgoto)',
+                        desc: 'Segunda via de fatura e comunicação de vazamentos.',
+                        links: [{ label: 'Acessar cagece.com.br', url: 'https://www.cagece.com.br' }]
+                    })}
+                    ${renderServiceCard({
+                        icon: 'fa-id-card',
+                        iconBg: 'bg-emerald-700 text-white',
+                        borderCls: 'border-emerald-200',
+                        title: 'Ceará Digital / Vapt Vupt',
+                        desc: 'Agendamento de RG (Carteira de Identidade Nacional) e serviços estaduais.',
+                        links: [{ label: 'Acessar cearadigital.ce.gov.br', url: 'https://cearadigital.ce.gov.br' }]
+                    })}
+                    ${renderServiceCard({
+                        icon: 'fa-building-columns',
+                        iconBg: 'bg-navy-900 text-brand-400',
+                        borderCls: 'border-slate-200',
+                        title: 'Receita Federal',
+                        desc: 'Consulta de situação cadastral do CPF e comprovante de CNPJ.',
+                        links: [{ label: 'Acessar gov.br/receitafederal', url: 'https://www.gov.br/receitafederal' }]
+                    })}
+                    ${renderServiceCard({
+                        icon: 'fa-heart-pulse',
+                        iconBg: 'bg-rose-600 text-white',
+                        borderCls: 'border-rose-200',
+                        title: 'SUS Digital / Meu SUS',
+                        desc: 'Cartão do SUS, vacinas e histórico de atendimento.',
+                        links: [{ label: 'Acessar meususdigital.saude.gov.br', url: 'https://meususdigital.saude.gov.br' }]
+                    })}
+                    ${renderServiceCard({
+                        icon: 'fa-scale-balanced',
+                        iconBg: 'bg-indigo-900 text-indigo-200',
+                        borderCls: 'border-indigo-200',
+                        title: 'Tribunal de Justiça (TJCE) / TRE-CE',
+                        desc: 'Consulta de título de eleitor, local de votação e certidões negativas.',
+                        links: [
+                            { label: 'TRE-CE (tre-ce.jus.br)', url: 'https://www.tre-ce.jus.br' },
+                            { label: 'TJCE (tjce.jus.br)', url: 'https://www.tjce.jus.br' }
+                        ]
+                    })}
+                </div>
+            `,
+            beneficios: `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    ${renderServiceCard({
+                        icon: 'fa-people-roof',
+                        iconBg: 'bg-emerald-700 text-white',
+                        borderCls: 'border-emerald-200',
+                        title: 'Bolsa Família & Cadastro Único',
+                        desc: 'Consulta de parcelas, calendário de pagamentos, regras do programa e orientação oficial.',
+                        links: [
+                            { label: 'Portal gov.br (Bolsa Família)', url: 'https://www.gov.br/mds/pt-br/acoes-e-programas/bolsa-familia' },
+                            { label: 'App CAIXA / Gov.br', url: 'https://www.gov.br/pt-br' }
+                        ]
+                    })}
+                    ${renderServiceCard({
+                        icon: 'fa-piggy-bank',
+                        iconBg: 'bg-navy-900 text-brand-400',
+                        borderCls: 'border-slate-200',
+                        title: 'FGTS & Saques',
+                        desc: 'Consulta de saldo, extrato, saque-aniversário e movimentações diretamente nos canais oficiais.',
+                        links: [
+                            { label: 'Portal FGTS (Caixa)', url: 'https://www.caixa.gov.br/beneficios-trabalhador/fgts' },
+                            { label: 'Portal gov.br', url: 'https://www.gov.br/pt-br' }
+                        ]
+                    })}
+                </div>
+            `,
+            emergencia: `
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <a href="tel:190" class="bg-white border border-rose-200 hover:border-rose-400 p-4 rounded-2xl flex items-center gap-3.5 transition">
+                        <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-700 flex items-center justify-center font-extrabold"><i class="fa-solid fa-shield"></i></div>
+                        <div><strong class="block text-navy-950 text-xs">Polícia Militar</strong><span class="text-rose-700 font-black text-base">190</span></div>
+                    </a>
+                    <a href="tel:192" class="bg-white border border-emerald-200 hover:border-emerald-400 p-4 rounded-2xl flex items-center gap-3.5 transition">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center font-extrabold"><i class="fa-solid fa-truck-medical"></i></div>
+                        <div><strong class="block text-navy-950 text-xs">SAMU</strong><span class="text-emerald-700 font-black text-base">192</span></div>
+                    </a>
+                    <a href="tel:193" class="bg-white border border-brand-200 hover:border-brand-400 p-4 rounded-2xl flex items-center gap-3.5 transition">
+                        <div class="w-10 h-10 rounded-xl bg-brand-100 text-brand-700 flex items-center justify-center font-extrabold"><i class="fa-solid fa-fire-extinguisher"></i></div>
+                        <div><strong class="block text-navy-950 text-xs">Bombeiros</strong><span class="text-brand-700 font-black text-base">193</span></div>
+                    </a>
+                    <a href="tel:199" class="bg-white border border-navy-900/20 hover:border-navy-900/40 p-4 rounded-2xl flex items-center gap-3.5 transition">
+                        <div class="w-10 h-10 rounded-xl bg-slate-200 text-navy-900 flex items-center justify-center font-extrabold"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                        <div><strong class="block text-navy-950 text-xs">Defesa Civil</strong><span class="text-navy-900 font-black text-base">199</span></div>
+                    </a>
+                </div>
+            `,
+            maracanau: `<div class="bg-white border border-slate-200 p-4 rounded-2xl"><strong class="text-navy-950">Prefeitura de Maracanaú</strong><p class="text-slate-500 text-xs mt-1">Av. II, 150 - Jereissati I • Tel: (85) 3718-6840</p></div>`,
+            pacatuba: `<div class="bg-white border border-slate-200 p-4 rounded-2xl"><strong class="text-navy-950">Prefeitura de Pacatuba</strong><p class="text-slate-500 text-xs mt-1">Rua Major Crisanto, 180 - Centro • Tel: (85) 93618-2138</p></div>`,
+            maranguape: `<div class="bg-white border border-slate-200 p-4 rounded-2xl"><strong class="text-navy-950">Prefeitura de Maranguape</strong><p class="text-slate-500 text-xs mt-1">Rua Dr. João Bezerra, 139 - Preguiça • Tel: (85) 3369-9230</p></div>`
+        };
+
+        function switchServiceTab(tabKey) {
+            trackTNBEvent('trocar_aba_utilidade', { aba: tabKey });
+            document.querySelectorAll('.service-tab-btn').forEach(btn => {
+                btn.className = 'service-tab-btn px-4 py-2.5 rounded-xl text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 transition flex items-center gap-1.5 cursor-pointer';
+            });
+            const activeBtn = document.getElementById('tabBtn-' + tabKey);
+            if (activeBtn) {
+                activeBtn.className = 'service-tab-btn px-4 py-2.5 rounded-xl text-xs font-bold bg-navy-900 text-white shadow transition flex items-center gap-1.5 cursor-pointer';
+            }
+            const contentEl = document.getElementById('serviceTabContent');
+            if (contentEl) {
+                contentEl.innerHTML = serviceData[tabKey] || serviceData.essenciais;
+                contentEl.querySelectorAll('.service-ext-link').forEach(lnk => {
+                    lnk.addEventListener('click', () => {
+                        trackTNBEvent('clique_servico_essencial', {
+                            servico: lnk.dataset.servico || 'servico',
+                            destino: lnk.href
+                        });
+                    });
+                });
+            }
+        }
+
+        function toggleFavorite(id, event) {
+            if (event) event.stopPropagation();
+            const idx = favorites.indexOf(id);
+            if (idx > -1) favorites.splice(idx, 1);
+            else favorites.push(id);
+            localStorage.setItem('tem_no_bairro_favs', JSON.stringify(favorites));
+            updateFavCount();
+            renderBusinesses();
+        }
+        function updateFavCount() { const el = document.getElementById('favCount'); if (el) el.textContent = favorites.length; }
+        function toggleFavoritesTab() {
+            showOnlyFavorites = !showOnlyFavorites;
+            const btn = document.getElementById('favTabBtn');
+            if (btn) {
+                btn.className = showOnlyFavorites
+                    ? 'bg-rose-600 text-white border border-rose-600 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer shadow'
+                    : 'bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer';
+            }
+            renderBusinesses();
+        }
+
+        function toggleOpenNowFilter() {
+            showOnlyOpenNow = !showOnlyOpenNow;
+            const btn = document.getElementById('openNowBtn');
+            if (btn) {
+                btn.className = showOnlyOpenNow
+                    ? 'bg-emerald-600 text-white border border-emerald-600 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer shadow'
+                    : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer';
+            }
+            renderBusinesses();
+        }
+
+        function syncCityButtonsUI(cityName) {
+            document.querySelectorAll('.city-btn').forEach(btn => {
+                btn.className = btn.id === 'cityBtn-' + cityName
+                    ? 'city-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-navy-900 text-white shadow-sm transition cursor-pointer'
+                    : 'city-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer';
+            });
+            document.querySelectorAll('.top-city-btn').forEach(btn => {
+                btn.className = btn.id === 'topCityBtn-' + cityName
+                    ? 'top-city-btn px-3 py-1 rounded-full text-[11px] font-extrabold bg-brand-500 text-navy-950 shadow-sm transition cursor-pointer whitespace-nowrap'
+                    : 'top-city-btn px-3 py-1 rounded-full text-[11px] font-semibold bg-white/10 hover:bg-white/20 text-white transition cursor-pointer whitespace-nowrap';
+            });
+            document.querySelectorAll('.prop-city-btn').forEach(btn => {
+                btn.className = btn.id === 'propCityBtn-' + cityName
+                    ? 'prop-city-btn px-3.5 py-2 rounded-xl text-xs font-bold bg-navy-900 text-white shadow-sm transition cursor-pointer'
+                    : 'prop-city-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 transition cursor-pointer';
+            });
+            const mobSelect = document.getElementById('tnbMobCidadeSelect');
+            if (mobSelect) {
+                mobSelect.value = cityName === 'Todas' ? 'todas' : cityName;
+                mobSelect.dispatchEvent(new Event('change'));
+            }
+        }
+
+        function selectCity(cityName) {
+            currentCity = cityName;
+            currentPropertyCity = cityName;
+            trackTNBEvent('selecionar_cidade', { cidade: cityName });
+            try { localStorage.setItem(SAVED_CITY_KEY, cityName); } catch (e) {}
+            syncCityButtonsUI(cityName);
+            renderBusinesses();
+            renderProperties();
+        }
+
+        function selectNeighborhood(neighName) {
+            currentNeighborhood = neighName;
+            document.querySelectorAll('.neigh-btn').forEach(btn => {
+                btn.className = btn.id === 'neighBtn-' + neighName
+                    ? 'neigh-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-navy-900 text-white whitespace-nowrap transition cursor-pointer'
+                    : 'neigh-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 whitespace-nowrap transition cursor-pointer';
+            });
+            renderBusinesses();
+        }
+
+        function selectCategory(categoryName) {
+            currentCategory = categoryName;
+            document.querySelectorAll('.category-btn').forEach(btn => {
+                btn.className = btn.textContent.includes(categoryName)
+                    ? 'category-btn active bg-navy-900 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap shadow-sm transition cursor-pointer'
+                    : 'category-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer';
+            });
+            renderBusinesses();
+        }
+
+        function getPartnerAvatarHtml(name) {
+            const clean = String(name || 'NB').trim();
+            const initials = clean.split(' ').filter(w => w.length > 2 || clean.split(' ').length === 1).slice(0, 2).map(w => w[0].toUpperCase()).join('') || clean.substring(0, 2).toUpperCase();
+            return `<div class="w-14 h-14 rounded-2xl bg-navy-900 text-brand-500 border-4 border-white shadow-lg flex items-center justify-center font-extrabold text-base flex-shrink-0">${escapeHtml(initials)}</div>`;
+        }
+
+        function renderBusinesses() {
+            const grid = document.getElementById('businessGrid');
+            const emptyState = document.getElementById('emptyState');
+            const searchVal = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
+            const clearBtn = document.getElementById('clearSearch');
+            if (clearBtn) searchVal.length > 0 ? clearBtn.classList.remove('hidden') : clearBtn.classList.add('hidden');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            const filtered = businesses.filter(item => {
+                if (showOnlyFavorites && !favorites.includes(item.id)) return false;
+                if (showOnlyOpenNow) {
+                    const st = getBusinessOpenStatus(item.hours);
+                    if (st.isOpen !== true) return false;
+                }
+                if (currentCategory === 'Fundadores' && !item.isFounder) return false;
+                if (currentCategory !== 'Todos' && currentCategory !== 'Fundadores' && (item.category || '').toLowerCase() !== currentCategory.toLowerCase()) return false;
+                if (currentCity !== 'Todas' && !(item.address || '').toLowerCase().includes(currentCity.toLowerCase())) return false;
+                if (currentNeighborhood !== 'Todos' && !(item.address || '').toLowerCase().includes(currentNeighborhood.toLowerCase())) return false;
+
+                const textoBusca = `${item.name || ''} ${item.description || ''} ${item.address || ''} ${item.category || ''} ${item.promo || ''}`.toLowerCase();
+                return textoBusca.includes(searchVal);
+            });
+
+            document.getElementById('resultsCount').textContent = `Mostrando ${filtered.length} ${filtered.length === 1 ? 'comércio' : 'comércios'}${currentCity !== 'Todas' ? ' em ' + currentCity : ''}${currentNeighborhood !== 'Todos' ? ' • Bairro: ' + currentNeighborhood : ''}`;
+            if (filtered.length === 0) { grid.classList.add('hidden'); emptyState.classList.remove('hidden'); return; }
+            grid.classList.remove('hidden'); emptyState.classList.add('hidden');
+
+            filtered.forEach(item => {
+                const waUrl = buildWhatsAppUrl(item.phone, 'Olá, vi o seu anúncio no app TEM NO BAIRRO!');
+                const shareUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(`Olha esse comércio que encontrei no *TEM NO BAIRRO*: *${item.name}* (${item.address}) - Acesse: https://temnobairro.app.br`)}`;
+                const mapsHref = buildMapsUrl(item.mapsUrl, `${item.name} ${item.address}`);
+                const imgList = item.images && item.images.length ? item.images : ['https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?w=500&auto=format&fit=crop&q=80'];
+                const insta = formatInstagram(item.social);
+                const isFav = favorites.includes(item.id);
+                const openStatus = getBusinessOpenStatus(item.hours);
+                const activePromo = getBusinessActivePromo(item);
+
+                const statusBadgeHtml = openStatus.isOpen === true
+                    ? `<span class="inline-flex items-center gap-1.5 text-[11px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-0.5 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>${escapeHtml(openStatus.label)}</span>`
+                    : openStatus.isOpen === false
+                        ? `<span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-600 bg-slate-100 border border-slate-200 px-2.5 py-0.5 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>${escapeHtml(openStatus.label)}</span>`
+                        : `<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full"><i class="fa-regular fa-clock text-navy-700"></i>${escapeHtml(openStatus.label)}</span>`;
+
+                const card = document.createElement('article');
+                card.className = 'bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl transition flex flex-col overflow-hidden group';
+                card.innerHTML = `
+                    <div class="biz-open-trigger relative h-52 w-full bg-slate-100 overflow-hidden cursor-pointer">
+                        <img src="${escapeHtml(imgList[0])}" alt="${escapeHtml(item.name)}" class="parceiro-capa">
+                        ${activePromo ? `<span class="absolute top-3.5 left-3.5 bg-brand-500 text-navy-950 text-[10px] font-black uppercase px-2.5 py-1 rounded-full shadow"><i class="fa-solid fa-ticket mr-1"></i>Cupom Ativo</span>` : ''}
+                        ${imgList.length > 1 ? `<span class="absolute bottom-3 right-3 bg-navy-950/80 text-white text-[10px] font-bold px-2.5 py-1 rounded-full"><i class="fa-regular fa-images mr-1"></i>+${imgList.length - 1} fotos</span>` : ''}
+                        <div class="absolute top-3.5 right-3.5 flex items-center gap-1.5">
+                            <a href="${escapeHtml(shareUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" title="Compartilhar no WhatsApp" class="w-9 h-9 rounded-full bg-navy-950/75 hover:bg-emerald-600 text-white flex items-center justify-center transition">
+                                <i class="fa-solid fa-share-nodes text-xs"></i>
+                            </a>
+                            <button type="button" title="Favoritar" class="biz-fav-btn w-9 h-9 rounded-full bg-navy-950/75 text-white flex items-center justify-center cursor-pointer">
+                                <i class="${isFav ? 'fa-solid fa-heart text-rose-500' : 'fa-regular fa-heart'} text-sm"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-end justify-between gap-3 -mt-7 mb-3 relative z-10">
+                                ${getPartnerAvatarHtml(item.name)}
+                                <span class="bg-brand-50 text-brand-800 border border-brand-200 text-[11px] font-extrabold px-3 py-1 rounded-full">${escapeHtml(item.category)}</span>
+                            </div>
+                            <div class="flex items-center gap-1.5 flex-wrap">
+                                <h3 class="biz-title-trigger text-lg font-extrabold text-navy-950 cursor-pointer">${escapeHtml(item.name)}</h3>
+                                ${item.isFounder ? `<i class="fa-solid fa-circle-check text-sky-500 text-sm" title="Parceiro Verificado Tem No Bairro"></i>` : ''}
+                            </div>
+                            <div class="flex items-center flex-wrap gap-1.5 mt-2">
+                                ${statusBadgeHtml}
+                                ${insta ? `<a href="${escapeHtml(insta.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-bold text-pink-600 bg-pink-50 border border-pink-200 px-2.5 py-0.5 rounded-full"><i class="fa-brands fa-instagram"></i> ${escapeHtml(insta.handle)}</a>` : ''}
+                            </div>
+                            <p class="text-xs sm:text-sm text-slate-600 mt-2.5 line-clamp-2">${escapeHtml(item.description)}</p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-100 space-y-3">
+                            <div class="text-xs text-slate-600 flex items-start gap-2">
+                                <i class="fa-solid fa-location-dot text-brand-500 mt-0.5"></i>
+                                <span class="font-semibold text-navy-950">${escapeHtml(item.address)}</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <a href="${escapeHtml(mapsHref)}" target="_blank" rel="noopener noreferrer" class="bg-slate-100 hover:bg-slate-200 text-navy-950 font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 transition">
+                                    <i class="fa-solid fa-map-location-dot text-brand-600"></i> Como Chegar
+                                </a>
+                                <button type="button" class="biz-photos-btn bg-slate-100 hover:bg-slate-200 text-navy-950 font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
+                                    <i class="fa-regular fa-images text-navy-700"></i> Ver Fotos
+                                </button>
+                            </div>
+                            <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="biz-wa-btn w-full bg-navy-900 hover:bg-brand-500 text-white hover:text-navy-950 font-extrabold py-3 px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                                <i class="fa-brands fa-whatsapp text-base"></i> Chamar no WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                `;
+
+                card.querySelector('.biz-open-trigger').addEventListener('click', () => openDetailModal(item.id));
+                card.querySelector('.biz-title-trigger').addEventListener('click', () => openDetailModal(item.id));
+                card.querySelector('.biz-photos-btn').addEventListener('click', () => openDetailModal(item.id));
+                card.querySelector('.biz-fav-btn').addEventListener('click', (e) => toggleFavorite(item.id, e));
+                card.querySelector('.biz-wa-btn').addEventListener('click', () => {
+                    trackTNBEvent('clique_whatsapp_comercio', { comercio: item.name, categoria: item.category });
+                });
+
+                grid.appendChild(card);
+            });
+        }
+
+        function selectPropertyType(type) {
+            currentPropertyType = type;
+            document.querySelectorAll('.prop-type-btn').forEach(btn => {
+                btn.className = btn.id === 'propTypeBtn-' + type
+                    ? 'prop-type-btn px-4 py-2 rounded-xl text-xs font-bold bg-navy-900 text-white shadow-sm transition cursor-pointer'
+                    : 'prop-type-btn px-4 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 transition cursor-pointer';
+            });
+            renderProperties();
+        }
+
+        function selectPropertyCity(city) { selectCity(city); }
+        function resetPropertyFilters() { selectPropertyType('Todos'); selectCity('Todas'); }
+
+        function renderProperties() {
+            const grid = document.getElementById('propertiesGrid');
+            const emptyState = document.getElementById('propertiesEmptyState');
+            if (!grid) return;
+            grid.innerHTML = '';
+
+            const filtered = properties.filter(item => {
+                if ((item.status || 'disponivel').toLowerCase() !== 'disponivel') return false;
+                if (currentPropertyType !== 'Todos' && (item.type || '').toLowerCase() !== currentPropertyType.toLowerCase()) return false;
+                if (currentPropertyCity !== 'Todas' && !(item.address || '').toLowerCase().includes(currentPropertyCity.toLowerCase())) return false;
+                return true;
+            });
+
+            document.getElementById('propertiesResultsCount').textContent = `Mostrando ${filtered.length} ${filtered.length === 1 ? 'imóvel/espaço disponível' : 'imóveis/espaços disponíveis'}${currentPropertyCity !== 'Todas' ? ' em ' + currentPropertyCity : ''}`;
+            if (filtered.length === 0) { grid.classList.add('hidden'); emptyState.classList.remove('hidden'); return; }
+            grid.classList.remove('hidden'); emptyState.classList.add('hidden');
+
+            filtered.forEach(item => {
+                const waUrl = buildWhatsAppUrl(item.phone, `Olá! Vi o anúncio "${item.title}" no app TEM NO BAIRRO e gostaria de mais informações.`);
+                const shareUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(`Veja este imóvel/espaço no *TEM NO BAIRRO*: *${item.title}* (${item.type}) - ${item.address} - https://temnobairro.app.br`)}`;
+                const mapsHref = buildMapsUrl(item.mapsUrl, item.address);
+                const imgList = item.images && item.images.length ? item.images : ['https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&auto=format&fit=crop&q=80'];
+
+                const card = document.createElement('article');
+                card.className = 'bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl transition flex flex-col overflow-hidden group';
+                card.innerHTML = `
+                    <div class="prop-open-trigger relative h-52 w-full bg-slate-100 overflow-hidden cursor-pointer">
+                        <img src="${escapeHtml(imgList[0])}" alt="${escapeHtml(item.title)}" class="parceiro-capa">
+                        <span class="absolute top-3.5 left-3.5 bg-brand-500 text-navy-950 text-[11px] font-extrabold px-3 py-1 rounded-full uppercase shadow">${escapeHtml(item.type)}</span>
+                        <div class="absolute top-3.5 right-3.5 flex items-center gap-1.5">
+                            <span class="bg-emerald-600 text-white text-[10px] font-extrabold px-2.5 py-1 rounded-full shadow">Direto c/ Dono</span>
+                            <a href="${escapeHtml(shareUrl)}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" title="Compartilhar no WhatsApp" class="w-8 h-8 rounded-full bg-navy-950/75 hover:bg-emerald-600 text-white flex items-center justify-center transition">
+                                <i class="fa-solid fa-share-nodes text-xs"></i>
+                            </a>
+                        </div>
+                        ${imgList.length > 1 ? `<span class="absolute bottom-3 right-3 bg-navy-950/80 text-white text-[10px] font-bold px-2.5 py-1 rounded-full"><i class="fa-regular fa-images mr-1"></i>+${imgList.length - 1} fotos</span>` : ''}
+                    </div>
+                    <div class="p-6 pt-0 flex-grow flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-end justify-between gap-3 -mt-7 mb-3.5 relative z-10">
+                                <div class="w-14 h-14 rounded-2xl bg-navy-900 text-brand-500 border-4 border-white shadow-lg flex items-center justify-center text-lg flex-shrink-0">
+                                    <i class="fa-solid fa-house-flag"></i>
+                                </div>
+                                <span class="bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-extrabold px-3 py-1 rounded-full">${escapeHtml(item.category || 'Imóvel / Espaço')}</span>
+                            </div>
+                            <div class="text-sm font-black text-brand-600 mb-1">${escapeHtml(item.price)}</div>
+                            <h3 class="prop-title-trigger text-lg font-extrabold text-navy-950 cursor-pointer">${escapeHtml(item.title)}</h3>
+                            ${item.features ? `<p class="text-[11px] font-bold text-navy-800 bg-slate-100 px-2.5 py-1 rounded-lg inline-block mt-2">${escapeHtml(item.features)}</p>` : ''}
+                            <p class="text-xs sm:text-sm text-slate-600 mt-2 line-clamp-2">${escapeHtml(item.description)}</p>
+                        </div>
+                        <div class="mt-5 pt-4 border-t border-slate-100 space-y-3">
+                            <div class="text-xs text-slate-600 flex items-start gap-2">
+                                <i class="fa-solid fa-location-dot text-brand-500 mt-0.5"></i>
+                                <span class="font-semibold text-navy-950">${escapeHtml(item.address)}</span>
+                            </div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <a href="${escapeHtml(mapsHref)}" target="_blank" rel="noopener noreferrer" class="bg-slate-100 hover:bg-slate-200 text-navy-950 font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 transition">
+                                    <i class="fa-solid fa-map-location-dot text-brand-600"></i> Como Chegar
+                                </a>
+                                <button type="button" class="prop-photos-btn bg-slate-100 hover:bg-slate-200 text-navy-950 font-bold py-2.5 px-3 rounded-xl text-xs flex items-center justify-center gap-1.5 transition cursor-pointer">
+                                    <i class="fa-regular fa-images text-navy-700"></i> Ver Fotos
+                                </button>
+                            </div>
+                            <a href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer" class="prop-wa-btn w-full bg-navy-900 hover:bg-brand-500 text-white hover:text-navy-950 font-extrabold py-3 px-4 rounded-xl text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+                                <i class="fa-brands fa-whatsapp text-base"></i> Chamar no WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                `;
+
+                card.querySelector('.prop-open-trigger').addEventListener('click', () => openPropertyDetailModal(item.id));
+                card.querySelector('.prop-title-trigger').addEventListener('click', () => openPropertyDetailModal(item.id));
+                card.querySelector('.prop-photos-btn').addEventListener('click', () => openPropertyDetailModal(item.id));
+                card.querySelector('.prop-wa-btn').addEventListener('click', () => {
+                    trackTNBEvent('contato_imovel_grupo_b', { titulo: item.title, finalidade: item.type });
+                });
+
+                grid.appendChild(card);
+            });
+        }
+
+        function openDetailModal(id) {
+            const item = businesses.find(b => b.id === id);
+            if (!item) return;
+            trackTNBEvent('abrir_detalhe_comercio', { comercio: item.name, categoria: item.category });
+            currentActiveImages = item.images && item.images.length ? item.images : ['https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?w=500&auto=format&fit=crop&q=80'];
+            currentImageIndex = 0;
+            updateCarouselImage();
+            const nav = document.getElementById('carouselNav');
+            const counter = document.getElementById('detailPhotoCounter');
+            if (currentActiveImages.length > 1) {
+                nav.classList.remove('hidden');
+                counter.classList.remove('hidden');
+                counter.textContent = `1 / ${currentActiveImages.length}`;
+            } else {
+                nav.classList.add('hidden');
+                counter.classList.add('hidden');
+            }
+            document.getElementById('detailName').textContent = item.name;
+            document.getElementById('detailCategoryBadge').textContent = item.category;
+            document.getElementById('detailDescription').textContent = item.description;
+            document.getElementById('detailAddress').textContent = item.address;
+            document.getElementById('detailHours').textContent = item.hours || 'Consulte horário';
+
+            const instaEl = document.getElementById('detailInstagram');
+            const insta = formatInstagram(item.social);
+            if (insta && instaEl) {
+                instaEl.href = insta.url;
+                document.getElementById('detailInstagramHandle').textContent = insta.handle;
+                instaEl.classList.remove('hidden');
+            } else if (instaEl) {
+                instaEl.classList.add('hidden');
+            }
+
+            const activePromo = getBusinessActivePromo(item);
+            const promoBox = document.getElementById('detailPromoBox');
+            if (activePromo) {
+                document.getElementById('detailPromoText').textContent = activePromo;
+                promoBox.classList.remove('hidden');
+            } else {
+                promoBox.classList.add('hidden');
+            }
+
+            const openStatus = getBusinessOpenStatus(item.hours);
+            const statusBadge = document.getElementById('detailStatusBadge');
+            statusBadge.innerHTML = openStatus.isOpen === true
+                ? `<span class="text-[11px] font-extrabold text-emerald-700 bg-emerald-100 px-2.5 py-1 rounded-full">${escapeHtml(openStatus.label)}</span>`
+                : `<span class="text-[11px] font-bold text-slate-600 bg-slate-200 px-2.5 py-1 rounded-full">${escapeHtml(openStatus.label)}</span>`;
+
+            document.getElementById('detailWhatsApp').href = buildWhatsAppUrl(item.phone, 'Olá, vi o seu anúncio no app TEM NO BAIRRO!');
+            document.getElementById('detailWhatsApp').onclick = () => trackTNBEvent('clique_whatsapp_comercio', { comercio: item.name, categoria: item.category, origem: 'modal' });
+            document.getElementById('detailCouponWa').href = buildWhatsAppUrl(item.phone, activePromo ? `Olá! Vi a oferta "${activePromo}" do *${item.name}* no TEM NO BAIRRO e quero resgatar!` : `Olá! Vi o *${item.name}* no TEM NO BAIRRO!`);
+            document.getElementById('detailCouponWa').onclick = () => trackTNBEvent('resgate_cupom', { comercio: item.name, oferta: activePromo || 'padrao' });
+            document.getElementById('detailShareWa').href = `https://api.whatsapp.com/send?text=${encodeURIComponent(`Confira *${item.name}* no TEM NO BAIRRO: ${item.address} - https://temnobairro.app.br`)}`;
+            document.getElementById('detailMaps').href = buildMapsUrl(item.mapsUrl, `${item.name} ${item.address}`);
+            setModalOpen('detailModal', true);
+        }
+
+        function updateCarouselImage() {
+            document.getElementById('detailImage').src = currentActiveImages[currentImageIndex];
+            const counter = document.getElementById('detailPhotoCounter');
+            if (counter) counter.textContent = `${currentImageIndex + 1} / ${currentActiveImages.length}`;
+        }
+        function nextImage() { currentImageIndex = (currentImageIndex + 1) % currentActiveImages.length; updateCarouselImage(); }
+        function prevImage() { currentImageIndex = (currentImageIndex - 1 + currentActiveImages.length) % currentActiveImages.length; updateCarouselImage(); }
+
+        function openPropertyDetailModal(id) {
+            const item = properties.find(p => p.id === id);
+            if (!item) return;
+            trackTNBEvent('abrir_detalhe_imovel', { titulo: item.title, finalidade: item.type });
+            currentActivePropImages = item.images && item.images.length ? item.images : ['https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&auto=format&fit=crop&q=80'];
+            currentPropImageIndex = 0;
+            updatePropCarouselImage();
+            const nav = document.getElementById('propCarouselNav');
+            const counter = document.getElementById('propDetailPhotoCounter');
+            if (currentActivePropImages.length > 1) {
+                nav.classList.remove('hidden');
+                counter.classList.remove('hidden');
+                counter.textContent = `1 / ${currentActivePropImages.length}`;
+            } else {
+                nav.classList.add('hidden');
+                counter.classList.add('hidden');
+            }
+            document.getElementById('propDetailTypeBadge').textContent = item.type;
+            document.getElementById('propDetailPrice').textContent = item.price;
+            document.getElementById('propDetailTitle').textContent = item.title;
+            document.getElementById('propDetailDescription').textContent = item.description;
+            document.getElementById('propDetailAddress').textContent = item.address;
+            document.getElementById('propDetailOwner').textContent = item.owner || 'Proprietário';
+            document.getElementById('propDetailFeatures').textContent = item.features || 'Direto com o proprietário';
+            document.getElementById('propDetailWhatsApp').href = buildWhatsAppUrl(item.phone, `Olá! Vi o anúncio "${item.title}" no app TEM NO BAIRRO.`);
+            document.getElementById('propDetailWhatsApp').onclick = () => trackTNBEvent('contato_imovel_grupo_b', { titulo: item.title, finalidade: item.type, origem: 'modal' });
+            document.getElementById('propDetailShareWa').href = `https://api.whatsapp.com/send?text=${encodeURIComponent(`Veja este espaço no TEM NO BAIRRO: *${item.title}* (${item.type}) - ${item.address} - https://temnobairro.app.br`)}`;
+            document.getElementById('propDetailMaps').href = buildMapsUrl(item.mapsUrl, item.address);
+            setModalOpen('propertyDetailModal', true);
+        }
+
+        function updatePropCarouselImage() {
+            document.getElementById('propDetailImage').src = currentActivePropImages[currentPropImageIndex];
+            const counter = document.getElementById('propDetailPhotoCounter');
+            if (counter) counter.textContent = `${currentPropImageIndex + 1} / ${currentActivePropImages.length}`;
+        }
+        function nextPropImage() { currentPropImageIndex = (currentPropImageIndex + 1) % currentActivePropImages.length; updatePropCarouselImage(); }
+        function prevPropImage() { currentPropImageIndex = (currentPropImageIndex - 1 + currentActivePropImages.length) % currentActivePropImages.length; updatePropCarouselImage(); }
+
+        /* =========================================================
+           PAINEL ADMINISTRATIVO
+           ========================================================= */
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            if (document.getElementById('adminPassword').value === 'temnobairro..') {
+                document.getElementById('adminPassword').value = '';
+                closeAdminLoginModal();
+                openAdminPanel();
+            } else {
+                alert('Senha incorreta!');
+            }
+        }
+        function openAdminPanel() { switchAdminTab(currentAdminTab); setModalOpen('adminPanelModal', true); }
+        function closeAdminPanel() {
+            setModalOpen('adminPanelModal', false);
+            updateLiveSocialProof();
+            renderDailyCoupons();
+            renderBusinesses();
+            renderProperties();
+        }
+
+        function switchAdminTab(tab) {
+            currentAdminTab = tab;
+            document.getElementById('adminBusTabCount').textContent = businesses.length;
+            document.getElementById('adminPropTabCount').textContent = properties.length;
+            document.getElementById('adminCouponTabCount').textContent = coupons.length;
+
+            const busTabBtn = document.getElementById('adminTab-businesses');
+            const propTabBtn = document.getElementById('adminTab-properties');
+            const coupTabBtn = document.getElementById('adminTab-coupons');
+            const busSec = document.getElementById('adminBusinessesSection');
+            const propSec = document.getElementById('adminPropertiesSection');
+            const coupSec = document.getElementById('adminCouponsSection');
+            const addBtn = document.getElementById('adminAddActionBtn');
+
+            busTabBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 cursor-pointer';
+            propTabBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 cursor-pointer';
+            coupTabBtn.className = 'px-4 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 cursor-pointer';
+            busSec.classList.add('hidden');
+            propSec.classList.add('hidden');
+            coupSec.classList.add('hidden');
+
+            if (tab === 'businesses') {
+                busTabBtn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold bg-navy-900 text-white cursor-pointer';
+                busSec.classList.remove('hidden');
+                addBtn.innerHTML = '<i class="fa-solid fa-plus"></i> Adicionar Novo Lojista';
+                addBtn.onclick = openAddBusinessModal;
+                document.getElementById('adminTotalCount').textContent = businesses.length;
+                renderAdminTable();
+            } else if (tab === 'properties') {
+                propTabBtn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold bg-navy-900 text-white cursor-pointer';
+                propSec.classList.remove('hidden');
+                addBtn.innerHTML = '<i class="fa-solid fa-plus"></i> Adicionar Novo Imóvel / Espaço';
+                addBtn.onclick = openAddPropertyModal;
+                document.getElementById('adminTotalCount').textContent = properties.length;
+                renderAdminPropertiesTable();
+            } else {
+                coupTabBtn.className = 'px-4 py-2 rounded-xl text-xs font-extrabold bg-navy-900 text-white cursor-pointer';
+                coupSec.classList.remove('hidden');
+                addBtn.innerHTML = '<i class="fa-solid fa-ticket"></i> Novo Cupom / Promoção';
+                addBtn.onclick = openAddCouponModal;
+                document.getElementById('adminTotalCount').textContent = coupons.length;
+                renderAdminCouponsTable();
+            }
+        }
+
+        function renderAdminTable() {
+            const tbody = document.getElementById('adminTableBody');
+            tbody.innerHTML = '';
+            businesses.forEach((item, index) => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td class="p-3 font-bold text-navy-950">${escapeHtml(item.name)}</td>
+                        <td class="p-3">${escapeHtml(item.category || 'Comércio e Serviços')}</td>
+                        <td class="p-3">${escapeHtml(item.phone)}</td>
+                        <td class="p-3 text-center">${escapeHtml(item.status || 'ativo')}</td>
+                        <td class="p-3 text-right space-x-1">
+                            <button type="button" onclick="openEditModal(${index})" class="bg-blue-50 text-navy-900 p-2 rounded-lg cursor-pointer" title="Editar"><i class="fa-solid fa-pen"></i></button>
+                            <button type="button" onclick="deleteBusiness(${index})" class="bg-red-50 text-red-600 p-2 rounded-lg cursor-pointer" title="Excluir"><i class="fa-solid fa-trash-can"></i></button>
+                        </td>
+                    </tr>`;
+            });
+        }
+
+        function renderAdminPropertiesTable() {
+            const tbody = document.getElementById('adminPropertiesTableBody');
+            tbody.innerHTML = '';
+            properties.forEach((item, index) => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td class="p-3 font-bold text-navy-950">${escapeHtml(item.title)}<span class="block text-[10px] text-slate-500 font-normal">${escapeHtml(item.category || 'Imóvel')}</span></td>
+                        <td class="p-3"><span class="font-bold text-brand-700">${escapeHtml(item.type)}</span><span class="block">${escapeHtml(item.price)}</span></td>
+                        <td class="p-3 max-w-[180px] truncate" title="${escapeHtml(item.address)}">${escapeHtml(item.address)}</td>
+                        <td class="p-3">${escapeHtml(item.owner || 'Proprietário')}<span class="block text-slate-500">${escapeHtml(item.phone)}</span></td>
+                        <td class="p-3 text-center">
+                            <span class="px-2 py-1 rounded-full text-[10px] font-bold ${(item.status || 'disponivel').toLowerCase() === 'disponivel' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-700'}">
+                                ${(item.status || 'disponivel').toLowerCase() === 'disponivel' ? 'Disponível' : 'Encerrado'}
+                            </span>
+                        </td>
+                        <td class="p-3 text-right space-x-1 whitespace-nowrap">
+                            <button type="button" onclick="openEditPropertyModal(${index})" class="bg-blue-50 text-navy-900 p-2 rounded-lg cursor-pointer" title="Editar"><i class="fa-solid fa-pen"></i></button>
+                            <button type="button" onclick="deleteProperty(${index})" class="bg-red-50 text-red-600 p-2 rounded-lg cursor-pointer" title="Excluir"><i class="fa-solid fa-trash-can"></i></button>
+                        </td>
+                    </tr>`;
+            });
+        }
+
+        function renderAdminCouponsTable() {
+            const tbody = document.getElementById('adminCouponsTableBody');
+            tbody.innerHTML = '';
+            coupons.forEach((item, index) => {
+                const isActive = (item.status || 'ativa').toLowerCase() === 'ativa';
+                tbody.innerHTML += `
+                    <tr>
+                        <td class="p-3 font-bold text-navy-950">${escapeHtml(item.businessName)}<span class="block text-[10px] text-slate-500 font-normal">${escapeHtml(item.phone || '')}</span></td>
+                        <td class="p-3 font-semibold text-brand-800">${escapeHtml(item.title)}</td>
+                        <td class="p-3">
+                            ${item.code ? `<span class="font-black bg-navy-950 text-brand-400 px-2 py-0.5 rounded text-[10px]">${escapeHtml(item.code)}</span>` : '<span class="text-slate-400">—</span>'}
+                            ${item.validity ? `<span class="block text-[10px] text-slate-500 mt-0.5">${escapeHtml(item.validity)}</span>` : ''}
+                        </td>
+                        <td class="p-3 text-center">
+                            <button type="button" onclick="toggleCouponStatus(${index})" class="px-2.5 py-1 rounded-full text-[10px] font-extrabold cursor-pointer ${isActive ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-700'}" title="Clique para alternar status">
+                                ${isActive ? 'Ativa' : 'Pausada'}
+                            </button>
+                        </td>
+                        <td class="p-3 text-right space-x-1 whitespace-nowrap">
+                            <button type="button" onclick="openEditCouponModal(${index})" class="bg-blue-50 text-navy-900 p-2 rounded-lg cursor-pointer" title="Editar"><i class="fa-solid fa-pen"></i></button>
+                            <button type="button" onclick="deleteCoupon(${index})" class="bg-red-50 text-red-600 p-2 rounded-lg cursor-pointer" title="Excluir"><i class="fa-solid fa-trash-can"></i></button>
+                        </td>
+                    </tr>`;
+            });
+        }
+
+        function populateCouponBusinessSelect(selectedId) {
+            const sel = document.getElementById('editCouponBusinessId');
+            if (!sel) return;
+            sel.innerHTML = '<option value="">-- Selecionar lojista cadastrado --</option>';
+            businesses.forEach(b => {
+                const opt = document.createElement('option');
+                opt.value = b.id;
+                opt.textContent = b.name;
+                if (selectedId && selectedId === b.id) opt.selected = true;
+                sel.appendChild(opt);
+            });
+        }
+
+        function syncCouponBusinessFields() {
+            const sel = document.getElementById('editCouponBusinessId');
+            if (!sel || !sel.value) return;
+            const biz = businesses.find(b => b.id === sel.value);
+            if (biz) {
+                document.getElementById('editCouponBusinessName').value = biz.name;
+                document.getElementById('editCouponPhone').value = biz.phone || '';
+            }
+        }
+
+        function openAddCouponModal() {
+            document.getElementById('couponModalTitle').textContent = 'Novo Cupom / Promoção';
+            document.getElementById('editCouponForm').reset();
+            document.getElementById('editCouponIndex').value = '-1';
+            document.getElementById('editCouponStatus').value = 'ativa';
+            populateCouponBusinessSelect('');
+            setModalOpen('adminPanelModal', false);
+            setModalOpen('editCouponModal', true);
+        }
+
+        function openEditCouponModal(index) {
+            const item = coupons[index];
+            document.getElementById('couponModalTitle').textContent = 'Editar Cupom / Promoção';
+            document.getElementById('editCouponIndex').value = index;
+            populateCouponBusinessSelect(item.businessId || '');
+            document.getElementById('editCouponBusinessName').value = item.businessName || '';
+            document.getElementById('editCouponPhone').value = item.phone || '';
+            document.getElementById('editCouponTitle').value = item.title || '';
+            document.getElementById('editCouponCode').value = item.code || '';
+            document.getElementById('editCouponStatus').value = item.status || 'ativa';
+            document.getElementById('editCouponValidity').value = item.validity || '';
+            setModalOpen('adminPanelModal', false);
+            setModalOpen('editCouponModal', true);
+        }
+
+        function closeEditCouponModal() {
+            setModalOpen('editCouponModal', false);
+            openAdminPanel();
+        }
+
+        function handleEditCouponSubmit(e) {
+            e.preventDefault();
+            const index = parseInt(document.getElementById('editCouponIndex').value, 10);
+            const data = {
+                id: index === -1 ? 'cupom-' + Date.now() : coupons[index].id,
+                businessId: document.getElementById('editCouponBusinessId').value,
+                businessName: document.getElementById('editCouponBusinessName').value.trim(),
+                phone: document.getElementById('editCouponPhone').value.replace(/\D/g, ''),
+                title: document.getElementById('editCouponTitle').value.trim(),
+                code: document.getElementById('editCouponCode').value.trim().toUpperCase(),
+                status: document.getElementById('editCouponStatus').value,
+                validity: document.getElementById('editCouponValidity').value.trim()
+            };
+            if (index === -1) coupons.unshift(data); else coupons[index] = data;
+            localStorage.setItem(COUPON_DB_KEY, JSON.stringify(coupons));
+            pushToGoogleSheets('cupons', 'upsert', data);
+            closeEditCouponModal();
+            renderDailyCoupons();
+            renderBusinesses();
+        }
+
+        function toggleCouponStatus(index) {
+            const cur = (coupons[index].status || 'ativa').toLowerCase();
+            coupons[index].status = cur === 'ativa' ? 'pausada' : 'ativa';
+            localStorage.setItem(COUPON_DB_KEY, JSON.stringify(coupons));
+            pushToGoogleSheets('cupons', 'upsert', coupons[index]);
+            switchAdminTab('coupons');
+            renderDailyCoupons();
+            renderBusinesses();
+        }
+
+        function deleteCoupon(index) {
+            if (!confirm('Deseja realmente excluir este cupom/promoção?')) return;
+            const removed = coupons[index];
+            coupons.splice(index, 1);
+            localStorage.setItem(COUPON_DB_KEY, JSON.stringify(coupons));
+            if (removed && removed.id) pushToGoogleSheets('cupons', 'delete', { id: removed.id });
+            switchAdminTab('coupons');
+            renderDailyCoupons();
+            renderBusinesses();
+        }
+
+        function openAddBusinessModal() {
+            document.getElementById('modalTitle').textContent = 'Adicionar Lojista';
+            document.getElementById('editBusinessForm').reset();
+            document.getElementById('editIndex').value = '-1';
+            setModalOpen('adminPanelModal', false);
+            setModalOpen('editModal', true);
+        }
+        function openEditModal(index) {
+            const item = businesses[index];
+            document.getElementById('modalTitle').textContent = 'Editar Lojista';
+            document.getElementById('editIndex').value = index;
+            document.getElementById('editName').value = item.name;
+            document.getElementById('editCategory').value = item.category;
+            document.getElementById('editPhone').value = item.phone;
+            document.getElementById('editSocial').value = item.social || '';
+            document.getElementById('editPlan').value = item.plan || 'Parceiro Fundador - R$ 39,90/mês';
+            document.getElementById('editStatus').value = item.status || 'ativo';
+            document.getElementById('editPromo').value = item.promo || '';
+            document.getElementById('editAddress').value = item.address;
+            document.getElementById('editHours').value = item.hours || '';
+            document.getElementById('editMapsUrl').value = item.mapsUrl || '';
+            document.getElementById('editDescription').value = item.description;
+            document.getElementById('editImages').value = (item.images || []).join(', ');
+            setModalOpen('adminPanelModal', false);
+            setModalOpen('editModal', true);
+        }
+        function closeEditModal() { setModalOpen('editModal', false); openAdminPanel(); }
+        function handleEditSubmit(e) {
+            e.preventDefault();
+            const index = parseInt(document.getElementById('editIndex').value, 10);
+            const data = {
+                id: index === -1 ? 'loja-' + Date.now() : businesses[index].id,
+                name: document.getElementById('editName').value.trim(),
+                category: document.getElementById('editCategory').value,
+                phone: document.getElementById('editPhone').value.replace(/\D/g, ''),
+                social: document.getElementById('editSocial').value.trim(),
+                plan: document.getElementById('editPlan').value,
+                status: document.getElementById('editStatus').value,
+                promo: document.getElementById('editPromo').value,
+                address: document.getElementById('editAddress').value.trim(),
+                hours: document.getElementById('editHours').value.trim(),
+                mapsUrl: document.getElementById('editMapsUrl').value.trim(),
+                description: document.getElementById('editDescription').value.trim(),
+                images: document.getElementById('editImages').value.split(',').map(s => s.trim()).filter(Boolean),
+                isFounder: true
+            };
+            if (!data.images.length) data.images = ['https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?w=500&auto=format&fit=crop&q=80'];
+            if (index === -1) businesses.unshift(data); else businesses[index] = data;
+            localStorage.setItem(DB_KEY, JSON.stringify(businesses));
+            pushToGoogleSheets('comercios', 'upsert', data);
+            closeEditModal();
+            updateLiveSocialProof();
+            renderDailyCoupons();
+            renderBusinesses();
+        }
+        function deleteBusiness(index) {
+            if (!confirm('Deseja realmente excluir este comércio?')) return;
+            const removed = businesses[index];
+            businesses.splice(index, 1);
+            localStorage.setItem(DB_KEY, JSON.stringify(businesses));
+            if (removed && removed.id) pushToGoogleSheets('comercios', 'delete', { id: removed.id });
+            switchAdminTab('businesses');
+            updateLiveSocialProof();
+            renderDailyCoupons();
+            renderBusinesses();
+        }
+
+        function openAddPropertyModal() {
+            document.getElementById('propModalTitle').textContent = 'Adicionar Imóvel / Espaço';
+            document.getElementById('editPropertyForm').reset();
+            document.getElementById('editPropIndex').value = '-1';
+            setModalOpen('adminPanelModal', false);
+            setModalOpen('editPropertyModal', true);
+        }
+        function openEditPropertyModal(index) {
+            const item = properties[index];
+            document.getElementById('propModalTitle').textContent = 'Editar Imóvel / Espaço';
+            document.getElementById('editPropIndex').value = index;
+            document.getElementById('editPropTitle').value = item.title;
+            document.getElementById('editPropType').value = item.type;
+            document.getElementById('editPropCategory').value = item.category || 'Casa';
+            document.getElementById('editPropStatus').value = item.status || 'disponivel';
+            document.getElementById('editPropPrice').value = item.price;
+            document.getElementById('editPropFeatures').value = item.features || '';
+            document.getElementById('editPropOwner').value = item.owner || '';
+            document.getElementById('editPropPhone').value = item.phone;
+            document.getElementById('editPropAddress').value = item.address;
+            document.getElementById('editPropMapsUrl').value = item.mapsUrl || '';
+            document.getElementById('editPropDescription').value = item.description;
+            document.getElementById('editPropImages').value = (item.images || []).join(', ');
+            setModalOpen('adminPanelModal', false);
+            setModalOpen('editPropertyModal', true);
+        }
+        function closeEditPropertyModal() { setModalOpen('editPropertyModal', false); openAdminPanel(); }
+        function handleEditPropertySubmit(e) {
+            e.preventDefault();
+            const index = parseInt(document.getElementById('editPropIndex').value, 10);
+            const data = {
+                id: index === -1 ? 'imovel-' + Date.now() : properties[index].id,
+                title: document.getElementById('editPropTitle').value.trim(),
+                type: document.getElementById('editPropType').value,
+                category: document.getElementById('editPropCategory').value,
+                status: document.getElementById('editPropStatus').value,
+                price: document.getElementById('editPropPrice').value.trim(),
+                features: document.getElementById('editPropFeatures').value.trim(),
+                owner: document.getElementById('editPropOwner').value.trim(),
+                phone: document.getElementById('editPropPhone').value.replace(/\D/g, ''),
+                address: document.getElementById('editPropAddress').value.trim(),
+                mapsUrl: document.getElementById('editPropMapsUrl').value.trim(),
+                description: document.getElementById('editPropDescription').value.trim(),
+                images: document.getElementById('editPropImages').value.split(',').map(s => s.trim()).filter(Boolean)
+            };
+            if (!data.images.length) data.images = ['https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&auto=format&fit=crop&q=80'];
+            if (index === -1) properties.unshift(data); else properties[index] = data;
+            localStorage.setItem(PROP_DB_KEY, JSON.stringify(properties));
+            pushToGoogleSheets('imoveis', 'upsert', data);
+            closeEditPropertyModal();
+            updateLiveSocialProof();
+            renderProperties();
+        }
+        function deleteProperty(index) {
+            if (!confirm('Deseja realmente excluir este imóvel/espaço?')) return;
+            const removed = properties[index];
+            properties.splice(index, 1);
+            localStorage.setItem(PROP_DB_KEY, JSON.stringify(properties));
+            if (removed && removed.id) pushToGoogleSheets('imoveis', 'delete', { id: removed.id });
+            switchAdminTab('properties');
+            updateLiveSocialProof();
+            renderProperties();
+        }
+
+        function handleIndicateSubmit(e) {
+            e.preventDefault();
+            trackTNBEvent('enviar_indicacao_comercio', { loja: document.getElementById('indStoreName').value });
+            const msg = encodeURIComponent(`Indicação *Tem No Bairro*:\nLoja: ${document.getElementById('indStoreName').value}\nO que faz: ${document.getElementById('indStoreDesc').value}\nLocal: ${document.getElementById('indStoreAddress').value}`);
+            window.open(`https://wa.me/5585921033841?text=${msg}`, '_blank', 'noopener,noreferrer');
+            closeIndicateModal();
+        }
+
+        function filterBusinesses() { renderBusinesses(); }
+        function clearSearchInput() { document.getElementById('searchInput').value = ''; renderBusinesses(); }
+        function resetFilters() {
+            document.getElementById('searchInput').value = '';
+            if (showOnlyOpenNow) toggleOpenNowFilter();
+            if (showOnlyFavorites) toggleFavoritesTab();
+            selectCategory('Todos');
+            selectNeighborhood('Todos');
+            selectCity('Todas');
+        }
+
+        /* =========================================================
+           MÓDULO DE MOBILIDADE / DELIVERY
+           ========================================================= */
+        (function () {
+          "use strict";
+
+          const STORAGE_KEY = "tnb_mobilidade_profissionais_v1";
+          const CENTRAL_WHATSAPP = "5585921033841";
+
+          const DADOS_INICIAIS = [
+            {
+              id: "mob-1",
+              nome: "Marcos Almeida",
+              categoria: "app",
+              categoriaLabel: "Motorista de App",
+              cidade: "Maracanaú",
+              bairro: "Timbó e Centro",
+              veiculo: "Carro Sedan • Ar-condicionado",
+              horario: "Seg a Sáb • 06h às 22h",
+              status: "Disponível",
+              whatsapp: "5585921033841"
+            },
+            {
+              id: "mob-2",
+              nome: "Diego Silva",
+              categoria: "delivery",
+              categoriaLabel: "Delivery / Moto",
+              cidade: "Maracanaú",
+              bairro: "Jereissati I e II",
+              veiculo: "Moto 160cc • Baú térmico",
+              horario: "Todos os dias • 11h às 23h",
+              status: "Disponível",
+              whatsapp: "5585921033841"
+            },
+            {
+              id: "mob-3",
+              nome: "Raimundo Nonato",
+              categoria: "taxi",
+              categoriaLabel: "Taxista",
+              cidade: "Maranguape",
+              bairro: "Centro e adjacências",
+              veiculo: "Táxi Executivo • 4 portas",
+              horario: "24h sob agendamento",
+              status: "Agenda / Sob consulta",
+              whatsapp: "5585921033841"
+            },
+            {
+              id: "mob-4",
+              nome: "Lucas Ferreira",
+              categoria: "delivery",
+              categoriaLabel: "Delivery / Moto",
+              cidade: "Pacatuba",
+              bairro: "Centro e Jutaí",
+              veiculo: "Moto 150cc • Entregas rápidas",
+              horario: "Seg a Dom • 08h às 21h",
+              status: "Disponível",
+              whatsapp: "5585921033841"
+            }
+          ];
+
+          function sanitizarTelefone(fone) {
+            const digitos = String(fone || "").replace(/\D+/g, "");
+            if (!digitos) return CENTRAL_WHATSAPP;
+            return digitos.startsWith("55") ? digitos : "55" + digitos;
+          }
+
+          function carregarProfissionais() {
+            try {
+              const bruto = localStorage.getItem(STORAGE_KEY);
+              if (!bruto) return DADOS_INICIAIS.slice();
+              const parsed = JSON.parse(bruto);
+              return Array.isArray(parsed) && parsed.length > 0 ? parsed : DADOS_INICIAIS.slice();
+            } catch (err) {
+              return DADOS_INICIAIS.slice();
+            }
+          }
+
+          function salvarProfissionais(lista) {
+            try {
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
+            } catch (err) {}
+          }
+
+          let profissionais = carregarProfissionais();
+          let filtroCategoria = "todos";
+          let filtroCidade = "todas";
+          let termoBusca = "";
+
+          const gridEl = document.getElementById("tnbMobGrid");
+          const tabsEl = document.getElementById("tnbMobTabs");
+          const cidadeSelectEl = document.getElementById("tnbMobCidadeSelect");
+          const searchInputEl = document.getElementById("tnbMobSearchInput");
+          const modalBackdropEl = document.getElementById("tnbMobModalBackdrop");
+          const openModalBtn = document.getElementById("tnbMobOpenModalBtn");
+          const closeModalBtn = document.getElementById("tnbMobCloseModalBtn");
+          const registerFormEl = document.getElementById("tnbMobRegisterForm");
+
+          function montarLinkWhatsApp(item) {
+            const fone = sanitizarTelefone(item.whatsapp);
+            const msg =
+              "Olá! Vi o perfil de " +
+              item.nome +
+              " (" +
+              item.categoriaLabel +
+              " - " +
+              item.cidade +
+              "/" +
+              item.bairro +
+              ") no app Tem No Bairro e gostaria de solicitar atendimento.";
+            return "https://wa.me/" + fone + "?text=" + encodeURIComponent(msg);
+          }
+
+          function renderizarCards() {
+            if (!gridEl) return;
+
+            const buscaNormalizada = termoBusca.trim().toLowerCase();
+            const filtrados = profissionais.filter((item) => {
+              const matchCategoria = filtroCategoria === "todos" || item.categoria === filtroCategoria;
+              const matchCidade = filtroCidade === "todas" || item.cidade === filtroCidade;
+              const textoAlvo = (
+                item.nome + " " + item.categoriaLabel + " " + item.cidade + " " + item.bairro + " " + item.veiculo
+              ).toLowerCase();
+              const matchBusca = !buscaNormalizada || textoAlvo.includes(buscaNormalizada);
+              return matchCategoria && matchCidade && matchBusca;
+            });
+
+            if (filtrados.length === 0) {
+              gridEl.innerHTML =
+                '<div class="tnb-mob-empty">Nenhum motorista ou entregador encontrado com esses filtros. Tente limpar a busca ou cadastrar um profissional.</div>';
+              return;
+            }
+
+            gridEl.innerHTML = filtrados
+              .map((item) => {
+                const isDisponivel = String(item.status || "").toLowerCase().includes("dispon");
+                const statusClass = isDisponivel ? "is-disponivel" : "is-agenda";
+                const waUrl = montarLinkWhatsApp(item);
+
+                return (
+                  '<article class="tnb-mob-card">' +
+                  '  <div>' +
+                  '    <div class="tnb-mob-card-top">' +
+                  '      <div>' +
+                  '        <h3 class="tnb-mob-name">' + escapeHtml(item.nome) + "</h3>" +
+                  '        <div class="tnb-mob-role">' + escapeHtml(item.categoriaLabel) + "</div>" +
+                  "      </div>" +
+                  '      <span class="tnb-mob-status ' + statusClass + '">' + escapeHtml(item.status) + "</span>" +
+                  "    </div>" +
+                  '    <div class="tnb-mob-meta" style="margin-top: 10px;">' +
+                  "      <span><strong>Região:</strong> " + escapeHtml(item.cidade) + " — " + escapeHtml(item.bairro) + "</span>" +
+                  "      <span><strong>Veículo:</strong> " + escapeHtml(item.veiculo) + "</span>" +
+                  "      <span><strong>Atendimento:</strong> " + escapeHtml(item.horario) + "</span>" +
+                  "    </div>" +
+                  "  </div>" +
+                  '  <div class="tnb-mob-actions">' +
+                  '    <a class="tnb-mob-btn-wa" href="' + escapeHtml(waUrl) + '" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>' +
+                  "  </div>" +
+                  "</article>"
+                );
+              })
+              .join("");
+          }
+
+          if (tabsEl) {
+            tabsEl.addEventListener("click", function (event) {
+              const btn = event.target.closest(".tnb-mob-tab");
+              if (!btn) return;
+              filtroCategoria = btn.getAttribute("data-categoria") || "todos";
+              tabsEl.querySelectorAll(".tnb-mob-tab").forEach((el) => {
+                el.classList.toggle("is-active", el === btn);
+              });
+              renderizarCards();
+            });
+          }
+
+          if (cidadeSelectEl) {
+            cidadeSelectEl.addEventListener("change", function (event) {
+              filtroCidade = event.target.value || "todas";
+              renderizarCards();
+            });
+          }
+
+          if (searchInputEl) {
+            searchInputEl.addEventListener("input", function (event) {
+              termoBusca = event.target.value || "";
+              renderizarCards();
+            });
+          }
+
+          function abrirModal() {
+            if (!modalBackdropEl) return;
+            modalBackdropEl.classList.add("is-open");
+            document.body.style.overflow = "hidden";
+            const nomeInput = document.getElementById("tnbMobNome");
+            if (nomeInput) nomeInput.focus();
+          }
+
+          function fecharModal() {
+            if (!modalBackdropEl) return;
+            modalBackdropEl.classList.remove("is-open");
+            document.body.style.overflow = "";
+          }
+
+          if (openModalBtn) openModalBtn.addEventListener("click", abrirModal);
+          if (closeModalBtn) closeModalBtn.addEventListener("click", fecharModal);
+
+          if (modalBackdropEl) {
+            modalBackdropEl.addEventListener("click", function (event) {
+              if (event.target === modalBackdropEl) fecharModal();
+            });
+          }
+
+          document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape" && modalBackdropEl && modalBackdropEl.classList.contains("is-open")) {
+              fecharModal();
+            }
+          });
+
+          if (registerFormEl) {
+            registerFormEl.addEventListener("submit", function (event) {
+              event.preventDefault();
+              const nome = (document.getElementById("tnbMobNome")?.value || "").trim();
+              const categoria = document.getElementById("tnbMobCategoria")?.value || "app";
+              const cidade = document.getElementById("tnbMobCidade")?.value || "Maracanaú";
+              const bairro = (document.getElementById("tnbMobBairro")?.value || "").trim();
+              const veiculo = (document.getElementById("tnbMobVeiculo")?.value || "").trim();
+              const whatsapp = sanitizarTelefone(document.getElementById("tnbMobWhatsapp")?.value || "");
+
+              if (!nome || !bairro || !veiculo) return;
+
+              const mapaCategorias = {
+                app: "Motorista de App",
+                delivery: "Delivery / Moto",
+                bike: "Delivery / Bicicleta",
+                taxi: "Taxista"
+              };
+
+              const novoRegistro = {
+                id: "mob-" + Date.now(),
+                nome: nome,
+                categoria: categoria,
+                categoriaLabel: mapaCategorias[categoria] || "Motorista de App",
+                cidade: cidade,
+                bairro: bairro,
+                veiculo: veiculo,
+                horario: "A combinar via WhatsApp",
+                status: "Disponível",
+                whatsapp: whatsapp
+              };
+
+              profissionais.unshift(novoRegistro);
+              salvarProfissionais(profissionais);
+              renderizarCards();
+              registerFormEl.reset();
+              fecharModal();
+
+              const resumoCadastro =
+                "Olá Tem No Bairro! Quero cadastrar meu perfil na aba de Mobilidade/Delivery:\n" +
+                "• Nome: " + nome + "\n" +
+                "• Modalidade: " + novoRegistro.categoriaLabel + "\n" +
+                "• Cidade/Bairro: " + cidade + " - " + bairro + "\n" +
+                "• Veículo: " + veiculo + "\n" +
+                "• WhatsApp: " + whatsapp;
+
+              const urlCadastro = "https://wa.me/" + CENTRAL_WHATSAPP + "?text=" + encodeURIComponent(resumoCadastro);
+              window.open(urlCadastro, "_blank", "noopener,noreferrer");
+            });
+          }
+
+          window.TNB_MOBILIDADE = {
+            setLista: function (novaLista) {
+              if (!Array.isArray(novaLista)) return;
+              profissionais = novaLista.slice();
+              salvarProfissionais(profissionais);
+              renderizarCards();
+            },
+            getLista: function () {
+              return profissionais.slice();
+            }
+          };
+
+          renderizarCards();
+        })();
+
+        /* =========================================================
+           INICIALIZAÇÃO DO APP
+           ========================================================= */
+        function initApp() {
+            loadRadioTrack(0, false);
+            splashTimerId = setTimeout(dismissSplashScreen, 8000);
+            try { businesses = JSON.parse(localStorage.getItem(DB_KEY)) || defaultBusinesses; } catch (e) { businesses = defaultBusinesses; }
+            try { properties = JSON.parse(localStorage.getItem(PROP_DB_KEY)) || defaultProperties; } catch (e) { properties = defaultProperties; }
+            try { coupons = JSON.parse(localStorage.getItem(COUPON_DB_KEY)) || defaultCoupons; } catch (e) { coupons = defaultCoupons; }
+            try { favorites = JSON.parse(localStorage.getItem('tem_no_bairro_favs')) || []; } catch (e) { favorites = []; }
+
+            const savedCity = localStorage.getItem(SAVED_CITY_KEY);
+            if (savedCity && ['Todas', 'Maracanaú', 'Pacatuba', 'Maranguape'].includes(savedCity)) {
+                currentCity = savedCity;
+                currentPropertyCity = savedCity;
+            }
+
+            updateFavCount();
+            updateLiveSocialProof();
+            renderDailyCoupons();
+            syncCityButtonsUI(currentCity);
+            renderBusinesses();
+            renderProperties();
+            switchServiceTab('essenciais');
+            syncWithGoogleSheets({ manual: false });
+        }
+
+        if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initApp);
+        else initApp();
+    </script>
+</body>
+</html>
