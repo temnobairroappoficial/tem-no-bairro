@@ -794,26 +794,73 @@
             </div>
 
             <div class="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200/90 shadow-sm space-y-4">
-                <div class="relative">
-                    <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-base"></i>
-                    <input type="text" id="searchInput" oninput="filterBusinesses()" placeholder="Buscar por nome da loja, produto, bairro ou serviço..." 
-                        class="w-full pl-12 pr-10 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition">
-                    <button type="button" id="clearSearch" onclick="clearSearchInput()" class="hidden absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1 cursor-pointer">
-                        <i class="fa-solid fa-xmark"></i>
-                    </button>
+                <!-- BARRA DE BUSCA APRIMORADA + ORDENAÇÃO POR PROXIMIDADE -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
+                    <div class="relative lg:col-span-7">
+                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-base"></i>
+                        <input type="text" id="searchInput" oninput="filterBusinesses()" placeholder="Buscar loja, produto, bairro ou serviço (ex: corte, pratinho, bolo)..." 
+                            class="w-full pl-12 pr-10 py-3.5 bg-slate-50 border border-slate-200 rounded-2xl text-slate-800 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-brand-500 transition">
+                        <button type="button" id="clearSearch" onclick="clearSearchInput()" class="hidden absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1 cursor-pointer" title="Limpar busca">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                    </div>
+
+                    <div class="lg:col-span-5 flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-2xl px-3.5 py-2">
+                        <i class="fa-solid fa-route text-brand-600 text-sm flex-shrink-0"></i>
+                        <div class="w-full min-w-0">
+                            <label for="sortProximitySelect" class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Ordenar por proximidade</label>
+                            <select id="sortProximitySelect" onchange="changeProximitySort(this.value)" class="w-full bg-transparent text-xs sm:text-sm font-extrabold text-navy-950 focus:outline-none cursor-pointer truncate">
+                                <option value="padrao">Destaques &amp; Abertos Agora</option>
+                                <optgroup label="Maracanaú — Mais próximos de:">
+                                    <option value="Timbó">Perto do Timbó</option>
+                                    <option value="Jereissati">Perto do Jereissati (I / II / III)</option>
+                                    <option value="Centro">Perto do Centro (Maracanaú)</option>
+                                    <option value="Pajuçara">Perto da Pajuçara</option>
+                                    <option value="Acaracuzinho">Perto do Acaracuzinho</option>
+                                    <option value="Alto Alegre">Perto do Alto Alegre</option>
+                                    <option value="Alto da Mangueira">Perto do Alto da Mangueira</option>
+                                    <option value="Conjunto Industrial">Perto do Conjunto Industrial</option>
+                                </optgroup>
+                                <optgroup label="Pacatuba — Mais próximos de:">
+                                    <option value="Pacatuba Centro">Perto do Centro (Pacatuba)</option>
+                                    <option value="Jutaí">Perto do Jutaí / Pavuna</option>
+                                    <option value="Monguba">Perto da Monguba</option>
+                                </optgroup>
+                                <optgroup label="Maranguape — Mais próximos de:">
+                                    <option value="Lameirão">Perto do Lameirão</option>
+                                    <option value="Maranguape Centro">Perto do Centro (Maranguape)</option>
+                                    <option value="Guabiraba">Perto da Guabiraba / Outrobanda</option>
+                                </optgroup>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUGESTÕES RÁPIDAS DE BUSCA -->
+                <div class="flex items-center gap-1.5 overflow-x-auto pb-1 hide-scrollbar">
+                    <span class="text-[11px] font-bold text-slate-400 whitespace-nowrap mr-1">
+                        <i class="fa-solid fa-wand-magic-sparkles text-brand-500 mr-1"></i>Buscas rápidas:
+                    </span>
+                    <button type="button" onclick="applyQuickSearch('corte barba')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 hover:bg-brand-100 hover:text-brand-900 text-slate-600 whitespace-nowrap transition cursor-pointer">Corte &amp; Barba</button>
+                    <button type="button" onclick="applyQuickSearch('pratinho bolo')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 hover:bg-brand-100 hover:text-brand-900 text-slate-600 whitespace-nowrap transition cursor-pointer">Pratinhos &amp; Bolos</button>
+                    <button type="button" onclick="applyQuickSearch('desconto')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-brand-50 hover:bg-brand-100 text-brand-800 border border-brand-200 whitespace-nowrap transition cursor-pointer">Com Desconto</button>
+                    <button type="button" onclick="applyQuickSearch('artesanato')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 hover:bg-brand-100 hover:text-brand-900 text-slate-600 whitespace-nowrap transition cursor-pointer">Presentes &amp; Artesanato</button>
+                    <button type="button" onclick="applyQuickSearch('timbo')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 hover:bg-brand-100 hover:text-brand-900 text-slate-600 whitespace-nowrap transition cursor-pointer">No Timbó</button>
+                    <button type="button" onclick="applyQuickSearch('jereissati')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 hover:bg-brand-100 hover:text-brand-900 text-slate-600 whitespace-nowrap transition cursor-pointer">No Jereissati</button>
                 </div>
 
                 <!-- FILTRO RÁPIDO POR BAIRRO -->
-                <div class="flex items-center gap-2 overflow-x-auto pb-1 hide-scrollbar pt-1">
+                <div class="flex items-center gap-2 overflow-x-auto pb-1 hide-scrollbar pt-1 border-t border-slate-100">
                     <span class="text-[11px] font-extrabold text-navy-900 whitespace-nowrap flex items-center gap-1">
-                        <i class="fa-solid fa-map-pin text-brand-500"></i> Bairro:
+                        <i class="fa-solid fa-map-pin text-brand-500"></i> Filtrar Bairro:
                     </span>
                     <button type="button" onclick="selectNeighborhood('Todos')" id="neighBtn-Todos" class="neigh-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-navy-900 text-white whitespace-nowrap transition cursor-pointer">Todos</button>
-                    <button type="button" onclick="selectNeighborhood('Alto da Mangueira')" id="neighBtn-Alto da Mangueira" class="neigh-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 whitespace-nowrap transition cursor-pointer">Alto da Mangueira</button>
                     <button type="button" onclick="selectNeighborhood('Timbó')" id="neighBtn-Timbó" class="neigh-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 whitespace-nowrap transition cursor-pointer">Timbó</button>
                     <button type="button" onclick="selectNeighborhood('Jereissati')" id="neighBtn-Jereissati" class="neigh-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 whitespace-nowrap transition cursor-pointer">Jereissati</button>
                     <button type="button" onclick="selectNeighborhood('Centro')" id="neighBtn-Centro" class="neigh-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 whitespace-nowrap transition cursor-pointer">Centro</button>
                     <button type="button" onclick="selectNeighborhood('Pajuçara')" id="neighBtn-Pajuçara" class="neigh-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 whitespace-nowrap transition cursor-pointer">Pajuçara</button>
+                    <button type="button" onclick="selectNeighborhood('Acaracuzinho')" id="neighBtn-Acaracuzinho" class="neigh-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 whitespace-nowrap transition cursor-pointer">Acaracuzinho</button>
+                    <button type="button" onclick="selectNeighborhood('Alto da Mangueira')" id="neighBtn-Alto da Mangueira" class="neigh-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 whitespace-nowrap transition cursor-pointer">Alto da Mangueira</button>
                     <button type="button" onclick="selectNeighborhood('Lameirão')" id="neighBtn-Lameirão" class="neigh-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 whitespace-nowrap transition cursor-pointer">Lameirão</button>
                 </div>
 
@@ -1567,6 +1614,7 @@
         const PROP_DB_KEY = 'tem_no_bairro_imoveis_v2';
         const COUPON_DB_KEY = 'tem_no_bairro_cupons_v1';
         const SAVED_CITY_KEY = 'tem_no_bairro_saved_city_v1';
+        const SAVED_PROXIMITY_KEY = 'tem_no_bairro_proximity_v1';
 
         function escapeHtml(value) {
             return String(value ?? '')
@@ -1823,6 +1871,7 @@
         let currentCategory = 'Todos';
         let currentCity = 'Todas';
         let currentNeighborhood = 'Todos';
+        let currentProximityOrigin = 'padrao';
         let showOnlyFavorites = false;
         let showOnlyOpenNow = false;
         let businesses = [];
@@ -2434,42 +2483,223 @@
             return `<div class="w-14 h-14 rounded-2xl bg-navy-900 text-brand-500 border-4 border-white shadow-lg flex items-center justify-center font-extrabold text-base flex-shrink-0">${escapeHtml(initials)}</div>`;
         }
 
+        /* =========================================================
+           ORDENAÇÃO POR PROXIMIDADE DE BAIRROS & BUSCA APRIMORADA
+           ========================================================= */
+        const NEIGHBORHOOD_PROXIMITY_MAP = {
+            'Timbó': {
+                city: 'maracanau',
+                exact: ['timbo'],
+                near: ['jereissati', 'centro', 'acaracuzinho', 'novo maracanau', 'piratininga']
+            },
+            'Jereissati': {
+                city: 'maracanau',
+                exact: ['jereissati'],
+                near: ['timbo', 'centro', 'alto da mangueira', 'pajucara', 'novo maracanau', 'jenipapeiro']
+            },
+            'Centro': {
+                city: 'maracanau',
+                exact: ['centro'],
+                near: ['jereissati', 'timbo', 'piratininga', 'coqueiral', 'luzardo viana', 'alto alegre']
+            },
+            'Pajuçara': {
+                city: 'maracanau',
+                exact: ['pajucara'],
+                near: ['alto alegre', 'conjunto industrial', 'jereissati', 'alto da mangueira', 'pavuna']
+            },
+            'Acaracuzinho': {
+                city: 'maracanau',
+                exact: ['acaracuzinho'],
+                near: ['timbo', 'novo maracanau', 'alto alegre', 'conjunto industrial', 'santo antonio']
+            },
+            'Alto Alegre': {
+                city: 'maracanau',
+                exact: ['alto alegre'],
+                near: ['acaracuzinho', 'pajucara', 'conjunto industrial', 'centro']
+            },
+            'Alto da Mangueira': {
+                city: 'maracanau',
+                exact: ['alto da mangueira'],
+                near: ['jereissati', 'pajucara', 'jenipapeiro', 'pacatuba']
+            },
+            'Conjunto Industrial': {
+                city: 'maracanau',
+                exact: ['conjunto industrial', 'distrito industrial'],
+                near: ['pajucara', 'alto alegre', 'acaracuzinho']
+            },
+            'Pacatuba Centro': {
+                city: 'pacatuba',
+                exact: ['centro'],
+                near: ['jutai', 'pavuna', 'monguba', 'senador carlos jereissati']
+            },
+            'Jutaí': {
+                city: 'pacatuba',
+                exact: ['jutai', 'pavuna'],
+                near: ['centro', 'pajucara', 'alto da mangueira', 'monguba']
+            },
+            'Monguba': {
+                city: 'pacatuba',
+                exact: ['monguba'],
+                near: ['centro', 'jutai', 'maranguape']
+            },
+            'Lameirão': {
+                city: 'maranguape',
+                exact: ['lameirao'],
+                near: ['centro', 'outrobanda', 'guabiraba', 'parque iracema', 'novo maranguape']
+            },
+            'Maranguape Centro': {
+                city: 'maranguape',
+                exact: ['centro'],
+                near: ['lameirao', 'outrobanda', 'guabiraba', 'pirapora', 'preguica']
+            },
+            'Guabiraba': {
+                city: 'maranguape',
+                exact: ['guabiraba', 'outrobanda'],
+                near: ['lameirao', 'centro', 'novo maranguape']
+            }
+        };
+
+        function normalizeSearchText(str) {
+            return String(str || '')
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^a-z0-9\s]/g, ' ')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function getProximityInfo(address, originKey) {
+            if (!originKey || originKey === 'padrao' || !NEIGHBORHOOD_PROXIMITY_MAP[originKey]) {
+                return { tier: 99, badge: '' };
+            }
+            const ref = NEIGHBORHOOD_PROXIMITY_MAP[originKey];
+            const normAddr = normalizeSearchText(address);
+
+            const isSameCity = normAddr.includes(ref.city);
+            const isExactNeigh = ref.exact.some(term => normAddr.includes(term));
+
+            if (isExactNeigh && (isSameCity || (ref.city !== 'maracanau' && !normAddr.includes('maracanau')))) {
+                return { tier: 0, badge: `No seu bairro (${originKey.replace('Maranguape ', '').replace('Pacatuba ', '')})` };
+            }
+
+            const isNearNeigh = ref.near.some(term => normAddr.includes(term));
+            if (isNearNeigh) {
+                return { tier: 1, badge: 'Bairro vizinho' };
+            }
+
+            if (isSameCity) {
+                return { tier: 2, badge: 'Mesma cidade' };
+            }
+
+            return { tier: 3, badge: 'Região vizinha' };
+        }
+
+        function computeSearchRelevance(item, tokens) {
+            if (!tokens.length) return 1;
+            const normName = normalizeSearchText(item.name);
+            const normAddr = normalizeSearchText(item.address);
+            const normCat = normalizeSearchText(item.category);
+            const normDesc = normalizeSearchText(item.description);
+            const normPromo = normalizeSearchText(getBusinessActivePromo(item));
+            const fullHaystack = `${normName} ${normAddr} ${normCat} ${normDesc} ${normPromo}`;
+
+            let matchedCount = 0;
+            let score = 0;
+
+            tokens.forEach(token => {
+                if (fullHaystack.includes(token)) {
+                    matchedCount++;
+                    if (normName.startsWith(token)) score += 30;
+                    else if (normName.includes(token)) score += 20;
+                    if (normAddr.includes(token)) score += 15;
+                    if (normCat.includes(token)) score += 12;
+                    if (normPromo.includes(token)) score += 10;
+                    if (normDesc.includes(token)) score += 6;
+                }
+            });
+
+            if (matchedCount === 0) return 0;
+            if (matchedCount === tokens.length) score += 25;
+            return score;
+        }
+
+        function changeProximitySort(originKey) {
+            currentProximityOrigin = originKey || 'padrao';
+            try { localStorage.setItem(SAVED_PROXIMITY_KEY, currentProximityOrigin); } catch (e) {}
+            trackTNBEvent('ordenar_proximidade_bairro', { bairro_referencia: currentProximityOrigin });
+            renderBusinesses();
+        }
+
+        function applyQuickSearch(term) {
+            const input = document.getElementById('searchInput');
+            if (!input) return;
+            input.value = term;
+            trackTNBEvent('busca_rapida_sugestao', { termo: term });
+            renderBusinesses();
+        }
+
         function renderBusinesses() {
             const grid = document.getElementById('businessGrid');
             const emptyState = document.getElementById('emptyState');
-            const searchVal = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
+            const rawSearch = (document.getElementById('searchInput')?.value || '').trim();
             const clearBtn = document.getElementById('clearSearch');
-            if (clearBtn) searchVal.length > 0 ? clearBtn.classList.remove('hidden') : clearBtn.classList.add('hidden');
+            if (clearBtn) rawSearch.length > 0 ? clearBtn.classList.remove('hidden') : clearBtn.classList.add('hidden');
             if (!grid) return;
             grid.innerHTML = '';
 
-            const filtered = businesses.filter(item => {
-                if (showOnlyFavorites && !favorites.includes(item.id)) return false;
-                if (showOnlyOpenNow) {
-                    const st = getBusinessOpenStatus(item.hours);
-                    if (st.isOpen !== true) return false;
-                }
-                if (currentCategory === 'Fundadores' && !item.isFounder) return false;
-                if (currentCategory !== 'Todos' && currentCategory !== 'Fundadores' && (item.category || '').toLowerCase() !== currentCategory.toLowerCase()) return false;
-                if (currentCity !== 'Todas' && !(item.address || '').toLowerCase().includes(currentCity.toLowerCase())) return false;
-                if (currentNeighborhood !== 'Todos' && !(item.address || '').toLowerCase().includes(currentNeighborhood.toLowerCase())) return false;
+            const searchTokens = normalizeSearchText(rawSearch).split(' ').filter(Boolean);
 
-                const textoBusca = `${item.name || ''} ${item.description || ''} ${item.address || ''} ${item.category || ''} ${item.promo || ''}`.toLowerCase();
-                return textoBusca.includes(searchVal);
+            const scoredList = businesses
+                .map(item => {
+                    if (showOnlyFavorites && !favorites.includes(item.id)) return null;
+                    const openStatus = getBusinessOpenStatus(item.hours);
+                    if (showOnlyOpenNow && openStatus.isOpen !== true) return null;
+                    if (currentCategory === 'Fundadores' && !item.isFounder) return null;
+                    if (currentCategory !== 'Todos' && currentCategory !== 'Fundadores' && (item.category || '').toLowerCase() !== currentCategory.toLowerCase()) return null;
+
+                    const normAddr = normalizeSearchText(item.address);
+                    if (currentCity !== 'Todas' && !normAddr.includes(normalizeSearchText(currentCity))) return null;
+                    if (currentNeighborhood !== 'Todos' && !normAddr.includes(normalizeSearchText(currentNeighborhood))) return null;
+
+                    const relevance = computeSearchRelevance(item, searchTokens);
+                    if (searchTokens.length > 0 && relevance === 0) return null;
+
+                    const proximity = getProximityInfo(item.address, currentProximityOrigin);
+                    return { item, openStatus, relevance, proximity };
+                })
+                .filter(Boolean);
+
+            scoredList.sort((a, b) => {
+                if (currentProximityOrigin !== 'padrao' && a.proximity.tier !== b.proximity.tier) {
+                    return a.proximity.tier - b.proximity.tier;
+                }
+                if (searchTokens.length > 0 && a.relevance !== b.relevance) {
+                    return b.relevance - a.relevance;
+                }
+                const aOpen = a.openStatus.isOpen === true ? 0 : 1;
+                const bOpen = b.openStatus.isOpen === true ? 0 : 1;
+                return aOpen - bOpen;
             });
 
-            document.getElementById('resultsCount').textContent = `Mostrando ${filtered.length} ${filtered.length === 1 ? 'comércio' : 'comércios'}${currentCity !== 'Todas' ? ' em ' + currentCity : ''}${currentNeighborhood !== 'Todos' ? ' • Bairro: ' + currentNeighborhood : ''}`;
-            if (filtered.length === 0) { grid.classList.add('hidden'); emptyState.classList.remove('hidden'); return; }
-            grid.classList.remove('hidden'); emptyState.classList.add('hidden');
+            const proximityLabel = currentProximityOrigin !== 'padrao' ? ` • Ordenado perto de ${currentProximityOrigin}` : '';
+            document.getElementById('resultsCount').textContent = `Mostrando ${scoredList.length} ${scoredList.length === 1 ? 'comércio' : 'comércios'}${currentCity !== 'Todas' ? ' em ' + currentCity : ''}${currentNeighborhood !== 'Todos' ? ' • Bairro: ' + currentNeighborhood : ''}${proximityLabel}`;
 
-            filtered.forEach(item => {
+            if (scoredList.length === 0) {
+                grid.classList.add('hidden');
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            grid.classList.remove('hidden');
+            emptyState.classList.add('hidden');
+
+            scoredList.forEach(({ item, openStatus, proximity }) => {
                 const waUrl = buildWhatsAppUrl(item.phone, 'Olá, vi o seu anúncio no app TEM NO BAIRRO!');
                 const shareUrl = `https://api.whatsapp.com/send?text=${encodeURIComponent(`Olha esse comércio que encontrei no *TEM NO BAIRRO*: *${item.name}* (${item.address}) - Acesse: https://temnobairro.app.br`)}`;
                 const mapsHref = buildMapsUrl(item.mapsUrl, `${item.name} ${item.address}`);
                 const imgList = item.images && item.images.length ? item.images : ['https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?w=500&auto=format&fit=crop&q=80'];
                 const insta = formatInstagram(item.social);
                 const isFav = favorites.includes(item.id);
-                const openStatus = getBusinessOpenStatus(item.hours);
                 const activePromo = getBusinessActivePromo(item);
 
                 const statusBadgeHtml = openStatus.isOpen === true
@@ -2477,6 +2707,10 @@
                     : openStatus.isOpen === false
                         ? `<span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-slate-600 bg-slate-100 border border-slate-200 px-2.5 py-0.5 rounded-full"><span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>${escapeHtml(openStatus.label)}</span>`
                         : `<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-600 bg-slate-100 px-2.5 py-0.5 rounded-full"><i class="fa-regular fa-clock text-navy-700"></i>${escapeHtml(openStatus.label)}</span>`;
+
+                const proximityBadgeHtml = (currentProximityOrigin !== 'padrao' && proximity.tier <= 1)
+                    ? `<span class="inline-flex items-center gap-1 text-[10px] font-extrabold ${proximity.tier === 0 ? 'bg-sky-600 text-white' : 'bg-sky-50 text-sky-800 border border-sky-200'} px-2.5 py-0.5 rounded-full"><i class="fa-solid fa-location-crosshairs"></i> ${escapeHtml(proximity.badge)}</span>`
+                    : '';
 
                 const card = document.createElement('article');
                 card.className = 'bg-white rounded-3xl border border-slate-200/90 shadow-sm hover:shadow-xl transition flex flex-col overflow-hidden group';
@@ -2505,6 +2739,7 @@
                                 ${item.isFounder ? `<i class="fa-solid fa-circle-check text-sky-500 text-sm" title="Parceiro Verificado Tem No Bairro"></i>` : ''}
                             </div>
                             <div class="flex items-center flex-wrap gap-1.5 mt-2">
+                                ${proximityBadgeHtml}
                                 ${statusBadgeHtml}
                                 ${insta ? `<a href="${escapeHtml(insta.url)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 text-[11px] font-bold text-pink-600 bg-pink-50 border border-pink-200 px-2.5 py-0.5 rounded-full"><i class="fa-brands fa-instagram"></i> ${escapeHtml(insta.handle)}</a>` : ''}
                             </div>
@@ -3114,6 +3349,9 @@
             document.getElementById('searchInput').value = '';
             if (showOnlyOpenNow) toggleOpenNowFilter();
             if (showOnlyFavorites) toggleFavoritesTab();
+            currentProximityOrigin = 'padrao';
+            const proxSel = document.getElementById('sortProximitySelect');
+            if (proxSel) proxSel.value = 'padrao';
             selectCategory('Todos');
             selectNeighborhood('Todos');
             selectCity('Todas');
@@ -3418,6 +3656,13 @@
             if (savedCity && ['Todas', 'Maracanaú', 'Pacatuba', 'Maranguape'].includes(savedCity)) {
                 currentCity = savedCity;
                 currentPropertyCity = savedCity;
+            }
+
+            const savedProximity = localStorage.getItem(SAVED_PROXIMITY_KEY);
+            if (savedProximity && (savedProximity === 'padrao' || NEIGHBORHOOD_PROXIMITY_MAP[savedProximity])) {
+                currentProximityOrigin = savedProximity;
+                const proxSel = document.getElementById('sortProximitySelect');
+                if (proxSel) proxSel.value = savedProximity;
             }
 
             updateFavCount();
