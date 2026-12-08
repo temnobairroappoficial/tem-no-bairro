@@ -159,11 +159,11 @@
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-7 items-stretch">
-                <!-- OPÇÃO 1: MOTORISTA / MOTO APP -->
+                <!-- OPÇÃO 1: MOTORISTA DE APP -->
                 <div class="bg-slate-50 text-slate-800 rounded-3xl p-7 sm:p-8 border border-slate-200 shadow-md flex flex-col justify-between">
                     <div class="space-y-4">
-                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-brand-700">Carro &amp; Moto App</span>
-                        <h3 class="text-xl font-extrabold text-navy-950">Motorista Particular &amp; Moto</h3>
+                        <span class="text-[11px] font-extrabold uppercase tracking-wider text-brand-700">Carro &amp; App Particular</span>
+                        <h3 class="text-xl font-extrabold text-navy-950">Motorista de App</h3>
                         <p class="text-xs text-slate-600 leading-relaxed">
                             Receba chamadas diretas de moradores do bairro para corridas, rotas fixas e deslocamentos sem descontos pesados por viagem.
                         </p>
@@ -173,9 +173,9 @@
                             <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i> Zero comissão sobre corridas</li>
                         </ul>
                     </div>
-                    <a href="https://tally.so/r/VpjbRy?grupo=mobilidade&modalidade=carro_moto_app" target="_blank" rel="noopener noreferrer" onclick="trackParceirosEvent('cadastro_motorista_app', { categoria: 'carro_moto_app' })" class="mt-8 w-full text-center bg-navy-900 hover:bg-navy-800 text-white font-bold py-3.5 rounded-xl transition text-xs sm:text-sm block">
-                        Cadastrar Motorista / Moto App
-                    </a>
+                    <button type="button" onclick="openMobilityModal('app', 'Plano Regular')" class="mt-8 w-full text-center bg-navy-900 hover:bg-navy-800 text-white font-bold py-3.5 rounded-xl transition text-xs sm:text-sm block cursor-pointer">
+                        Cadastrar Motorista de App
+                    </button>
                 </div>
 
                 <!-- OPÇÃO 2: TÁXI LOCAL (DESTAQUE) -->
@@ -187,7 +187,7 @@
                                 Destaque Local
                             </span>
                         </div>
-                        <h3 class="text-xl font-extrabold text-white">Táxi &amp; Ponto Local</h3>
+                        <h3 class="text-xl font-extrabold text-white">Taxista &amp; Ponto Local</h3>
                         <p class="text-xs text-slate-300 leading-relaxed">
                             Esteja visível para quem busca táxi confiável no bairro, viagens rápidas ou atendimento direto por telefone e WhatsApp.
                         </p>
@@ -197,16 +197,16 @@
                             <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-brand-500"></i> Zero comissão por corrida</li>
                         </ul>
                     </div>
-                    <a href="https://tally.so/r/VpjbRy?grupo=mobilidade&modalidade=taxi_local" target="_blank" rel="noopener noreferrer" onclick="trackParceirosEvent('cadastro_taxi', { categoria: 'taxi_local' })" class="mt-8 w-full text-center bg-brand-500 hover:bg-brand-600 text-navy-950 font-extrabold py-3.5 rounded-xl shadow-lg text-xs sm:text-sm transition block">
+                    <button type="button" onclick="openMobilityModal('taxi', 'Plano Táxi Local')" class="mt-8 w-full text-center bg-brand-500 hover:bg-brand-600 text-navy-950 font-extrabold py-3.5 rounded-xl shadow-lg text-xs sm:text-sm transition block cursor-pointer">
                         Cadastrar Táxi Agora
-                    </a>
+                    </button>
                 </div>
 
-                <!-- OPÇÃO 3: DELIVERY & ENTREGAS -->
+                <!-- OPÇÃO 3: DELIVERY / MOTO -->
                 <div class="bg-slate-50 text-slate-800 rounded-3xl p-7 sm:p-8 border border-slate-200 shadow-md flex flex-col justify-between">
                     <div class="space-y-4">
                         <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">Entregas Rápidas</span>
-                        <h3 class="text-xl font-extrabold text-navy-950">Delivery &amp; Entregadores</h3>
+                        <h3 class="text-xl font-extrabold text-navy-950">Delivery / Moto</h3>
                         <p class="text-xs text-slate-600 leading-relaxed">
                             Para motoboys e entregadores independentes que fazem entregas de encomendas, lanches e serviços no bairro.
                         </p>
@@ -216,9 +216,9 @@
                             <li class="flex items-center gap-2.5"><i class="fa-solid fa-circle-check text-emerald-600"></i> Zero comissão sobre entregas</li>
                         </ul>
                     </div>
-                    <a href="https://tally.so/r/VpjbRy?grupo=mobilidade&modalidade=delivery_moto" target="_blank" rel="noopener noreferrer" onclick="trackParceirosEvent('cadastro_delivery', { categoria: 'delivery_entregas' })" class="mt-8 w-full text-center bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 rounded-xl transition text-xs sm:text-sm block">
-                        Cadastrar Delivery / Entregas
-                    </a>
+                    <button type="button" onclick="openMobilityModal('delivery', 'Plano Delivery Moto')" class="mt-8 w-full text-center bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold py-3.5 rounded-xl transition text-xs sm:text-sm block cursor-pointer">
+                        Cadastrar Delivery / Moto
+                    </button>
                 </div>
             </div>
 
@@ -231,7 +231,7 @@
                 <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-6">
                     <div class="max-w-xl">
                         <h3 class="text-2xl md:text-3xl font-black leading-tight">
-                            Delivery de Bicicleta <span class="text-brand-400">(Bike Bairro)</span>
+                            Delivery / Bicicleta <span class="text-brand-400">(Bike Bairro)</span>
                         </h3>
                         <p class="mt-2 text-slate-200 text-sm md:text-base">
                             Feito para quem faz entregas rápidas dentro do próprio bairro com agilidade e baixo custo. Receba chamados direto dos comércios e moradores no seu WhatsApp, sem taxas por entrega.
@@ -252,9 +252,9 @@
                             <span class="text-xs text-slate-300">/mês</span>
                         </div>
                         <p class="mt-1 text-xs text-slate-300">Válido por 6 meses • Sem comissão</p>
-                        <a href="https://wa.me/5585921033841?text=Ol%C3%A1!%20Fa%C3%A7o%20delivery%20de%20bicicleta%20e%20quero%20garantir%20o%20plano%20promocional%20de%20R%24%2029%2C90%2Fm%C3%AAs%20no%20TEM%20NO%20BAIRRO." target="_blank" rel="noopener noreferrer" onclick="trackParceirosEvent('cadastro_bike_bairro', { plano: 'bike_bairro', valor: '29.90' })" class="mt-4 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold px-4 py-3 text-sm transition">
+                        <button type="button" onclick="openMobilityModal('bike', 'Bike Bairro R$ 29,90/mês (6 meses)')" class="mt-4 w-full inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-navy-950 font-extrabold px-4 py-3 text-sm transition cursor-pointer">
                             <i class="fa-brands fa-whatsapp text-base"></i> Garantir Vaga Bike
-                        </a>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -532,6 +532,86 @@
         </div>
     </section>
 
+    <!-- MODAL DE CADASTRO DE MOBILIDADE INTEGRADO À PLANILHA GOOGLE SHEETS -->
+    <div id="mobilityRegisterModal" class="fixed inset-0 bg-navy-950/85 backdrop-blur-md z-50 hidden flex items-center justify-center p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="mobilityModalHeading">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl relative border border-slate-100 my-8">
+            <button type="button" onclick="closeMobilityModal()" aria-label="Fechar" class="absolute top-4 right-4 text-slate-500 hover:text-navy-950 bg-slate-100 p-2 rounded-full w-9 h-9 flex items-center justify-center cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="space-y-1 mb-5">
+                <span id="mobilityModalPlanBadge" class="inline-block bg-brand-100 text-brand-900 text-[11px] font-extrabold uppercase px-3 py-1 rounded-full">
+                    Mobilidade &amp; Entregas
+                </span>
+                <h3 id="mobilityModalHeading" class="text-xl sm:text-2xl font-extrabold text-navy-950">
+                    Cadastrar Motorista / Entregador
+                </h3>
+                <p class="text-xs text-slate-500">
+                    Seu cadastro vai direto para a nossa central e para o WhatsApp de ativação.
+                </p>
+            </div>
+
+            <form id="parceirosMobilityForm" onsubmit="handleParceirosMobilitySubmit(event)" class="space-y-3.5">
+                <input type="hidden" id="mobPlanSelected" value="">
+
+                <div>
+                    <label for="mobNome" class="block text-xs font-bold text-navy-950 mb-1">Nome completo ou apelido *</label>
+                    <input type="text" id="mobNome" required placeholder="Ex.: Carlos Henrique" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="mobCategoria" class="block text-xs font-bold text-navy-950 mb-1">Modalidade *</label>
+                        <select id="mobCategoria" required class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            <option value="app">Motorista de App</option>
+                            <option value="delivery">Delivery / Moto</option>
+                            <option value="bike">Delivery / Bicicleta</option>
+                            <option value="taxi">Taxista</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="mobCidade" class="block text-xs font-bold text-navy-950 mb-1">Cidade *</label>
+                        <select id="mobCidade" required class="w-full px-3 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                            <option value="Maracanaú">Maracanaú</option>
+                            <option value="Pacatuba">Pacatuba</option>
+                            <option value="Maranguape">Maranguape</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="mobBairro" class="block text-xs font-bold text-navy-950 mb-1">Bairro / Região de atuação *</label>
+                    <input type="text" id="mobBairro" required placeholder="Ex.: Timbó, Jereissati I e II, Centro" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="mobVeiculo" class="block text-xs font-bold text-navy-950 mb-1">Veículo *</label>
+                        <input type="text" id="mobVeiculo" required placeholder="Ex.: Sedan Ar / Moto 160cc / Bike" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                    <div>
+                        <label for="mobWhatsapp" class="block text-xs font-bold text-navy-950 mb-1">WhatsApp (com DDD) *</label>
+                        <input type="tel" id="mobWhatsapp" required placeholder="Ex.: 85999999999" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="mobHorario" class="block text-xs font-bold text-navy-950 mb-1">Horário de atendimento</label>
+                    <input type="text" id="mobHorario" placeholder="Ex.: Seg a Sáb • 07h às 22h" class="w-full px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
+                </div>
+
+                <div class="pt-2 flex flex-col sm:flex-row justify-end gap-2">
+                    <button type="button" onclick="closeMobilityModal()" class="px-4 py-3 border border-slate-300 rounded-xl text-xs font-bold text-slate-700 cursor-pointer">
+                        Cancelar
+                    </button>
+                    <button type="submit" id="mobSubmitBtn" class="px-6 py-3 bg-brand-500 hover:bg-brand-600 text-navy-950 rounded-xl text-xs sm:text-sm font-extrabold shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+                        <i class="fa-brands fa-whatsapp text-base"></i> Enviar Cadastro e Ativar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- BOTÃO FLUTUANTE WHATSAPP -->
     <a href="https://wa.me/5585921033841?text=Olá%20Robinson!%20Estou%20na%20página%20de%20parceiros%20do%20Tem%20No%20Bairro%20e%20tenho%20uma%20dúvida."
        target="_blank"
@@ -557,6 +637,17 @@
     </footer>
 
     <script>
+        const SHEETS_API_URL = 'https://script.google.com/macros/s/AKfycbyMkLioUBTDiAv8uIy6KosQEHwQjRQz7udL7853V_e7h9y2THZD6bjKeUUd4rzGsl7A6A/exec';
+        const MOB_DB_KEY = 'tnb_mobilidade_profissionais_v1';
+        const WHATSAPP_ADMIN = '5585921033841';
+
+        const MOBILITY_LABELS = {
+            app: 'Motorista de App',
+            delivery: 'Delivery / Moto',
+            bike: 'Delivery / Bicicleta',
+            taxi: 'Taxista'
+        };
+
         function trackParceirosEvent(eventName, params = {}) {
             const payload = {
                 event: eventName,
@@ -568,6 +659,126 @@
             if (typeof window.gtag === 'function') {
                 window.gtag('event', eventName, payload);
             }
+        }
+
+        function openMobilityModal(categoria = 'app', planoLabel = 'Mobilidade & Entregas') {
+            const modal = document.getElementById('mobilityRegisterModal');
+            const catSelect = document.getElementById('mobCategoria');
+            const planBadge = document.getElementById('mobilityModalPlanBadge');
+            const planInput = document.getElementById('mobPlanSelected');
+
+            if (catSelect && MOBILITY_LABELS[categoria]) {
+                catSelect.value = categoria;
+            }
+            if (planBadge) planBadge.textContent = planoLabel;
+            if (planInput) planInput.value = planoLabel;
+
+            trackParceirosEvent('abrir_modal_mobilidade', { categoria, plano: planoLabel });
+
+            if (modal) {
+                modal.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+                const firstInput = document.getElementById('mobNome');
+                if (firstInput) setTimeout(() => firstInput.focus(), 50);
+            }
+        }
+
+        function closeMobilityModal() {
+            const modal = document.getElementById('mobilityRegisterModal');
+            if (modal) {
+                modal.classList.add('hidden');
+                document.body.style.overflow = '';
+            }
+        }
+
+        document.getElementById('mobilityRegisterModal')?.addEventListener('click', (e) => {
+            if (e.target && e.target.id === 'mobilityRegisterModal') {
+                closeMobilityModal();
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeMobilityModal();
+        });
+
+        async function handleParceirosMobilitySubmit(e) {
+            e.preventDefault();
+            const submitBtn = document.getElementById('mobSubmitBtn');
+            const nome = document.getElementById('mobNome').value.trim();
+            const categoria = document.getElementById('mobCategoria').value;
+            const categoriaLabel = MOBILITY_LABELS[categoria] || 'Motorista de App';
+            const cidade = document.getElementById('mobCidade').value;
+            const bairro = document.getElementById('mobBairro').value.trim();
+            const veiculo = document.getElementById('mobVeiculo').value.trim();
+            const horario = document.getElementById('mobHorario').value.trim() || 'A combinar via WhatsApp';
+            const plano = document.getElementById('mobPlanSelected').value || categoriaLabel;
+            const foneDigits = document.getElementById('mobWhatsapp').value.replace(/\D/g, '');
+            const whatsappFmt = foneDigits.startsWith('55') ? foneDigits : '55' + foneDigits;
+
+            if (!nome || !bairro || !veiculo || !foneDigits) return;
+
+            const novoItem = {
+                id: 'mob-' + Date.now(),
+                nome,
+                categoria,
+                categoriaLabel,
+                cidade,
+                bairro,
+                veiculo,
+                horario,
+                status: 'Pendente',
+                whatsapp: whatsappFmt
+            };
+
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Enviando...';
+            }
+
+            try {
+                const raw = localStorage.getItem(MOB_DB_KEY);
+                const lista = raw ? JSON.parse(raw) : [];
+                if (Array.isArray(lista)) {
+                    lista.unshift(novoItem);
+                    localStorage.setItem(MOB_DB_KEY, JSON.stringify(lista));
+                }
+            } catch (err) {}
+
+            try {
+                await fetch(SHEETS_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                    body: JSON.stringify({
+                        action: 'public_register',
+                        sheet: 'mobilidade',
+                        item: novoItem
+                    })
+                });
+            } catch (err) {
+                console.warn('Falha ao enviar para a planilha agora:', err);
+            }
+
+            trackParceirosEvent('enviar_cadastro_mobilidade', { categoria, cidade, plano });
+
+            const msgAdmin =
+                `Olá Robinson! Acabei de preencher meu cadastro na página de Parceiros do *Tem No Bairro*:\n\n` +
+                `• *Nome:* ${nome}\n` +
+                `• *Modalidade:* ${categoriaLabel}\n` +
+                `• *Plano:* ${plano}\n` +
+                `• *Cidade:* ${cidade}\n` +
+                `• *Bairro/Região:* ${bairro}\n` +
+                `• *Veículo:* ${veiculo}\n` +
+                `• *Horário:* ${horario}\n` +
+                `• *WhatsApp:* ${whatsappFmt}`;
+
+            window.open(`https://wa.me/${WHATSAPP_ADMIN}?text=${encodeURIComponent(msgAdmin)}`, '_blank', 'noopener,noreferrer');
+
+            document.getElementById('parceirosMobilityForm').reset();
+            if (submitBtn) {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = '<i class="fa-brands fa-whatsapp text-base"></i> Enviar Cadastro e Ativar';
+            }
+            closeMobilityModal();
         }
     </script>
 </body>
