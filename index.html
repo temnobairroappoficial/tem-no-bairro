@@ -779,14 +779,20 @@
                     </p>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-1.5 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm max-w-full">
-                    <span class="text-xs font-bold text-navy-900 px-1.5 flex items-center gap-1">
-                        <i class="fa-solid fa-map-location-dot text-brand-500"></i> Cidade:
-                    </span>
-                    <button type="button" onclick="selectCity('Todas')" id="cityBtn-Todas" class="city-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-navy-900 text-white shadow-sm transition cursor-pointer">Todas</button>
-                    <button type="button" onclick="selectCity('Maracanaú')" id="cityBtn-Maracanaú" class="city-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">Maracanaú</button>
-                    <button type="button" onclick="selectCity('Pacatuba')" id="cityBtn-Pacatuba" class="city-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">Pacatuba</button>
-                    <button type="button" onclick="selectCity('Maranguape')" id="cityBtn-Maranguape" class="city-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">Maranguape</button>
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                    <button type="button" onclick="openTnbCheckoutModal()" class="inline-flex items-center justify-center gap-2 bg-brand-500 hover:bg-brand-600 text-navy-950 font-extrabold text-xs px-4 py-2.5 rounded-2xl shadow-sm transition cursor-pointer whitespace-nowrap">
+                        <i class="fa-solid fa-qrcode"></i> Pagar adesão (Pix / Cartão)
+                    </button>
+
+                    <div class="flex flex-wrap items-center gap-1.5 bg-white p-2 rounded-2xl border border-slate-200 shadow-sm max-w-full">
+                        <span class="text-xs font-bold text-navy-900 px-1.5 flex items-center gap-1">
+                            <i class="fa-solid fa-map-location-dot text-brand-500"></i> Cidade:
+                        </span>
+                        <button type="button" onclick="selectCity('Todas')" id="cityBtn-Todas" class="city-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-navy-900 text-white shadow-sm transition cursor-pointer">Todas</button>
+                        <button type="button" onclick="selectCity('Maracanaú')" id="cityBtn-Maracanaú" class="city-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">Maracanaú</button>
+                        <button type="button" onclick="selectCity('Pacatuba')" id="cityBtn-Pacatuba" class="city-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">Pacatuba</button>
+                        <button type="button" onclick="selectCity('Maranguape')" id="cityBtn-Maranguape" class="city-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 transition cursor-pointer">Maranguape</button>
+                    </div>
                 </div>
             </div>
 
@@ -1091,6 +1097,91 @@
     </footer>
 
     <!-- MODAIS -->
+    <!-- MODAL CHECKOUT PIX / CARTÃO (ENXUTO) -->
+    <div id="tnbCheckoutModal" class="tnb-modal fixed inset-0 z-[65] hidden bg-navy-950/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+      <div class="bg-white border border-slate-200 rounded-3xl max-w-md w-full overflow-hidden shadow-2xl my-auto">
+        <div class="bg-navy-900 text-white px-5 py-4 border-b-4 border-brand-500 flex items-center justify-between gap-3">
+          <div>
+            <span class="inline-block bg-brand-500 text-navy-950 text-[10px] font-black uppercase px-2 py-0.5 rounded-full">Tem No Bairro</span>
+            <h3 class="text-base font-extrabold mt-1">Pagamento da Adesão</h3>
+          </div>
+          <button type="button" onclick="closeTnbCheckoutModal()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer" aria-label="Fechar">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="p-5 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="tnbCheckoutPlano" class="block text-xs font-bold text-navy-900 mb-1">Plano</label>
+              <select id="tnbCheckoutPlano" onchange="atualizarModalCheckout()" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold bg-white text-navy-950">
+                <option value="fundador|Parceiro Fundador|39,90" selected>Parceiro Fundador (R$ 39,90)</option>
+                <option value="regular|Plano Regular|59,90">Plano Regular (R$ 59,90)</option>
+                <option value="premium|Plano Premium|97,00">Plano Premium (R$ 97,00)</option>
+              </select>
+            </div>
+            <div>
+              <label for="tnbCheckoutComercio" class="block text-xs font-bold text-navy-900 mb-1">Seu comércio</label>
+              <input id="tnbCheckoutComercio" type="text" oninput="atualizarModalCheckout()" placeholder="Nome da loja" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-navy-950" />
+            </div>
+          </div>
+
+          <div class="bg-amber-50 border border-amber-200 rounded-2xl px-4 py-3 flex items-center justify-between">
+            <span id="tnbCheckoutResumoPlano" class="text-xs font-extrabold text-navy-950">Parceiro Fundador</span>
+            <span id="tnbCheckoutResumoValor" class="text-base font-black text-navy-950">R$ 39,90/mês</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="tnbMetodoPixBtn" onclick="selecionarMetodoModalCheckout('pix')" class="py-2.5 px-3 rounded-xl border-2 border-navy-900 bg-slate-50 text-xs font-extrabold text-navy-950 cursor-pointer">
+              Pix
+            </button>
+            <button type="button" id="tnbMetodoCartaoBtn" onclick="selecionarMetodoModalCheckout('cartao')" class="py-2.5 px-3 rounded-xl border border-slate-200 bg-white text-xs font-extrabold text-navy-950 flex items-center justify-center gap-1.5 cursor-pointer">
+              <span>Cartão</span>
+              <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-slate-100 border border-slate-300">VISA</span>
+              <span class="text-[9px] font-black px-1.5 py-0.5 rounded bg-slate-100 border border-slate-300">MASTER</span>
+            </button>
+          </div>
+
+          <!-- PIX -->
+          <div id="tnbPainelPixModal" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+            <div class="bg-white border border-dashed border-slate-300 rounded-xl p-3 text-center">
+              <!-- Substitua pelo caminho do seu QR Code estático em aberto -->
+              <img src="qrcode-pix-temnobairro.png" alt="QR Code Pix Tem No Bairro" class="w-36 h-36 object-contain mx-auto" />
+              <p class="text-[11px] text-slate-600 mt-1.5">
+                QR Code em aberto: digite <strong id="tnbValorAjudaQrModal" class="text-navy-950">R$ 39,90</strong> no app do banco.
+              </p>
+            </div>
+
+            <div class="flex gap-2">
+              <input id="tnbChavePixModal" type="text" value="69.805.020/0001-36" readonly class="flex-1 px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-navy-950" />
+              <button type="button" id="tnbBtnCopyPixModal" onclick="copiarChavePixModal()" class="bg-navy-900 hover:bg-brand-500 text-white hover:text-navy-950 font-extrabold text-xs px-3.5 py-2 rounded-xl transition cursor-pointer">
+                Copiar
+              </button>
+            </div>
+
+            <label for="tnbRecorrenteModal" class="flex items-center gap-2 text-xs text-navy-950 cursor-pointer pt-0.5">
+              <input id="tnbRecorrenteModal" type="checkbox" onchange="atualizarModalCheckout()" class="w-4 h-4 accent-navy-900" />
+              <span>Ativar <strong>Pix recorrente</strong> mensal no app do banco</span>
+            </label>
+
+            <a id="tnbBtnComprovanteModal" href="#" target="_blank" rel="noopener noreferrer" onclick="trackTNBEvent('checkout_comprovante_pix_whatsapp')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition">
+              <i class="fa-brands fa-whatsapp text-sm"></i> Enviar comprovante no WhatsApp
+            </a>
+          </div>
+
+          <!-- CARTÃO -->
+          <div id="tnbPainelCartaoModal" class="hidden bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+            <p class="text-xs text-slate-700 leading-relaxed bg-amber-50 border border-amber-200 rounded-xl p-3">
+              Combine direto no WhatsApp para pagar com <strong>Visa</strong> ou <strong>Mastercard</strong> (maquininha no local ou aproximação no celular / Tap).
+            </p>
+            <a id="tnbBtnCartaoModal" href="#" target="_blank" rel="noopener noreferrer" onclick="trackTNBEvent('checkout_cartao_whatsapp')" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition">
+              <i class="fa-brands fa-whatsapp text-sm"></i> Falar no WhatsApp sobre cartão
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div id="installAppModal" class="tnb-modal fixed inset-0 bg-navy-950/85 backdrop-blur-md z-[60] hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl relative border border-slate-100 space-y-5">
             <button type="button" onclick="closeInstallAppModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 bg-slate-100 p-2 rounded-full w-8 h-8 flex items-center justify-center cursor-pointer">
@@ -1645,10 +1736,11 @@
         const MOB_DB_KEY = 'tnb_mobilidade_profissionais_v1';
         const SAVED_CITY_KEY = 'tem_no_bairro_saved_city_v1';
         const SAVED_PROXIMITY_KEY = 'tem_no_bairro_proximity_v1';
+        const TNB_CHECKOUT_WPP = '5585921033841';
+        const TNB_CHECKOUT_CHAVE_PIX = '69.805.020/0001-36';
 
         /* =========================================================
            CONFIGURAÇÃO CENTRALIZADA DE CIDADES & BAIRROS
-           Para adicionar um bairro novo no futuro, basta incluir aqui.
            ========================================================= */
         const REGIONS_CONFIG = [
             {
@@ -1995,6 +2087,129 @@
         function closePrivacyModal() { setModalOpen('privacyModal', false); }
         function openAdminLoginModal() { setModalOpen('adminLoginModal', true); }
         function closeAdminLoginModal() { setModalOpen('adminLoginModal', false); }
+
+        /* =========================================================
+           CONTROLE DO MODAL DE CHECKOUT PIX / CARTÃO
+           ========================================================= */
+        function aplicarPlanoCheckout(planoKey) {
+            if (!planoKey) return;
+            const sel = document.getElementById('tnbCheckoutPlano');
+            if (!sel) return;
+            const alvo = String(planoKey).toLowerCase().trim();
+            for (const opt of sel.options) {
+                const [chave] = opt.value.split('|');
+                if (chave === alvo) {
+                    sel.value = opt.value;
+                    break;
+                }
+            }
+        }
+
+        function openTnbCheckoutModal(planoKey = null) {
+            if (planoKey) aplicarPlanoCheckout(planoKey);
+            selecionarMetodoModalCheckout('pix');
+            atualizarModalCheckout();
+            trackTNBEvent('abrir_modal_checkout', { plano: planoKey || 'padrao' });
+            setModalOpen('tnbCheckoutModal', true);
+        }
+
+        function closeTnbCheckoutModal() {
+            setModalOpen('tnbCheckoutModal', false);
+        }
+
+        function selecionarMetodoModalCheckout(metodo) {
+            const isPix = metodo === 'pix';
+            const pixBtn = document.getElementById('tnbMetodoPixBtn');
+            const cartaoBtn = document.getElementById('tnbMetodoCartaoBtn');
+            const pixPanel = document.getElementById('tnbPainelPixModal');
+            const cartaoPanel = document.getElementById('tnbPainelCartaoModal');
+
+            if (pixBtn) {
+                pixBtn.className = isPix
+                    ? 'py-2.5 px-3 rounded-xl border-2 border-navy-900 bg-slate-50 text-xs font-extrabold text-navy-950 cursor-pointer'
+                    : 'py-2.5 px-3 rounded-xl border border-slate-200 bg-white text-xs font-extrabold text-navy-950 cursor-pointer';
+            }
+            if (cartaoBtn) {
+                cartaoBtn.className = !isPix
+                    ? 'py-2.5 px-3 rounded-xl border-2 border-navy-900 bg-slate-50 text-xs font-extrabold text-navy-950 flex items-center justify-center gap-1.5 cursor-pointer'
+                    : 'py-2.5 px-3 rounded-xl border border-slate-200 bg-white text-xs font-extrabold text-navy-950 flex items-center justify-center gap-1.5 cursor-pointer';
+            }
+            if (pixPanel) pixPanel.classList.toggle('hidden', !isPix);
+            if (cartaoPanel) cartaoPanel.classList.toggle('hidden', isPix);
+        }
+
+        function atualizarModalCheckout() {
+            const sel = document.getElementById('tnbCheckoutPlano');
+            if (!sel) return;
+
+            const [, plano, valor] = sel.value.split('|');
+            const comercio = (document.getElementById('tnbCheckoutComercio')?.value || '').trim();
+            const recorrente = Boolean(document.getElementById('tnbRecorrenteModal')?.checked);
+
+            const resumoPlano = document.getElementById('tnbCheckoutResumoPlano');
+            const resumoValor = document.getElementById('tnbCheckoutResumoValor');
+            const valorAjuda = document.getElementById('tnbValorAjudaQrModal');
+
+            if (resumoPlano) resumoPlano.textContent = plano;
+            if (resumoValor) resumoValor.textContent = `R$ ${valor}/mês`;
+            if (valorAjuda) valorAjuda.textContent = `R$ ${valor}`;
+
+            const linhaComercio = comercio ? `\n*Comércio:* ${comercio}` : '';
+            const linhaRecorrente = recorrente
+                ? '\n*Pix Recorrente:* Sim, desejo ativar/manter a recorrência mensal no banco.'
+                : '\n*Pix Recorrente:* Pagamento avulso por enquanto.';
+
+            const msgPix =
+                `Olá! Realizei o pagamento via *Pix* do *Tem No Bairro*:${linhaComercio}\n` +
+                `*Plano:* ${plano}\n` +
+                `*Valor:* R$ ${valor}\n` +
+                `*Chave Pix:* ${TNB_CHECKOUT_CHAVE_PIX}${linhaRecorrente}\n\n` +
+                `Vou enviar o comprovante aqui!`;
+
+            const msgCartao =
+                `Olá! Finalizei meu cadastro no *Tem No Bairro* e quero pagar no *Cartão (Visa / Mastercard)*:${linhaComercio}\n` +
+                `*Plano:* ${plano}\n` +
+                `*Valor:* R$ ${valor}\n\n` +
+                `Podemos combinar como será feito (maquininha ou aproximação no celular / Tap)?`;
+
+            const btnPix = document.getElementById('tnbBtnComprovanteModal');
+            const btnCartao = document.getElementById('tnbBtnCartaoModal');
+
+            if (btnPix) {
+                btnPix.href = `https://api.whatsapp.com/send?phone=${TNB_CHECKOUT_WPP}&text=${encodeURIComponent(msgPix)}`;
+            }
+            if (btnCartao) {
+                btnCartao.href = `https://api.whatsapp.com/send?phone=${TNB_CHECKOUT_WPP}&text=${encodeURIComponent(msgCartao)}`;
+            }
+        }
+
+        function copiarChavePixModal() {
+            const input = document.getElementById('tnbChavePixModal');
+            const btn = document.getElementById('tnbBtnCopyPixModal');
+            if (!input) return;
+
+            navigator.clipboard.writeText(input.value).then(() => {
+                trackTNBEvent('copiar_chave_pix_checkout');
+                if (!btn) return;
+                const textoOriginal = btn.textContent;
+                btn.textContent = 'Copiado!';
+                setTimeout(() => { btn.textContent = textoOriginal; }, 1600);
+            });
+        }
+
+        function verificarCheckoutNaUrl() {
+            const params = new URLSearchParams(window.location.search);
+            const deveAbrir = params.get('checkout') === '1' || params.get('checkout') === 'true';
+            const planoParam = params.get('plano');
+
+            if (deveAbrir) {
+                dismissSplashScreen();
+                openTnbCheckoutModal(planoParam || null);
+            } else if (planoParam) {
+                aplicarPlanoCheckout(planoParam);
+                atualizarModalCheckout();
+            }
+        }
 
         /* =========================================================
            DADOS INICIAIS E ESTADO GLOBAL
@@ -3426,70 +3641,207 @@
 
         function closeEditMobilityModal() {
             setModalOpen('editMobilityModal', false);
-            openAdminPanel();
+            switchAdminTab('mobility');
+            setModalOpen('adminPanelModal', true);
         }
 
         function handleEditMobilitySubmit(e) {
             e.preventDefault();
-            const index = parseInt(document.getElementById('editMobIndex').value, 10);
+            const idx = parseInt(document.getElementById('editMobIndex').value, 10);
             const categoria = document.getElementById('editMobCategoria').value;
-            const foneDigits = document.getElementById('editMobWhatsapp').value.replace(/\D/g, '');
-            const whatsappFmt = foneDigits.startsWith('55') ? foneDigits : '55' + foneDigits;
+            let wpp = document.getElementById('editMobWhatsapp').value.replace(/\D/g, '');
+            if (wpp && !wpp.startsWith('55') && (wpp.length === 10 || wpp.length === 11)) {
+                wpp = '55' + wpp;
+            }
 
-            const data = {
-                id: index === -1 ? 'mob-' + Date.now() : mobilityList[index].id,
+            const newData = {
+                id: idx > -1 ? mobilityList[idx].id : 'mob-' + Date.now(),
                 nome: document.getElementById('editMobNome').value.trim(),
                 categoria: categoria,
-                categoriaLabel: MOBILITY_CATEGORY_LABELS[categoria] || 'Motorista de App',
+                categoriaLabel: MOBILITY_CATEGORY_LABELS[categoria] || 'Motorista / Entregador',
                 cidade: document.getElementById('editMobCidade').value,
                 bairro: document.getElementById('editMobBairro').value.trim(),
                 veiculo: document.getElementById('editMobVeiculo').value.trim(),
-                horario: document.getElementById('editMobHorario').value.trim() || 'A combinar via WhatsApp',
+                horario: document.getElementById('editMobHorario').value.trim() || 'Consulte disponibilidade no WhatsApp',
                 status: document.getElementById('editMobStatus').value,
-                whatsapp: whatsappFmt
+                whatsapp: wpp || '5585921033841'
             };
 
-            if (index === -1) mobilityList.unshift(data); else mobilityList[index] = data;
+            const actionType = idx > -1 ? 'update' : 'create';
+            if (idx > -1) mobilityList[idx] = newData;
+            else mobilityList.unshift(newData);
+
             localStorage.setItem(MOB_DB_KEY, JSON.stringify(mobilityList));
             if (window.TNB_MOBILIDADE && typeof window.TNB_MOBILIDADE.setLista === 'function') {
-                window.TNB_MOBILIDADE.setLista(mobilityList, { persist: true });
+                window.TNB_MOBILIDADE.setLista(mobilityList, { persist: false });
             }
-            pushToGoogleSheets('mobilidade', 'upsert', data);
+            pushToGoogleSheets('mobilidade', actionType, newData);
             closeEditMobilityModal();
         }
 
         function deleteMobility(index) {
-            if (!confirm('Deseja realmente excluir este profissional de mobilidade/entrega?')) return;
-            const removed = mobilityList[index];
-            mobilityList.splice(index, 1);
-            localStorage.setItem(MOB_DB_KEY, JSON.stringify(mobilityList));
-            if (window.TNB_MOBILIDADE && typeof window.TNB_MOBILIDADE.setLista === 'function') {
-                window.TNB_MOBILIDADE.setLista(mobilityList, { persist: true });
+            const target = mobilityList[index];
+            if (!target) return;
+            if (confirm(`Remover "${target.nome}"?`)) {
+                mobilityList.splice(index, 1);
+                localStorage.setItem(MOB_DB_KEY, JSON.stringify(mobilityList));
+                if (window.TNB_MOBILIDADE && typeof window.TNB_MOBILIDADE.setLista === 'function') {
+                    window.TNB_MOBILIDADE.setLista(mobilityList, { persist: false });
+                }
+                pushToGoogleSheets('mobilidade', 'delete', { id: target.id });
+                switchAdminTab('mobility');
             }
-            if (removed && removed.id) pushToGoogleSheets('mobilidade', 'delete', { id: removed.id });
-            switchAdminTab('mobility');
         }
 
-        function populateCouponBusinessSelect(selectedId) {
+        function openAddBusinessModal() {
+            document.getElementById('modalTitle').textContent = 'Adicionar Novo Lojista';
+            document.getElementById('editBusinessForm').reset();
+            document.getElementById('editIndex').value = '-1';
+            setModalOpen('adminPanelModal', false);
+            setModalOpen('editModal', true);
+        }
+        function openEditModal(index) {
+            const item = businesses[index];
+            document.getElementById('modalTitle').textContent = 'Editar Lojista';
+            document.getElementById('editIndex').value = index;
+            document.getElementById('editName').value = item.name;
+            document.getElementById('editCategory').value = item.category;
+            document.getElementById('editPhone').value = item.phone;
+            document.getElementById('editSocial').value = item.social || '';
+            document.getElementById('editPlan').value = item.plan || 'Parceiro Fundador - R$ 39,90/mês';
+            document.getElementById('editStatus').value = item.status || 'ativo';
+            document.getElementById('editPromo').value = item.promo || '';
+            document.getElementById('editAddress').value = item.address;
+            document.getElementById('editHours').value = item.hours || '';
+            document.getElementById('editMapsUrl').value = item.mapsUrl || '';
+            document.getElementById('editDescription').value = item.description;
+            document.getElementById('editImages').value = item.images ? item.images.join(', ') : '';
+            setModalOpen('adminPanelModal', false);
+            setModalOpen('editModal', true);
+        }
+        function closeEditModal() { setModalOpen('editModal', false); switchAdminTab('businesses'); setModalOpen('adminPanelModal', true); }
+        function handleEditSubmit(e) {
+            e.preventDefault();
+            const idx = parseInt(document.getElementById('editIndex').value, 10);
+            const rawImgs = document.getElementById('editImages').value.split(',').map(u => u.trim()).filter(Boolean);
+            const newData = {
+                id: idx > -1 ? businesses[idx].id : 'biz-' + Date.now(),
+                name: document.getElementById('editName').value.trim(),
+                category: document.getElementById('editCategory').value,
+                phone: document.getElementById('editPhone').value.replace(/\D/g, ''),
+                social: document.getElementById('editSocial').value.trim(),
+                plan: document.getElementById('editPlan').value,
+                status: document.getElementById('editStatus').value,
+                promo: document.getElementById('editPromo').value,
+                address: document.getElementById('editAddress').value.trim(),
+                hours: document.getElementById('editHours').value.trim(),
+                mapsUrl: document.getElementById('editMapsUrl').value.trim(),
+                description: document.getElementById('editDescription').value.trim(),
+                images: rawImgs.length ? rawImgs : ['https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?w=500&auto=format&fit=crop&q=80'],
+                isFounder: idx > -1 ? businesses[idx].isFounder : true
+            };
+            const actionType = idx > -1 ? 'update' : 'create';
+            if (idx > -1) businesses[idx] = newData;
+            else businesses.unshift(newData);
+            localStorage.setItem(DB_KEY, JSON.stringify(businesses));
+            pushToGoogleSheets('comercios', actionType, newData);
+            closeEditModal();
+        }
+        function deleteBusiness(index) {
+            const target = businesses[index];
+            if (!target) return;
+            if (confirm(`Remover "${target.name}"?`)) {
+                businesses.splice(index, 1);
+                localStorage.setItem(DB_KEY, JSON.stringify(businesses));
+                pushToGoogleSheets('comercios', 'delete', { id: target.id });
+                switchAdminTab('businesses');
+            }
+        }
+
+        function openAddPropertyModal() {
+            document.getElementById('propModalTitle').textContent = 'Adicionar Novo Imóvel / Espaço';
+            document.getElementById('editPropertyForm').reset();
+            document.getElementById('editPropIndex').value = '-1';
+            setModalOpen('adminPanelModal', false);
+            setModalOpen('editPropertyModal', true);
+        }
+        function openEditPropertyModal(index) {
+            const item = properties[index];
+            document.getElementById('propModalTitle').textContent = 'Editar Imóvel / Espaço';
+            document.getElementById('editPropIndex').value = index;
+            document.getElementById('editPropTitle').value = item.title;
+            document.getElementById('editPropType').value = item.type || 'Aluguel';
+            document.getElementById('editPropCategory').value = item.category || 'Casa';
+            document.getElementById('editPropStatus').value = item.status || 'disponivel';
+            document.getElementById('editPropPrice').value = item.price || '';
+            document.getElementById('editPropFeatures').value = item.features || '';
+            document.getElementById('editPropOwner').value = item.owner || '';
+            document.getElementById('editPropPhone').value = item.phone || '';
+            document.getElementById('editPropAddress').value = item.address || '';
+            document.getElementById('editPropMapsUrl').value = item.mapsUrl || '';
+            document.getElementById('editPropDescription').value = item.description || '';
+            document.getElementById('editPropImages').value = item.images ? item.images.join(', ') : '';
+            setModalOpen('adminPanelModal', false);
+            setModalOpen('editPropertyModal', true);
+        }
+        function closeEditPropertyModal() { setModalOpen('editPropertyModal', false); switchAdminTab('properties'); setModalOpen('adminPanelModal', true); }
+        function handleEditPropertySubmit(e) {
+            e.preventDefault();
+            const idx = parseInt(document.getElementById('editPropIndex').value, 10);
+            const rawImgs = document.getElementById('editPropImages').value.split(',').map(u => u.trim()).filter(Boolean);
+            const newData = {
+                id: idx > -1 ? properties[idx].id : 'prop-' + Date.now(),
+                title: document.getElementById('editPropTitle').value.trim(),
+                type: document.getElementById('editPropType').value,
+                category: document.getElementById('editPropCategory').value,
+                status: document.getElementById('editPropStatus').value,
+                price: document.getElementById('editPropPrice').value.trim(),
+                features: document.getElementById('editPropFeatures').value.trim(),
+                owner: document.getElementById('editPropOwner').value.trim(),
+                phone: document.getElementById('editPropPhone').value.replace(/\D/g, ''),
+                address: document.getElementById('editPropAddress').value.trim(),
+                mapsUrl: document.getElementById('editPropMapsUrl').value.trim(),
+                description: document.getElementById('editPropDescription').value.trim(),
+                images: rawImgs.length ? rawImgs : ['https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&auto=format&fit=crop&q=80']
+            };
+            const actionType = idx > -1 ? 'update' : 'create';
+            if (idx > -1) properties[idx] = newData;
+            else properties.unshift(newData);
+            localStorage.setItem(PROP_DB_KEY, JSON.stringify(properties));
+            pushToGoogleSheets('imoveis', actionType, newData);
+            closeEditPropertyModal();
+        }
+        function deleteProperty(index) {
+            const target = properties[index];
+            if (!target) return;
+            if (confirm(`Remover o imóvel/espaço "${target.title}"?`)) {
+                properties.splice(index, 1);
+                localStorage.setItem(PROP_DB_KEY, JSON.stringify(properties));
+                pushToGoogleSheets('imoveis', 'delete', { id: target.id });
+                switchAdminTab('properties');
+            }
+        }
+
+        function populateCouponBusinessSelect(selectedId = '') {
             const sel = document.getElementById('editCouponBusinessId');
             if (!sel) return;
-            sel.innerHTML = '<option value="">-- Selecionar lojista cadastrado --</option>';
+            sel.innerHTML = `<option value="">-- Outro / Digitar manualmente --</option>`;
             businesses.forEach(b => {
                 const opt = document.createElement('option');
                 opt.value = b.id;
-                opt.textContent = b.name;
-                if (selectedId && selectedId === b.id) opt.selected = true;
+                opt.textContent = `${b.name} (${b.address})`;
+                if (b.id === selectedId) opt.selected = true;
                 sel.appendChild(opt);
             });
         }
 
         function syncCouponBusinessFields() {
-            const sel = document.getElementById('editCouponBusinessId');
-            if (!sel || !sel.value) return;
-            const biz = businesses.find(b => b.id === sel.value);
+            const selId = document.getElementById('editCouponBusinessId').value;
+            if (!selId) return;
+            const biz = businesses.find(b => b.id === selId);
             if (biz) {
                 document.getElementById('editCouponBusinessName').value = biz.name;
-                document.getElementById('editCouponPhone').value = biz.phone || '';
+                document.getElementById('editCouponPhone').value = biz.phone;
             }
         }
 
@@ -3497,8 +3849,11 @@
             document.getElementById('couponModalTitle').textContent = 'Novo Cupom / Promoção';
             document.getElementById('editCouponForm').reset();
             document.getElementById('editCouponIndex').value = '-1';
-            document.getElementById('editCouponStatus').value = 'ativa';
-            populateCouponBusinessSelect('');
+            populateCouponBusinessSelect();
+            if (businesses.length > 0) {
+                document.getElementById('editCouponBusinessId').value = businesses[0].id;
+                syncCouponBusinessFields();
+            }
             setModalOpen('adminPanelModal', false);
             setModalOpen('editCouponModal', true);
         }
@@ -3520,14 +3875,15 @@
 
         function closeEditCouponModal() {
             setModalOpen('editCouponModal', false);
-            openAdminPanel();
+            switchAdminTab('coupons');
+            setModalOpen('adminPanelModal', true);
         }
 
         function handleEditCouponSubmit(e) {
             e.preventDefault();
-            const index = parseInt(document.getElementById('editCouponIndex').value, 10);
-            const data = {
-                id: index === -1 ? 'cupom-' + Date.now() : coupons[index].id,
+            const idx = parseInt(document.getElementById('editCouponIndex').value, 10);
+            const newData = {
+                id: idx > -1 ? coupons[idx].id : 'cupom-' + Date.now(),
                 businessId: document.getElementById('editCouponBusinessId').value,
                 businessName: document.getElementById('editCouponBusinessName').value.trim(),
                 phone: document.getElementById('editCouponPhone').value.replace(/\D/g, ''),
@@ -3536,558 +3892,354 @@
                 status: document.getElementById('editCouponStatus').value,
                 validity: document.getElementById('editCouponValidity').value.trim()
             };
-            if (index === -1) coupons.unshift(data); else coupons[index] = data;
+            const actionType = idx > -1 ? 'update' : 'create';
+            if (idx > -1) coupons[idx] = newData;
+            else coupons.unshift(newData);
             localStorage.setItem(COUPON_DB_KEY, JSON.stringify(coupons));
-            pushToGoogleSheets('cupons', 'upsert', data);
+            pushToGoogleSheets('cupons', actionType, newData);
             closeEditCouponModal();
-            renderDailyCoupons();
-            renderBusinesses();
         }
 
         function toggleCouponStatus(index) {
-            const cur = (coupons[index].status || 'ativa').toLowerCase();
-            coupons[index].status = cur === 'ativa' ? 'pausada' : 'ativa';
+            if (!coupons[index]) return;
+            const current = (coupons[index].status || 'ativa').toLowerCase();
+            coupons[index].status = current === 'ativa' ? 'pausada' : 'ativa';
             localStorage.setItem(COUPON_DB_KEY, JSON.stringify(coupons));
-            pushToGoogleSheets('cupons', 'upsert', coupons[index]);
+            pushToGoogleSheets('cupons', 'update', coupons[index]);
             switchAdminTab('coupons');
-            renderDailyCoupons();
-            renderBusinesses();
         }
 
         function deleteCoupon(index) {
-            if (!confirm('Deseja realmente excluir este cupom/promoção?')) return;
-            const removed = coupons[index];
-            coupons.splice(index, 1);
-            localStorage.setItem(COUPON_DB_KEY, JSON.stringify(coupons));
-            if (removed && removed.id) pushToGoogleSheets('cupons', 'delete', { id: removed.id });
-            switchAdminTab('coupons');
-            renderDailyCoupons();
-            renderBusinesses();
-        }
-
-        function openAddBusinessModal() {
-            document.getElementById('modalTitle').textContent = 'Adicionar Lojista';
-            document.getElementById('editBusinessForm').reset();
-            document.getElementById('editIndex').value = '-1';
-            setModalOpen('adminPanelModal', false);
-            setModalOpen('editModal', true);
-        }
-        function openEditModal(index) {
-            const item = businesses[index];
-            document.getElementById('modalTitle').textContent = 'Editar Lojista';
-            document.getElementById('editIndex').value = index;
-            document.getElementById('editName').value = item.name;
-            document.getElementById('editCategory').value = item.category;
-            document.getElementById('editPhone').value = item.phone;
-            document.getElementById('editSocial').value = item.social || '';
-            document.getElementById('editPlan').value = item.plan || 'Parceiro Fundador - R$ 39,90/mês';
-            document.getElementById('editStatus').value = item.status || 'ativo';
-            document.getElementById('editPromo').value = item.promo || '';
-            document.getElementById('editAddress').value = item.address;
-            document.getElementById('editHours').value = item.hours || '';
-            document.getElementById('editMapsUrl').value = item.mapsUrl || '';
-            document.getElementById('editDescription').value = item.description;
-            document.getElementById('editImages').value = (item.images || []).join(', ');
-            setModalOpen('adminPanelModal', false);
-            setModalOpen('editModal', true);
-        }
-        function closeEditModal() { setModalOpen('editModal', false); openAdminPanel(); }
-        function handleEditSubmit(e) {
-            e.preventDefault();
-            const index = parseInt(document.getElementById('editIndex').value, 10);
-            const data = {
-                id: index === -1 ? 'loja-' + Date.now() : businesses[index].id,
-                name: document.getElementById('editName').value.trim(),
-                category: document.getElementById('editCategory').value,
-                phone: document.getElementById('editPhone').value.replace(/\D/g, ''),
-                social: document.getElementById('editSocial').value.trim(),
-                plan: document.getElementById('editPlan').value,
-                status: document.getElementById('editStatus').value,
-                promo: document.getElementById('editPromo').value,
-                address: document.getElementById('editAddress').value.trim(),
-                hours: document.getElementById('editHours').value.trim(),
-                mapsUrl: document.getElementById('editMapsUrl').value.trim(),
-                description: document.getElementById('editDescription').value.trim(),
-                images: document.getElementById('editImages').value.split(',').map(s => s.trim()).filter(Boolean),
-                isFounder: true
-            };
-            if (!data.images.length) data.images = ['https://images.unsplash.com/photo-1528698827591-e19ccd7bc23d?w=500&auto=format&fit=crop&q=80'];
-            if (index === -1) businesses.unshift(data); else businesses[index] = data;
-            localStorage.setItem(DB_KEY, JSON.stringify(businesses));
-            pushToGoogleSheets('comercios', 'upsert', data);
-            closeEditModal();
-            updateLiveSocialProof();
-            renderDailyCoupons();
-            renderBusinesses();
-        }
-        function deleteBusiness(index) {
-            if (!confirm('Deseja realmente excluir este comércio?')) return;
-            const removed = businesses[index];
-            businesses.splice(index, 1);
-            localStorage.setItem(DB_KEY, JSON.stringify(businesses));
-            if (removed && removed.id) pushToGoogleSheets('comercios', 'delete', { id: removed.id });
-            switchAdminTab('businesses');
-            updateLiveSocialProof();
-            renderDailyCoupons();
-            renderBusinesses();
-        }
-
-        function openAddPropertyModal() {
-            document.getElementById('propModalTitle').textContent = 'Adicionar Imóvel / Espaço';
-            document.getElementById('editPropertyForm').reset();
-            document.getElementById('editPropIndex').value = '-1';
-            setModalOpen('adminPanelModal', false);
-            setModalOpen('editPropertyModal', true);
-        }
-        function openEditPropertyModal(index) {
-            const item = properties[index];
-            document.getElementById('propModalTitle').textContent = 'Editar Imóvel / Espaço';
-            document.getElementById('editPropIndex').value = index;
-            document.getElementById('editPropTitle').value = item.title;
-            document.getElementById('editPropType').value = item.type;
-            document.getElementById('editPropCategory').value = item.category || 'Casa';
-            document.getElementById('editPropStatus').value = item.status || 'disponivel';
-            document.getElementById('editPropPrice').value = item.price;
-            document.getElementById('editPropFeatures').value = item.features || '';
-            document.getElementById('editPropOwner').value = item.owner || '';
-            document.getElementById('editPropPhone').value = item.phone;
-            document.getElementById('editPropAddress').value = item.address;
-            document.getElementById('editPropMapsUrl').value = item.mapsUrl || '';
-            document.getElementById('editPropDescription').value = item.description;
-            document.getElementById('editPropImages').value = (item.images || []).join(', ');
-            setModalOpen('adminPanelModal', false);
-            setModalOpen('editPropertyModal', true);
-        }
-        function closeEditPropertyModal() { setModalOpen('editPropertyModal', false); openAdminPanel(); }
-        function handleEditPropertySubmit(e) {
-            e.preventDefault();
-            const index = parseInt(document.getElementById('editPropIndex').value, 10);
-            const data = {
-                id: index === -1 ? 'imovel-' + Date.now() : properties[index].id,
-                title: document.getElementById('editPropTitle').value.trim(),
-                type: document.getElementById('editPropType').value,
-                category: document.getElementById('editPropCategory').value,
-                status: document.getElementById('editPropStatus').value,
-                price: document.getElementById('editPropPrice').value.trim(),
-                features: document.getElementById('editPropFeatures').value.trim(),
-                owner: document.getElementById('editPropOwner').value.trim(),
-                phone: document.getElementById('editPropPhone').value.replace(/\D/g, ''),
-                address: document.getElementById('editPropAddress').value.trim(),
-                mapsUrl: document.getElementById('editPropMapsUrl').value.trim(),
-                description: document.getElementById('editPropDescription').value.trim(),
-                images: document.getElementById('editPropImages').value.split(',').map(s => s.trim()).filter(Boolean)
-            };
-            if (!data.images.length) data.images = ['https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=600&auto=format&fit=crop&q=80'];
-            if (index === -1) properties.unshift(data); else properties[index] = data;
-            localStorage.setItem(PROP_DB_KEY, JSON.stringify(properties));
-            pushToGoogleSheets('imoveis', 'upsert', data);
-            closeEditPropertyModal();
-            updateLiveSocialProof();
-            renderProperties();
-        }
-        function deleteProperty(index) {
-            if (!confirm('Deseja realmente excluir este imóvel/espaço?')) return;
-            const removed = properties[index];
-            properties.splice(index, 1);
-            localStorage.setItem(PROP_DB_KEY, JSON.stringify(properties));
-            if (removed && removed.id) pushToGoogleSheets('imoveis', 'delete', { id: removed.id });
-            switchAdminTab('properties');
-            updateLiveSocialProof();
-            renderProperties();
+            const target = coupons[index];
+            if (!target) return;
+            if (confirm(`Remover a promoção "${target.title}"?`)) {
+                coupons.splice(index, 1);
+                localStorage.setItem(COUPON_DB_KEY, JSON.stringify(coupons));
+                pushToGoogleSheets('cupons', 'delete', { id: target.id });
+                switchAdminTab('coupons');
+            }
         }
 
         function handleIndicateSubmit(e) {
             e.preventDefault();
-            const store = document.getElementById('indStoreName').value.trim();
-            const desc = document.getElementById('indStoreDesc').value.trim();
-            const addr = document.getElementById('indStoreAddress').value.trim();
-            const user = document.getElementById('indUserName').value.trim();
-            const msg = `Olá Robinson! Quero indicar um comércio local no *TEM NO BAIRRO*:\n\n• *Comércio:* ${store}\n• *O que faz:* ${desc}${addr ? `\n• *Local:* ${addr}` : ''}${user ? `\n• *Indicado por:* ${user}` : ''}`;
-            trackTNBEvent('enviar_indicacao_comercio', { comercio_indicado: store });
-            window.open(buildWhatsAppUrl('5585921033841', msg), '_blank', 'noopener,noreferrer');
-            document.getElementById('indStoreName').value = '';
-            document.getElementById('indStoreDesc').value = '';
-            document.getElementById('indStoreAddress').value = '';
-            document.getElementById('indUserName').value = '';
+            const msg = `Olá Robinson! Indico o comércio *${document.getElementById('indStoreName').value}* (${document.getElementById('indStoreDesc').value}) - ${document.getElementById('indStoreAddress').value}.`;
+            window.open(buildWhatsAppUrl('5585921033841', msg), '_blank');
             closeIndicateModal();
         }
 
         function filterBusinesses() { renderBusinesses(); }
         function clearSearchInput() { document.getElementById('searchInput').value = ''; renderBusinesses(); }
         function resetFilters() {
-            document.getElementById('searchInput').value = '';
+            currentCategory = 'Todos';
+            currentCity = 'Todas';
+            currentNeighborhood = 'Todos';
+            currentProximityOrigin = 'padrao';
             showOnlyFavorites = false;
             showOnlyOpenNow = false;
-            const favBtn = document.getElementById('favTabBtn');
-            if (favBtn) favBtn.className = 'bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer';
-            const openBtn = document.getElementById('openNowBtn');
-            if (openBtn) openBtn.className = 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer';
-            currentProximityOrigin = 'padrao';
-            try { localStorage.setItem(SAVED_PROXIMITY_KEY, 'padrao'); } catch (e) {}
+            try {
+                localStorage.setItem(SAVED_CITY_KEY, 'Todas');
+                localStorage.setItem(SAVED_PROXIMITY_KEY, 'padrao');
+            } catch (e) {}
             const proxSelect = document.getElementById('sortProximitySelect');
             if (proxSelect) proxSelect.value = 'padrao';
-            selectCity('Todas');
+            document.getElementById('searchInput').value = '';
+            const openBtn = document.getElementById('openNowBtn');
+            if (openBtn) {
+                openBtn.className = 'bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer';
+            }
+            const favBtn = document.getElementById('favTabBtn');
+            if (favBtn) {
+                favBtn.className = 'bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer';
+            }
+            syncCityButtonsUI('Todas');
             selectNeighborhood('Todos');
             selectCategory('Todos');
         }
 
+        /* =========================================================
+           MÓDULO DE MOBILIDADE & ENTREGAS (SCRIPT AUTOCONTIDO)
+           ========================================================= */
+        (function () {
+          const WHATSAPP_ADMIN = "5585921033841";
+
+          let listaProfissionais = JSON.parse(localStorage.getItem(MOB_DB_KEY) || "null") || [...defaultMobility];
+          mobilityList = listaProfissionais;
+
+          const categoriasLabel = {
+            app: "Motorista de App",
+            delivery: "Delivery / Moto",
+            bike: "Delivery / Bicicleta",
+            taxi: "Taxista"
+          };
+
+          let filtroCategoria = "todos";
+          let filtroCidade = "todas";
+          let filtroBusca = "";
+
+          const gridEl = document.getElementById("tnbMobGrid");
+          const tabsEl = document.getElementById("tnbMobTabs");
+          const cidadeEl = document.getElementById("tnbMobCidadeSelect");
+          const searchEl = document.getElementById("tnbMobSearchInput");
+          const backdropEl = document.getElementById("tnbMobModalBackdrop");
+          const openBtn = document.getElementById("tnbMobOpenModalBtn");
+          const closeBtn = document.getElementById("tnbMobCloseModalBtn");
+          const formEl = document.getElementById("tnbMobRegisterForm");
+
+          if (!gridEl) return;
+
+          function normalizarTexto(txt) {
+            return String(txt || "")
+              .toLowerCase()
+              .normalize("NFD")
+              .replace(/[\u0300-\u036f]/g, "");
+          }
+
+          function montarLinkWhatsApp(profissional) {
+            const numero = String(profissional.whatsapp || WHATSAPP_ADMIN).replace(/\D/g, "");
+            const mensagem = `Olá ${profissional.nome}! Vi seu perfil no *Tem No Bairro* (${profissional.categoriaLabel} em ${profissional.cidade}) e gostaria de solicitar um atendimento.`;
+            return `https://wa.me/${numero}?text=${encodeURIComponent(mensagem)}`;
+          }
+
+          function renderizarCards() {
+            const termo = normalizarTexto(filtroBusca.trim());
+
+            const filtrados = listaProfissionais.filter((item) => {
+              const st = String(item.status || "").toLowerCase();
+              if (st === "inativo" || st === "pendente") return false;
+              const matchCategoria = filtroCategoria === "todos" || item.categoria === filtroCategoria;
+              const matchCidade = filtroCidade === "todas" || item.cidade === filtroCidade;
+              const matchBusca =
+                !termo ||
+                normalizarTexto(item.nome).includes(termo) ||
+                normalizarTexto(item.bairro).includes(termo) ||
+                normalizarTexto(item.veiculo).includes(termo) ||
+                normalizarTexto(item.cidade).includes(termo);
+
+              return matchCategoria && matchCidade && matchBusca;
+            });
+
+            if (!filtrados.length) {
+              gridEl.innerHTML = `
+                <div class="tnb-mob-empty">
+                  Nenhum profissional encontrado com esse filtro. Tente outra cidade ou clique em
+                  <strong>"+ Cadastrar como Motorista / Entregador"</strong>.
+                </div>
+              `;
+              return;
+            }
+
+            gridEl.innerHTML = filtrados
+              .map((prof) => {
+                const isDisponivel = String(prof.status || "").toLowerCase().includes("dispon");
+                const statusClass = isDisponivel ? "is-disponivel" : "is-agenda";
+                const linkWa = montarLinkWhatsApp(prof);
+
+                return `
+                  <article class="tnb-mob-card">
+                    <div>
+                      <div class="tnb-mob-card-top">
+                        <div>
+                          <h3 class="tnb-mob-name">${escapeHtml(prof.nome)}</h3>
+                          <div class="tnb-mob-role">${escapeHtml(prof.categoriaLabel || categoriasLabel[prof.categoria] || prof.categoria)}</div>
+                        </div>
+                        <span class="tnb-mob-status ${statusClass}">${escapeHtml(prof.status)}</span>
+                      </div>
+
+                      <div class="tnb-mob-meta" style="margin-top: 10px;">
+                        <span><strong>Cidade:</strong> ${escapeHtml(prof.cidade)} (${escapeHtml(prof.bairro)})</span>
+                        <span><strong>Veículo:</strong> ${escapeHtml(prof.veiculo)}</span>
+                        <span><strong>Horário:</strong> ${escapeHtml(prof.horario || "Consulte no WhatsApp")}</span>
+                      </div>
+                    </div>
+
+                    <div class="tnb-mob-actions">
+                      <a
+                        href="${escapeHtml(linkWa)}"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="tnb-mob-btn-wa"
+                        data-nome="${escapeHtml(prof.nome)}"
+                        data-categoria="${escapeHtml(prof.categoriaLabel || prof.categoria)}"
+                        data-cidade="${escapeHtml(prof.cidade)}"
+                      >
+                        Chamar no WhatsApp
+                      </a>
+                    </div>
+                  </article>
+                `;
+              })
+              .join("");
+
+            gridEl.querySelectorAll(".tnb-mob-btn-wa").forEach((link) => {
+              link.addEventListener("click", () => {
+                trackTNBEvent("clique_whatsapp_mobilidade", {
+                  profissional: link.dataset.nome || "",
+                  modalidade: link.dataset.categoria || "",
+                  cidade: link.dataset.cidade || ""
+                });
+              });
+            });
+          }
+
+          if (tabsEl) {
+            tabsEl.addEventListener("click", (e) => {
+              const btn = e.target.closest(".tnb-mob-tab");
+              if (!btn) return;
+              tabsEl.querySelectorAll(".tnb-mob-tab").forEach((t) => t.classList.remove("is-active"));
+              btn.classList.add("is-active");
+              filtroCategoria = btn.dataset.categoria;
+              renderizarCards();
+            });
+          }
+
+          if (cidadeEl) {
+            cidadeEl.addEventListener("change", (e) => {
+              filtroCidade = e.target.value;
+              renderizarCards();
+            });
+          }
+
+          if (searchEl) {
+            searchEl.addEventListener("input", (e) => {
+              filtroBusca = e.target.value;
+              renderizarCards();
+            });
+          }
+
+          function abrirModal() {
+            backdropEl.classList.add("is-open");
+          }
+
+          function fecharModal() {
+            backdropEl.classList.remove("is-open");
+          }
+
+          if (openBtn) openBtn.addEventListener("click", abrirModal);
+          if (closeBtn) closeBtn.addEventListener("click", fecharModal);
+          if (backdropEl) {
+            backdropEl.addEventListener("click", (e) => {
+              if (e.target === backdropEl) fecharModal();
+            });
+          }
+
+          if (formEl) {
+            formEl.addEventListener("submit", (e) => {
+              e.preventDefault();
+              const dados = new FormData(formEl);
+              const nome = String(dados.get("nome") || "").trim();
+              const categoria = String(dados.get("categoria") || "app");
+              const cidade = String(dados.get("cidade") || "Maracanaú");
+              const bairro = String(dados.get("bairro") || "").trim();
+              const veiculo = String(dados.get("veiculo") || "").trim();
+              const whatsappRaw = String(dados.get("whatsapp") || "").replace(/\D/g, "");
+              const whatsapp = whatsappRaw.startsWith("55") ? whatsappRaw : `55${whatsappRaw}`;
+
+              const novoRegistro = {
+                id: "mob-" + Date.now(),
+                nome,
+                categoria,
+                categoriaLabel: categoriasLabel[categoria],
+                cidade,
+                bairro,
+                veiculo,
+                horario: "Consulte disponibilidade no WhatsApp",
+                status: "Disponível",
+                whatsapp
+              };
+
+              listaProfissionais.unshift(novoRegistro);
+              mobilityList = listaProfissionais;
+              localStorage.setItem(MOB_DB_KEY, JSON.stringify(listaProfissionais));
+              renderizarCards();
+              sendPublicMobilityRegistration(novoRegistro);
+
+              const textoAdmin =
+                `Olá! Quero cadastrar meu perfil de *${categoriasLabel[categoria]}* no *Tem No Bairro*:\n` +
+                `• *Nome:* ${nome}\n` +
+                `• *Cidade/Bairro:* ${cidade} - ${bairro}\n` +
+                `• *Veículo:* ${veiculo}\n` +
+                `• *WhatsApp:* ${whatsapp}`;
+
+              trackTNBEvent("cadastro_mobilidade_enviado", { modalidade: categoriasLabel[categoria], cidade });
+              window.open(`https://wa.me/${WHATSAPP_ADMIN}?text=${encodeURIComponent(textoAdmin)}`, "_blank", "noopener,noreferrer");
+              formEl.reset();
+              fecharModal();
+            });
+          }
+
+          window.TNB_MOBILIDADE = {
+            setLista(novaLista, options = { persist: true }) {
+              if (Array.isArray(novaLista)) {
+                listaProfissionais = novaLista;
+                mobilityList = listaProfissionais;
+                if (options.persist !== false) {
+                  localStorage.setItem(MOB_DB_KEY, JSON.stringify(listaProfissionais));
+                }
+                renderizarCards();
+              }
+            },
+            getLista() {
+              return listaProfissionais;
+            }
+          };
+
+          renderizarCards();
+        })();
+
         document.addEventListener('DOMContentLoaded', () => {
             renderRegionControls();
 
-            splashTimerId = setTimeout(dismissSplashScreen, 12000);
+            splashTimerId = setTimeout(dismissSplashScreen, 1200);
             const splashVideo = document.getElementById('splashVideo');
             if (splashVideo) {
                 const playPromise = splashVideo.play();
-                if (playPromise && typeof playPromise.catch === 'function') {
-                    playPromise.catch(() => dismissSplashScreen());
-                }
+                if (playPromise !== undefined) playPromise.catch(() => {});
             }
 
             try {
-                const saved = localStorage.getItem(DB_KEY);
-                const parsed = saved ? JSON.parse(saved) : [];
-                businesses = Array.isArray(parsed) && parsed.length > 0 ? parsed : [...defaultBusinesses];
-                localStorage.setItem(DB_KEY, JSON.stringify(businesses));
-            } catch (e) {
-                businesses = [...defaultBusinesses];
-            }
+                const saved = JSON.parse(localStorage.getItem(DB_KEY));
+                businesses = Array.isArray(saved) && saved.length > 0 ? saved : [...defaultBusinesses];
+                const savedProps = JSON.parse(localStorage.getItem(PROP_DB_KEY));
+                properties = Array.isArray(savedProps) && savedProps.length > 0 ? savedProps : [...defaultProperties];
+                const savedCoupons = JSON.parse(localStorage.getItem(COUPON_DB_KEY));
+                coupons = Array.isArray(savedCoupons) && savedCoupons.length > 0 ? savedCoupons : [...defaultCoupons];
+                const savedMob = JSON.parse(localStorage.getItem(MOB_DB_KEY));
+                mobilityList = Array.isArray(savedMob) && savedMob.length > 0 ? savedMob : [...defaultMobility];
+                favorites = JSON.parse(localStorage.getItem('tem_no_bairro_favs')) || [];
 
-            try {
-                const savedProps = localStorage.getItem(PROP_DB_KEY);
-                const parsedProps = savedProps ? JSON.parse(savedProps) : [];
-                properties = Array.isArray(parsedProps) && parsedProps.length > 0 ? parsedProps : [...defaultProperties];
-                localStorage.setItem(PROP_DB_KEY, JSON.stringify(properties));
-            } catch (e) {
-                properties = [...defaultProperties];
-            }
-
-            try {
-                const savedCoupons = localStorage.getItem(COUPON_DB_KEY);
-                const parsedCoupons = savedCoupons ? JSON.parse(savedCoupons) : [];
-                coupons = Array.isArray(parsedCoupons) && parsedCoupons.length > 0 ? parsedCoupons : [...defaultCoupons];
-                localStorage.setItem(COUPON_DB_KEY, JSON.stringify(coupons));
-            } catch (e) {
-                coupons = [...defaultCoupons];
-            }
-
-            try {
-                const savedMob = localStorage.getItem(MOB_DB_KEY);
-                const parsedMob = savedMob ? JSON.parse(savedMob) : [];
-                mobilityList = Array.isArray(parsedMob) && parsedMob.length > 0 ? parsedMob : [...defaultMobility];
-                localStorage.setItem(MOB_DB_KEY, JSON.stringify(mobilityList));
-            } catch (e) {
-                mobilityList = [...defaultMobility];
-            }
-
-            try {
-                const savedFavs = localStorage.getItem('tem_no_bairro_favs');
-                favorites = savedFavs ? JSON.parse(savedFavs) : [];
-                if (!Array.isArray(favorites)) favorites = [];
-            } catch (e) {
-                favorites = [];
-            }
-
-            try {
                 const savedCity = localStorage.getItem(SAVED_CITY_KEY);
                 if (savedCity && ['Todas', 'Maracanaú', 'Pacatuba', 'Maranguape'].includes(savedCity)) {
                     currentCity = savedCity;
                     currentPropertyCity = savedCity;
+                    syncCityButtonsUI(savedCity);
                 }
+
                 const savedProx = localStorage.getItem(SAVED_PROXIMITY_KEY);
                 if (savedProx && (savedProx === 'padrao' || REGIONS_BY_ID[savedProx])) {
                     currentProximityOrigin = savedProx;
                     const proxSelect = document.getElementById('sortProximitySelect');
                     if (proxSelect) proxSelect.value = savedProx;
                 }
-            } catch (e) {}
+            } catch (e) {
+                businesses = [...defaultBusinesses];
+                properties = [...defaultProperties];
+                coupons = [...defaultCoupons];
+                mobilityList = [...defaultMobility];
+                favorites = [];
+            }
 
-            syncCityButtonsUI(currentCity);
             updateFavCount();
-            switchServiceTab('essenciais');
             updateLiveSocialProof();
             renderDailyCoupons();
             renderBusinesses();
             renderProperties();
+            switchServiceTab('essenciais');
+
+            atualizarModalCheckout();
+            verificarCheckoutNaUrl();
+
             syncWithGoogleSheets({ manual: false });
         });
     </script>
-
-    <!-- SCRIPT DO MÓDULO MOTORISTAS DE APP, DELIVERY E TAXISTAS -->
-    <script>
-      (function () {
-        const STORAGE_KEY = 'tnb_mobilidade_profissionais_v1';
-        const WHATSAPP_ADMIN = '5585921033841';
-
-        const CATEGORIAS_LABEL = {
-          app: 'Motorista de App',
-          delivery: 'Delivery / Moto',
-          bike: 'Delivery / Bicicleta',
-          taxi: 'Taxista'
-        };
-
-        const DADOS_INICIAIS = [
-          {
-            id: 'mob-1',
-            nome: 'Marcos Almeida',
-            categoria: 'app',
-            categoriaLabel: 'Motorista de App',
-            cidade: 'Maracanaú',
-            bairro: 'Timbó e Centro',
-            veiculo: 'Carro Sedan • Ar-condicionado',
-            horario: 'Seg a Sáb • 06h às 22h',
-            status: 'Disponível',
-            whatsapp: '5585921033841'
-          },
-          {
-            id: 'mob-2',
-            nome: 'Diego Silva',
-            categoria: 'delivery',
-            categoriaLabel: 'Delivery / Moto',
-            cidade: 'Maracanaú',
-            bairro: 'Jereissati I e II',
-            veiculo: 'Moto 160cc • Baú térmico',
-            horario: 'Todos os dias • 11h às 23h',
-            status: 'Disponível',
-            whatsapp: '5585921033841'
-          },
-          {
-            id: 'mob-3',
-            nome: 'Raimundo Nonato',
-            categoria: 'taxi',
-            categoriaLabel: 'Taxista',
-            cidade: 'Maranguape',
-            bairro: 'Centro e adjacências',
-            veiculo: 'Táxi Executivo • 4 portas',
-            horario: '24h sob agendamento',
-            status: 'Agenda / Sob consulta',
-            whatsapp: '5585921033841'
-          },
-          {
-            id: 'mob-4',
-            nome: 'Lucas Ferreira',
-            categoria: 'delivery',
-            categoriaLabel: 'Delivery / Moto',
-            cidade: 'Pacatuba',
-            bairro: 'Centro e Jutaí',
-            veiculo: 'Moto 150cc • Entregas rápidas',
-            horario: 'Seg a Dom • 08h às 21h',
-            status: 'Disponível',
-            whatsapp: '5585921033841'
-          }
-        ];
-
-        function carregarProfissionais() {
-          try {
-            const raw = localStorage.getItem(STORAGE_KEY);
-            if (!raw) {
-              localStorage.setItem(STORAGE_KEY, JSON.stringify(DADOS_INICIAIS));
-              return [...DADOS_INICIAIS];
-            }
-            const parsed = JSON.parse(raw);
-            return Array.isArray(parsed) && parsed.length ? parsed : [...DADOS_INICIAIS];
-          } catch (e) {
-            return [...DADOS_INICIAIS];
-          }
-        }
-
-        function salvarProfissionais(lista) {
-          try {
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
-          } catch (e) {}
-        }
-
-        let profissionais = carregarProfissionais();
-        let filtroCategoria = 'todos';
-        let filtroCidade = 'todas';
-        let termoBusca = '';
-
-        const gridEl = document.getElementById('tnbMobGrid');
-        const tabsEl = document.getElementById('tnbMobTabs');
-        const cidadeSelectEl = document.getElementById('tnbMobCidadeSelect');
-        const searchInputEl = document.getElementById('tnbMobSearchInput');
-        const modalBackdropEl = document.getElementById('tnbMobModalBackdrop');
-        const openModalBtnEl = document.getElementById('tnbMobOpenModalBtn');
-        const closeModalBtnEl = document.getElementById('tnbMobCloseModalBtn');
-        const registerFormEl = document.getElementById('tnbMobRegisterForm');
-
-        function formatarWhatsappLink(numero, mensagem) {
-          const digits = String(numero || '').replace(/\D/g, '');
-          const destino = digits.length >= 10 ? digits : WHATSAPP_ADMIN;
-          return `https://wa.me/${destino}?text=${encodeURIComponent(mensagem)}`;
-        }
-
-        function renderizarCards() {
-          if (!gridEl) return;
-          const buscaNorm = normalizeSearchText(termoBusca);
-
-          const filtrados = profissionais.filter((item) => {
-            const matchCat = filtroCategoria === 'todos' || item.categoria === filtroCategoria;
-            const matchCid = filtroCidade === 'todas' || item.cidade === filtroCidade;
-            const textoCard = normalizeSearchText(
-              `${item.nome} ${item.categoriaLabel} ${item.cidade} ${item.bairro} ${item.veiculo}`
-            );
-            const matchBusca = !buscaNorm || textoCard.includes(buscaNorm);
-            return matchCat && matchCid && matchBusca;
-          });
-
-          if (!filtrados.length) {
-            gridEl.innerHTML = `
-              <div class="tnb-mob-empty">
-                Nenhum profissional encontrado com esse filtro no momento.<br />
-                Clique em <strong>"+ Cadastrar como Motorista / Entregador"</strong> para entrar na lista do seu bairro.
-              </div>
-            `;
-            return;
-          }
-
-          gridEl.innerHTML = filtrados
-            .map((p) => {
-              const isDisp = String(p.status || '').toLowerCase().includes('dispon');
-              const statusClass = isDisp ? 'is-disponivel' : 'is-agenda';
-              const msg = `Olá ${p.nome}! Vi seu contato no *Tem No Bairro* (${p.categoriaLabel} - ${p.cidade}/${p.bairro}) e gostaria de solicitar um atendimento.`;
-              const waLink = formatarWhatsappLink(p.whatsapp, msg);
-
-              return `
-                <article class="tnb-mob-card">
-                  <div>
-                    <div class="tnb-mob-card-top">
-                      <div>
-                        <h3 class="tnb-mob-name">${escapeHtml(p.nome)}</h3>
-                        <div class="tnb-mob-role">${escapeHtml(p.categoriaLabel || CATEGORIAS_LABEL[p.categoria] || 'Mobilidade')}</div>
-                      </div>
-                      <span class="tnb-mob-status ${statusClass}">${escapeHtml(p.status || 'Disponível')}</span>
-                    </div>
-
-                    <div class="tnb-mob-meta" style="margin-top: 10px;">
-                      <span><strong>Região:</strong> ${escapeHtml(p.cidade)} — ${escapeHtml(p.bairro)}</span>
-                      <span><strong>Veículo:</strong> ${escapeHtml(p.veiculo)}</span>
-                      <span><strong>Atendimento:</strong> ${escapeHtml(p.horario || 'A combinar')}</span>
-                    </div>
-                  </div>
-
-                  <div class="tnb-mob-actions">
-                    <a
-                      href="${escapeHtml(waLink)}"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      class="tnb-mob-btn-wa"
-                    >
-                      Chamar no WhatsApp
-                    </a>
-                  </div>
-                </article>
-              `;
-            })
-            .join('');
-        }
-
-        if (tabsEl) {
-          tabsEl.addEventListener('click', (e) => {
-            const btn = e.target.closest('.tnb-mob-tab');
-            if (!btn) return;
-            filtroCategoria = btn.dataset.categoria || 'todos';
-            tabsEl.querySelectorAll('.tnb-mob-tab').forEach((t) => t.classList.remove('is-active'));
-            btn.classList.add('is-active');
-            renderizarCards();
-          });
-        }
-
-        if (cidadeSelectEl) {
-          cidadeSelectEl.addEventListener('change', (e) => {
-            filtroCidade = e.target.value || 'todas';
-            renderizarCards();
-          });
-        }
-
-        if (searchInputEl) {
-          searchInputEl.addEventListener('input', (e) => {
-            termoBusca = e.target.value || '';
-            renderizarCards();
-          });
-        }
-
-        function abrirModal() {
-          if (!modalBackdropEl) return;
-          modalBackdropEl.classList.add('is-open');
-          document.body.style.overflow = 'hidden';
-        }
-
-        function fecharModal() {
-          if (!modalBackdropEl) return;
-          modalBackdropEl.classList.remove('is-open');
-          const anyOpen = document.querySelectorAll('.tnb-modal:not(.hidden)').length > 0;
-          if (!anyOpen) document.body.style.overflow = '';
-        }
-
-        if (openModalBtnEl) openModalBtnEl.addEventListener('click', abrirModal);
-        if (closeModalBtnEl) closeModalBtnEl.addEventListener('click', fecharModal);
-
-        if (modalBackdropEl) {
-          modalBackdropEl.addEventListener('click', (e) => {
-            if (e.target === modalBackdropEl) fecharModal();
-          });
-        }
-
-        if (registerFormEl) {
-          registerFormEl.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const formData = new FormData(registerFormEl);
-            const nome = String(formData.get('nome') || '').trim();
-            const categoria = String(formData.get('categoria') || 'app').trim();
-            const categoriaLabel = CATEGORIAS_LABEL[categoria] || 'Motorista de App';
-            const cidade = String(formData.get('cidade') || 'Maracanaú').trim();
-            const bairro = String(formData.get('bairro') || '').trim();
-            const veiculo = String(formData.get('veiculo') || '').trim();
-            const whatsapp = String(formData.get('whatsapp') || '').replace(/\D/g, '');
-
-            if (!nome || !bairro || !veiculo || !whatsapp) return;
-
-            const novoProfissional = {
-              id: 'mob-' + Date.now(),
-              nome,
-              categoria,
-              categoriaLabel,
-              cidade,
-              bairro,
-              veiculo,
-              horario: 'A combinar via WhatsApp',
-              status: 'Disponível',
-              whatsapp: whatsapp.startsWith('55') ? whatsapp : '55' + whatsapp
-            };
-
-            profissionais.unshift(novoProfissional);
-            salvarProfissionais(profissionais);
-            if (typeof mobilityList !== 'undefined') {
-              mobilityList = [...profissionais];
-            }
-            if (typeof sendPublicMobilityRegistration === 'function') {
-              sendPublicMobilityRegistration(Object.assign({}, novoProfissional, { status: 'Pendente' }));
-            }
-            renderizarCards();
-
-            const textoAdmin =
-              `Olá! Quero me cadastrar no *Tem No Bairro* (Motoristas de App, Delivery e Taxistas):\n` +
-              `• *Nome:* ${nome}\n` +
-              `• *Modalidade:* ${categoriaLabel}\n` +
-              `• *Cidade:* ${cidade}\n` +
-              `• *Bairro/Região:* ${bairro}\n` +
-              `• *Veículo:* ${veiculo}\n` +
-              `• *WhatsApp:* ${whatsapp}`;
-
-            window.open(formatarWhatsappLink(WHATSAPP_ADMIN, textoAdmin), '_blank', 'noopener,noreferrer');
-            registerFormEl.reset();
-            fecharModal();
-          });
-        }
-
-        window.TNB_MOBILIDADE = {
-          setLista: function (novaLista, opts = {}) {
-            if (Array.isArray(novaLista) && novaLista.length) {
-              profissionais = [...novaLista];
-              if (opts.persist !== false) salvarProfissionais(profissionais);
-              renderizarCards();
-            }
-          },
-          getLista: function () {
-            return [...profissionais];
-          }
+</body>
+</html>
