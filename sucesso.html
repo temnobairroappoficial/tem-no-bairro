@@ -23,6 +23,12 @@
             <p class="text-xs text-slate-600 mt-1">Falta apenas a confirmação da sua contribuição via Pix para o seu negócio aparecer em destaque no <strong>Tem No Bairro</strong>.</p>
         </div>
 
+        <div id="planBox" class="bg-orange-50 border border-orange-200 rounded-2xl p-3.5 text-center">
+            <span class="block text-[10px] font-extrabold uppercase tracking-wider text-orange-700">Plano Escolhido</span>
+            <p id="planName" class="text-base font-extrabold text-slate-900 mt-0.5">Parceiro Fundador</p>
+            <p id="planPrice" class="text-sm font-bold text-orange-600">R$ 39,90/mês <span class="text-[11px] font-medium text-slate-500">(a partir de 6 meses)</span></p>
+        </div>
+
         <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 flex flex-col items-center space-y-2">
             <span class="text-xs font-bold text-slate-700"><i class="fa-solid fa-qrcode text-orange-500"></i> Escaneie o QR Code Pix:</span>
             <div class="bg-white p-2 rounded-xl shadow-sm border border-slate-200 inline-block">
@@ -42,7 +48,7 @@
         </div>
 
         <div class="pt-2 space-y-3">
-            <a href="https://wa.me/5585921033841?text=Pronto!%20Meu%20cadastro%20foi%20feito%20e%20estou%20enviando%20o%20comprovante%20do%20Pix!" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-4 rounded-xl shadow-md text-xs sm:text-sm flex items-center justify-center gap-2 transition">
+            <a id="whatsappBtn" href="https://wa.me/5585921033841?text=Pronto!%20Meu%20cadastro%20foi%20feito%20e%20estou%20enviando%20o%20comprovante%20do%20Pix!" target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-4 rounded-xl shadow-md text-xs sm:text-sm flex items-center justify-center gap-2 transition">
                 <i class="fa-brands fa-whatsapp text-lg"></i> Enviar Comprovante no WhatsApp
             </a>
             <a href="index.html" class="block text-xs text-slate-500 hover:text-slate-800 font-medium underline">
@@ -53,6 +59,40 @@
     </div>
 
     <script>
+        (function applySelectedPlan() {
+            const params = new URLSearchParams(window.location.search);
+            const rawPlan = (params.get('plano') || params.get('plan') || 'fundador').toLowerCase().trim();
+
+            const plans = {
+                fundador: {
+                    name: 'Parceiro Fundador',
+                    price: 'R$ 39,90/mês'
+                },
+                regular: {
+                    name: 'Plano Regular',
+                    price: 'R$ 59,90/mês'
+                },
+                premium: {
+                    name: 'Plano Premium',
+                    price: 'R$ 97,00/mês'
+                }
+            };
+
+            const selected = plans[rawPlan] || plans.fundador;
+            const nameEl = document.getElementById('planName');
+            const priceEl = document.getElementById('planPrice');
+            const waBtn = document.getElementById('whatsappBtn');
+
+            if (nameEl) nameEl.textContent = selected.name;
+            if (priceEl) {
+                priceEl.innerHTML = `${selected.price} <span class="text-[11px] font-medium text-slate-500">(a partir de 6 meses)</span>`;
+            }
+            if (waBtn) {
+                const msg = `Pronto! Meu cadastro foi feito no *${selected.name}* (${selected.price}) e estou enviando o comprovante do Pix!`;
+                waBtn.href = `https://wa.me/5585921033841?text=${encodeURIComponent(msg)}`;
+            }
+        })();
+
         function copyPixKey() {
             const pixInput = document.getElementById('pixKeyInput');
             pixInput.select();
