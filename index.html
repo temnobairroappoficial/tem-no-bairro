@@ -507,7 +507,7 @@
   </div>
 
   <!-- Espaçador para a barra fixa da rádio -->
-  <div class="h-12"></div>
+ <div id="radioSpacer" class="h-12"></div>
 
     <!-- ABERTURA ANIMADA COM VÍDEO -->
     <div id="splashScreen">
@@ -1965,8 +1965,10 @@
         /* =========================================================
            CONTROLE DA RÁDIO TEM NO BAIRRO (92 MÚSICAS NO R2)
            ========================================================= */
+       
         const R2_RADIO_BASE_URL = 'https://pub-244625878c4149ef8736a71a79342649.r2.dev/musicas/';
         const TOTAL_RADIO_FAIXAS = 92;
+
         const radioPlaylist = Array.from({ length: TOTAL_RADIO_FAIXAS }, (_, i) => {
             const numero = String(i + 1).padStart(2, '0');
             return {
@@ -1977,6 +1979,7 @@
         });
 
         let currentRadioIndex = 0;
+
         const radioAudio = document.getElementById('radioStream');
         const radioIcon = document.getElementById('radioIcon');
         const radioStatus = document.getElementById('radioStatus');
@@ -1986,10 +1989,13 @@
 
         function updateRadioUI(isPlaying, customMsg) {
             const faixa = radioPlaylist[currentRadioIndex];
+
             if (radioTrackLabel && faixa) {
                 radioTrackLabel.textContent = faixa.label;
             }
+
             if (!radioIcon || !radioStatus || !radioDot) return;
+
             if (isPlaying) {
                 radioIcon.className = 'fa-solid fa-pause text-xs';
                 radioStatus.textContent = customMsg || `Ao vivo • Tocando ${faixa ? faixa.label : 'Rádio Tem No Bairro'}`;
@@ -2003,11 +2009,16 @@
 
         function loadRadioTrack(index, autoPlay = false) {
             if (!radioAudio) return;
+
             currentRadioIndex = ((index % radioPlaylist.length) + radioPlaylist.length) % radioPlaylist.length;
+
             const faixa = radioPlaylist[currentRadioIndex];
+
             radioAudio.src = faixa.url;
             radioAudio.load();
+
             updateRadioUI(!radioAudio.paused && autoPlay, autoPlay ? `Carregando ${faixa.label}...` : undefined);
+
             if (autoPlay) {
                 radioAudio.play().then(() => {
                     updateRadioUI(true);
@@ -2019,10 +2030,12 @@
 
         function toggleRadio() {
             if (!radioAudio) return;
+
             if (!radioAudio.src) {
                 loadRadioTrack(currentRadioIndex, true);
                 return;
             }
+
             if (radioAudio.paused) {
                 radioAudio.play().then(() => {
                     updateRadioUI(true);
@@ -2037,15 +2050,19 @@
 
         function nextRadioTrack() {
             const shouldPlay = radioAudio && !radioAudio.paused;
+
             loadRadioTrack(currentRadioIndex + 1, shouldPlay);
+
             if (!shouldPlay) {
                 updateRadioUI(false, `Selecionada ${radioPlaylist[currentRadioIndex].label} • Toque no play`);
             }
         }
 
-               function toggleMuteRadio() {
+        function toggleMuteRadio() {
             if (!radioAudio || !radioMuteIcon) return;
+
             radioAudio.muted = !radioAudio.muted;
+
             radioMuteIcon.className = radioAudio.muted
                 ? 'fa-solid fa-volume-xmark text-xs text-brand-400'
                 : 'fa-solid fa-volume-high text-xs';
@@ -2053,7 +2070,7 @@
 
         function toggleRadioBar() {
             const bar = document.getElementById('radioBar');
-            const spacer = document.querySelector('body > div.h-12');
+           const spacer = document.getElementById('radioSpacer');
             const button = document.getElementById('radioCollapseBtn');
             const icon = document.getElementById('radioCollapseIcon');
 
@@ -2066,6 +2083,7 @@
                 'aria-label',
                 recolhida ? 'Expandir rádio' : 'Recolher rádio'
             );
+
             button.title = recolhida ? 'Expandir rádio' : 'Recolher rádio';
 
             icon.className = recolhida
@@ -2076,12 +2094,15 @@
                 spacer.style.height = recolhida ? '0px' : '48px';
             }
         }
+
+        if (radioAudio) {
             radioAudio.addEventListener('ended', () => {
                 loadRadioTrack(currentRadioIndex + 1, true);
             });
             radioAudio.addEventListener('error', () => {
                 updateRadioUI(false, `Erro ao carregar ${radioPlaylist[currentRadioIndex].label}`);
             });
+          
         }
 
         /* =========================================================
