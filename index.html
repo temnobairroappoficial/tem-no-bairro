@@ -2043,13 +2043,14 @@
             }
         }
 
-        function toggleMuteRadio() {
+               function toggleMuteRadio() {
             if (!radioAudio || !radioMuteIcon) return;
             radioAudio.muted = !radioAudio.muted;
             radioMuteIcon.className = radioAudio.muted
                 ? 'fa-solid fa-volume-xmark text-xs text-brand-400'
                 : 'fa-solid fa-volume-high text-xs';
-            
+        }
+
         function toggleRadioBar() {
             const bar = document.getElementById('radioBar');
             const spacer = document.querySelector('body > div.h-12');
@@ -2075,10 +2076,6 @@
                 spacer.style.height = recolhida ? '0px' : '48px';
             }
         }
-
-        }
-
-        if (radioAudio) {
             radioAudio.addEventListener('ended', () => {
                 loadRadioTrack(currentRadioIndex + 1, true);
             });
