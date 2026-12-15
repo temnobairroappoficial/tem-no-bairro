@@ -4191,8 +4191,26 @@
           renderizarCards();
         })();
 
-        document.addEventListener('DOMContentLoaded', () => {
-            renderRegionControls();
+       
+document.addEventListener('DOMContentLoaded', () => {
+
+    // TEM NO BAIRRO 2.0 — priorizar a vitrine de comércios
+    const vitrine = document.getElementById('vitrineComercios');
+    const mobilidade = document.getElementById('tnb-mobilidade-section');
+
+    if (
+        vitrine &&
+        mobilidade &&
+        vitrine.parentElement === mobilidade.parentElement
+    ) {
+        vitrine.parentElement.insertBefore(
+            mobilidade,
+            vitrine.nextElementSibling
+        );
+    }
+
+    renderRegionControls();
+
 
             splashTimerId = setTimeout(dismissSplashScreen, 1200);
             const splashVideo = document.getElementById('splashVideo');
