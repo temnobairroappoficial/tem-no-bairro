@@ -18,3 +18,14 @@
   #radioBar > div { gap: .5rem; }
   #radioBar #radioStatus { max-width: 58vw; }
 }
+/* TEM NO BAIRRO 2.0 — Rádio recolhível */
+
+#radioBar.radio-collapsed > div:first-child {
+    padding-top: 6px;
+    padding-bottom: 6px;
+}
+
+#radioBar.radio-collapsed .radio-info,
+#radioBar.radio-collapsed .radio-extra {
+    display: none;
+}
