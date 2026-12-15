@@ -2,30 +2,24 @@
    O comportamento recolher/expandir será conectado em etapa própria,
    depois de validar os controles e o HTML existente.
 */
-#radioBar {
-  isolation: isolate;
-  padding-top: .55rem;
-  padding-bottom: .55rem;
-}
-#radioBar button {
-  -webkit-tap-highlight-color: transparent;
-}
-#radioBar button:focus-visible {
-  outline-color: var(--tnb-orange-400);
-}
-@media (max-width: 480px) {
-  #radioBar { padding-inline: .65rem; }
-  #radioBar > div { gap: .5rem; }
-  #radioBar #radioStatus { max-width: 58vw; }
-}
 /* TEM NO BAIRRO 2.0 — Rádio recolhível */
 
-#radioBar.radio-collapsed > div:first-child {
-    padding-top: 6px;
-    padding-bottom: 6px;
+#radioBar.radio-collapsed {
+  padding-top: .25rem;
+  padding-bottom: .25rem;
 }
 
-#radioBar.radio-collapsed .radio-info,
-#radioBar.radio-collapsed .radio-extra {
-    display: none;
+#radioBar.radio-collapsed > div:first-child {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* Oculta as informações, mantendo o botão play */
+#radioBar.radio-collapsed > div:first-child > div:first-child > div {
+  display: none;
+}
+
+/* Oculta próxima música e volume, mantendo expandir */
+#radioBar.radio-collapsed > div:first-child > div:last-child > button:not(#radioCollapseBtn) {
+  display: none;
 }
