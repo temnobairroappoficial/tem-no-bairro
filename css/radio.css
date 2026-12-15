@@ -1,0 +1,20 @@
+/* TEM NO BAIRRO 2.0 — base visual da rádio.
+   O comportamento recolher/expandir será conectado em etapa própria,
+   depois de validar os controles e o HTML existente.
+*/
+#radioBar {
+  isolation: isolate;
+  padding-top: .55rem;
+  padding-bottom: .55rem;
+}
+#radioBar button {
+  -webkit-tap-highlight-color: transparent;
+}
+#radioBar button:focus-visible {
+  outline-color: var(--tnb-orange-400);
+}
+@media (max-width: 480px) {
+  #radioBar { padding-inline: .65rem; }
+  #radioBar > div { gap: .5rem; }
+  #radioBar #radioStatus { max-width: 58vw; }
+}

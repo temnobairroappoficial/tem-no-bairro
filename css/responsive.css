@@ -1,0 +1,13 @@
+/* TEM NO BAIRRO 2.0 — ajustes responsivos de base */
+* { min-width: 0; }
+
+@media (max-width: 640px) {
+  html { scroll-padding-top: 6rem; }
+  .tnb2-container { width: min(100% - 1.25rem, var(--tnb-content-width)); }
+  .tnb2-section { padding-block: 2.25rem; }
+}
+
+/* Em telas grandes, mantém o conteúdo centralizado e com largura confortável. */
+@media (min-width: 1440px) {
+  .tnb2-container { width: min(100% - 3rem, 1320px); }
+}

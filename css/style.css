@@ -1,0 +1,91 @@
+/* TEM NO BAIRRO 2.0 — camada visual inicial
+   Adicional e segura: não substitui o CSS/Tailwind atual.
+*/
+:root {
+  --tnb-navy-950: #0D134B;
+  --tnb-navy-900: #1A237E;
+  --tnb-navy-800: #1F2A8A;
+  --tnb-orange-500: #FF9800;
+  --tnb-orange-400: #FFA726;
+  --tnb-coral-500: #F47755;
+  --tnb-ink: #182033;
+  --tnb-muted: #667085;
+  --tnb-surface: #FFFFFF;
+  --tnb-page: #F6F7FB;
+  --tnb-border: #E6E8EF;
+  --tnb-radius-sm: 12px;
+  --tnb-radius-md: 18px;
+  --tnb-radius-lg: 24px;
+  --tnb-shadow-card: 0 10px 30px rgba(13, 19, 75, .07);
+  --tnb-shadow-hover: 0 16px 36px rgba(13, 19, 75, .12);
+  --tnb-content-width: 1280px;
+}
+
+html { scroll-padding-top: 7rem; }
+body { background-color: var(--tnb-page); color: var(--tnb-ink); }
+
+/* Acessibilidade: foco visível para teclado sem alterar o visual normal. */
+:where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid rgba(255, 152, 0, .72);
+  outline-offset: 3px;
+}
+
+/* Imagens não devem ultrapassar seus cartões em telas estreitas. */
+img, video, iframe { max-width: 100%; }
+
+/* Classes novas para componentes modernizados nas próximas etapas. */
+.tnb2-container {
+  width: min(100% - 2rem, var(--tnb-content-width));
+  margin-inline: auto;
+}
+.tnb2-section {
+  padding-block: clamp(2.5rem, 5vw, 4.5rem);
+}
+.tnb2-section-heading {
+  color: var(--tnb-navy-950);
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  font-size: clamp(1.35rem, 2.5vw, 2rem);
+  font-weight: 800;
+  letter-spacing: -.035em;
+  line-height: 1.15;
+}
+.tnb2-section-description {
+  color: var(--tnb-muted);
+  max-width: 42rem;
+  line-height: 1.65;
+}
+.tnb2-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--tnb-border);
+  border-radius: var(--tnb-radius-md);
+  background: var(--tnb-surface);
+  box-shadow: var(--tnb-shadow-card);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .tnb2-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(255, 152, 0, .45);
+    box-shadow: var(--tnb-shadow-hover);
+  }
+}
+.tnb2-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  border-radius: 999px;
+  padding: .4rem .75rem;
+  background: rgba(255, 152, 0, .12);
+  color: var(--tnb-navy-950);
+  font-size: .75rem;
+  font-weight: 800;
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
