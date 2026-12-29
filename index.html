@@ -382,6 +382,11 @@
             .tnb-mob-search { max-width: none; }
         }
     </style>
+    
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/responsive.css">
+<link rel="stylesheet" href="css/radio.css">
+
 
     <!-- DADOS ESTRUTURADOS (SCHEMA.ORG JSON-LD) PARA PESQUISA APRIMORADA DO GOOGLE -->
     <script type="application/ld+json">
@@ -478,9 +483,23 @@
         <button type="button" onclick="nextRadioTrack()" aria-label="Próxima música" title="Próxima música" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 flex items-center justify-center transition cursor-pointer">
           <i class="fa-solid fa-forward-step text-xs"></i>
         </button>
-        <button type="button" onclick="toggleMuteRadio()" aria-label="Silenciar rádio" title="Mudo / Som" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 flex items-center justify-center transition cursor-pointer">
-          <i id="radioMuteIcon" class="fa-solid fa-volume-high text-xs"></i>
-        </button>
+        
+<button type="button" onclick="toggleMuteRadio()" aria-label="Silenciar rádio" title="Mudo / Som" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 flex items-center justify-center transition cursor-pointer">
+  <i id="radioMuteIcon" class="fa-solid fa-volume-high text-xs"></i>
+</button>
+
+<button
+  type="button"
+  id="radioCollapseBtn"
+  onclick="toggleRadioBar()"
+  aria-label="Recolher rádio"
+  aria-expanded="true"
+  title="Recolher rádio"
+  class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 text-slate-200 flex items-center justify-center transition cursor-pointer"
+>
+  <i id="radioCollapseIcon" class="fa-solid fa-chevron-up text-xs"></i>
+</button>
+
       </div>
     </div>
 
@@ -488,7 +507,7 @@
   </div>
 
   <!-- Espaçador para a barra fixa da rádio -->
-  <div class="h-12"></div>
+<div id="radioSpacer" class="h-12"></div>
 
     <!-- ABERTURA ANIMADA COM VÍDEO -->
     <div id="splashScreen">
@@ -1946,8 +1965,10 @@
         /* =========================================================
            CONTROLE DA RÁDIO TEM NO BAIRRO (92 MÚSICAS NO R2)
            ========================================================= */
+       
         const R2_RADIO_BASE_URL = 'https://pub-244625878c4149ef8736a71a79342649.r2.dev/musicas/';
         const TOTAL_RADIO_FAIXAS = 92;
+
         const radioPlaylist = Array.from({ length: TOTAL_RADIO_FAIXAS }, (_, i) => {
             const numero = String(i + 1).padStart(2, '0');
             return {
@@ -1958,6 +1979,7 @@
         });
 
         let currentRadioIndex = 0;
+
         const radioAudio = document.getElementById('radioStream');
         const radioIcon = document.getElementById('radioIcon');
         const radioStatus = document.getElementById('radioStatus');
@@ -1967,10 +1989,13 @@
 
         function updateRadioUI(isPlaying, customMsg) {
             const faixa = radioPlaylist[currentRadioIndex];
+
             if (radioTrackLabel && faixa) {
                 radioTrackLabel.textContent = faixa.label;
             }
+
             if (!radioIcon || !radioStatus || !radioDot) return;
+
             if (isPlaying) {
                 radioIcon.className = 'fa-solid fa-pause text-xs';
                 radioStatus.textContent = customMsg || `Ao vivo • Tocando ${faixa ? faixa.label : 'Rádio Tem No Bairro'}`;
@@ -1984,11 +2009,16 @@
 
         function loadRadioTrack(index, autoPlay = false) {
             if (!radioAudio) return;
+
             currentRadioIndex = ((index % radioPlaylist.length) + radioPlaylist.length) % radioPlaylist.length;
+
             const faixa = radioPlaylist[currentRadioIndex];
+
             radioAudio.src = faixa.url;
             radioAudio.load();
+
             updateRadioUI(!radioAudio.paused && autoPlay, autoPlay ? `Carregando ${faixa.label}...` : undefined);
+
             if (autoPlay) {
                 radioAudio.play().then(() => {
                     updateRadioUI(true);
@@ -2000,10 +2030,12 @@
 
         function toggleRadio() {
             if (!radioAudio) return;
+
             if (!radioAudio.src) {
                 loadRadioTrack(currentRadioIndex, true);
                 return;
             }
+
             if (radioAudio.paused) {
                 radioAudio.play().then(() => {
                     updateRadioUI(true);
@@ -2018,7 +2050,9 @@
 
         function nextRadioTrack() {
             const shouldPlay = radioAudio && !radioAudio.paused;
+
             loadRadioTrack(currentRadioIndex + 1, shouldPlay);
+
             if (!shouldPlay) {
                 updateRadioUI(false, `Selecionada ${radioPlaylist[currentRadioIndex].label} • Toque no play`);
             }
@@ -2026,10 +2060,39 @@
 
         function toggleMuteRadio() {
             if (!radioAudio || !radioMuteIcon) return;
+
             radioAudio.muted = !radioAudio.muted;
+
             radioMuteIcon.className = radioAudio.muted
                 ? 'fa-solid fa-volume-xmark text-xs text-brand-400'
                 : 'fa-solid fa-volume-high text-xs';
+        }
+
+        function toggleRadioBar() {
+            const bar = document.getElementById('radioBar');
+           const spacer = document.getElementById('radioSpacer');
+            const button = document.getElementById('radioCollapseBtn');
+            const icon = document.getElementById('radioCollapseIcon');
+
+            if (!bar || !button || !icon) return;
+
+            const recolhida = bar.classList.toggle('radio-collapsed');
+
+            button.setAttribute('aria-expanded', String(!recolhida));
+            button.setAttribute(
+                'aria-label',
+                recolhida ? 'Expandir rádio' : 'Recolher rádio'
+            );
+
+            button.title = recolhida ? 'Expandir rádio' : 'Recolher rádio';
+
+            icon.className = recolhida
+                ? 'fa-solid fa-chevron-down text-xs'
+                : 'fa-solid fa-chevron-up text-xs';
+
+            if (spacer) {
+                spacer.style.height = recolhida ? '0px' : '48px';
+            }
         }
 
         if (radioAudio) {
@@ -2039,6 +2102,7 @@
             radioAudio.addEventListener('error', () => {
                 updateRadioUI(false, `Erro ao carregar ${radioPlaylist[currentRadioIndex].label}`);
             });
+          
         }
 
         /* =========================================================
@@ -4186,8 +4250,26 @@
           renderizarCards();
         })();
 
-        document.addEventListener('DOMContentLoaded', () => {
-            renderRegionControls();
+       
+document.addEventListener('DOMContentLoaded', () => {
+
+    // TEM NO BAIRRO 2.0 — priorizar a vitrine de comércios
+    const vitrine = document.getElementById('vitrineComercios');
+    const mobilidade = document.getElementById('tnb-mobilidade-section');
+
+    if (
+        vitrine &&
+        mobilidade &&
+        vitrine.parentElement === mobilidade.parentElement
+    ) {
+        vitrine.parentElement.insertBefore(
+            mobilidade,
+            vitrine.nextElementSibling
+        );
+    }
+
+    renderRegionControls();
+
 
             splashTimerId = setTimeout(dismissSplashScreen, 1200);
             const splashVideo = document.getElementById('splashVideo');

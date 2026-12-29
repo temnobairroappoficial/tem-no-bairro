@@ -1,0 +1,25 @@
+/* TEM NO BAIRRO 2.0 — base visual da rádio.
+   O comportamento recolher/expandir será conectado em etapa própria,
+   depois de validar os controles e o HTML existente.
+*/
+/* TEM NO BAIRRO 2.0 — Rádio recolhível */
+
+#radioBar.radio-collapsed {
+  padding-top: .25rem;
+  padding-bottom: .25rem;
+}
+
+#radioBar.radio-collapsed > div:first-child {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+/* Oculta as informações, mantendo o botão play */
+#radioBar.radio-collapsed > div:first-child > div:first-child > div {
+  display: none;
+}
+
+/* Oculta próxima música e volume, mantendo expandir */
+#radioBar.radio-collapsed > div:first-child > div:last-child > button:not(#radioCollapseBtn) {
+  display: none;
+}
