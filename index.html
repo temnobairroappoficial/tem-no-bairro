@@ -2701,6 +2701,7 @@ function toggleRadio() {
             const splash = document.getElementById('splashScreen');
             if (!splash || splash.dataset.dismissed === 'true') return;
             splash.dataset.dismissed = 'true';
+            localStorage.setItem('tnb_splash_exibida', 'true');
             splash.style.opacity = '0';
             splash.style.pointerEvents = 'none';
             setTimeout(() => { if (splash.parentNode) splash.remove(); }, 260);
@@ -4883,8 +4884,9 @@ function handleEditCouponSubmit(e) {
         }
 
         document.addEventListener('DOMContentLoaded', () => {
-            splashTimerId = setTimeout(dismissSplashScreen, 1800);
-
+if (localStorage.getItem('tnb_splash_exibida') === 'true') {
+    dismissSplashScreen();
+}
             // Renderiza os controles de regiões/bairros a partir do REGIONS_CONFIG centralizado
             renderRegionControls();
 
