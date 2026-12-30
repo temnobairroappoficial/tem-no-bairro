@@ -793,64 +793,53 @@
 </div>
 
 
-                <!-- FILTRO RÁPIDO POR BAIRRO (Populado automaticamente por REGIONS_CONFIG) -->
-                <div id="neighborhoodFilterBar" class="flex items-center gap-2 overflow-x-auto pb-1 hide-scrollbar pt-1 border-t border-slate-100"></div>
+            
+<div class="w-full overflow-x-auto pb-2 hide-scrollbar">
+    <div class="flex items-center gap-2 w-max min-w-full">
 
-                <div class="flex items-center justify-between gap-3 overflow-x-auto pb-1 hide-scrollbar">
-                    <div class="flex items-center gap-2">
-                        <button type="button" onclick="selectCategory('Todos')" class="category-btn active bg-navy-900 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap shadow-sm transition cursor-pointer">
-                            <i class="fa-solid fa-border-all mr-1.5"></i> Todos
-                        </button>
-                        <button type="button" onclick="toggleOpenNowFilter()" id="openNowBtn" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer">
-                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Abertos Agora
-                        </button>
-                        <button type="button" onclick="selectCategory('Fundadores')" class="category-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer">
-                            <i class="fa-solid fa-award text-brand-500 mr-1.5"></i> Parceiros Fundadores
-                        </button>
-                        <button type="button" onclick="selectCategory('Comércio e Serviços')" class="category-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer">
-                            <i class="fa-solid fa-store text-brand-600 mr-1.5"></i> Comércio e Serviços
-                        </button>
-                        <button type="button" onclick="selectCategory('Saúde e Beleza')" class="category-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer">
-                            <i class="fa-solid fa-scissors text-pink-500 mr-1.5"></i> Saúde e Beleza
-                        </button>
-                        <button type="button" onclick="selectCategory('Pet Shop')" class="category-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer">
-                            <i class="fa-solid fa-paw text-amber-700 mr-1.5"></i> Pet Shop
-                        </button>
-                        <button type="button" onclick="selectCategory('Construção e Reparos')" class="category-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer">
-                            <i class="fa-solid fa-hammer text-navy-700 mr-1.5"></i> Construção e Reparos
-                        </button>
-                        <button type="button" onclick="selectCategory('Serviços Rápidos')" class="category-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer">
-                            <i class="fa-solid fa-bolt text-brand-500 mr-1.5"></i> Serviços Rápidos
-                        </button>
-                        <button type="button" onclick="selectCategory('Outros')" class="category-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer">
-                            <i class="fa-solid fa-folder-open text-purple-600 mr-1.5"></i> Outros
-                        </button>
-                    </div>
-                    <button type="button" onclick="toggleFavoritesTab()" id="favTabBtn" class="bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer">
-                        <i class="fa-solid fa-heart"></i> Favoritos (<span id="favCount">0</span>)
-                    </button>
-                </div>
-            </div>
+        <button type="button" onclick="selectCategory('Todos')" class="category-btn active bg-navy-900 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap shadow-sm transition cursor-pointer flex-shrink-0">
+            <i class="fa-solid fa-border-all mr-1.5"></i> Todos
+        </button>
 
-            <div class="flex items-center justify-between flex-wrap gap-2">
-                <span id="resultsCount" class="text-xs sm:text-sm text-slate-600 font-semibold">Mostrando todos os comércios</span>
-                <span class="text-xs text-navy-900 font-bold bg-navy-900/5 border border-navy-900/10 px-3 py-1.5 rounded-lg">
-                    <i class="fa-solid fa-location-dot text-brand-500 mr-1"></i> Região Metropolitana: Maracanaú, Pacatuba e Maranguape - CE
-                </span>
-            </div>
+        <button type="button" onclick="toggleOpenNowFilter()" id="openNowBtn" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer flex-shrink-0">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Abertos Agora
+        </button>
 
-            <div id="businessGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7"></div>
+        <button type="button" onclick="selectCategory('Fundadores')" class="category-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer flex-shrink-0">
+            <i class="fa-solid fa-award text-brand-500 mr-1.5"></i> Parceiros Fundadores
+        </button>
 
-            <div id="emptyState" class="hidden text-center py-16 bg-white rounded-3xl border border-dashed border-slate-300 p-8">
-                <i class="fa-solid fa-store-slash text-slate-300 text-5xl mb-4"></i>
-                <h3 class="text-lg font-bold text-navy-950">Nenhum comércio encontrado</h3>
-                <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">Não encontramos negócios para os filtros selecionados.</p>
-                <button type="button" onclick="resetFilters()" class="mt-5 bg-navy-900 hover:bg-navy-800 text-white font-bold text-xs px-6 py-3 rounded-xl transition cursor-pointer">
-                    Ver todos os comércios
-                </button>
-            </div>
-        </div>
-    </section>
+        <button type="button" onclick="selectCategory('Comércio e Serviços')" class="category-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer flex-shrink-0">
+            <i class="fa-solid fa-store text-brand-600 mr-1.5"></i> Comércio e Serviços
+        </button>
+
+        <button type="button" onclick="selectCategory('Saúde e Beleza')" class="category-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer flex-shrink-0">
+            <i class="fa-solid fa-scissors text-pink-500 mr-1.5"></i> Saúde e Beleza
+        </button>
+
+        <button type="button" onclick="selectCategory('Pet Shop')" class="category-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer flex-shrink-0">
+            <i class="fa-solid fa-paw text-amber-700 mr-1.5"></i> Pet Shop
+        </button>
+
+        <button type="button" onclick="selectCategory('Construção e Reparos')" class="category-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer flex-shrink-0">
+            <i class="fa-solid fa-hammer text-navy-700 mr-1.5"></i> Construção e Reparos
+        </button>
+
+        <button type="button" onclick="selectCategory('Serviços Rápidos')" class="category-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer flex-shrink-0">
+            <i class="fa-solid fa-bolt text-brand-500 mr-1.5"></i> Serviços Rápidos
+        </button>
+
+        <button type="button" onclick="selectCategory('Outros')" class="category-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer flex-shrink-0">
+            <i class="fa-solid fa-folder-open text-purple-600 mr-1.5"></i> Outros
+        </button>
+
+        <button type="button" onclick="toggleFavoritesTab()" id="favTabBtn" class="bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5 cursor-pointer flex-shrink-0">
+            <i class="fa-solid fa-heart"></i> Favoritos (<span id="favCount">0</span>)
+        </button>
+
+    </div>
+</div>
+
 
     <!-- =========================================================
          TEM NO BAIRRO — MÓDULO: MOTORISTAS DE APP, DELIVERY E TAXISTAS
