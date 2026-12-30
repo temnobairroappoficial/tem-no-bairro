@@ -733,18 +733,47 @@
                     </div>
                 </div>
 
-                <!-- SUGESTÕES RÁPIDAS DE BUSCA -->
-                <div class="flex items-center gap-1.5 overflow-x-auto pb-1 hide-scrollbar">
-                    <span class="text-[11px] font-bold text-slate-400 whitespace-nowrap mr-1">
-                        <i class="fa-solid fa-wand-magic-sparkles text-brand-500 mr-1"></i>Buscas rápidas:
-                    </span>
-                    <button type="button" onclick="applyQuickSearch('corte barba')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 hover:bg-brand-100 hover:text-brand-900 text-slate-600 whitespace-nowrap transition cursor-pointer">Corte &amp; Barba</button>
-                    <button type="button" onclick="applyQuickSearch('pratinho bolo')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 hover:bg-brand-100 hover:text-brand-900 text-slate-600 whitespace-nowrap transition cursor-pointer">Pratinhos &amp; Bolos</button>
-                    <button type="button" onclick="applyQuickSearch('desconto')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-brand-50 hover:bg-brand-100 text-brand-800 border border-brand-200 whitespace-nowrap transition cursor-pointer">Com Desconto</button>
-                    <button type="button" onclick="applyQuickSearch('artesanato')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 hover:bg-brand-100 hover:text-brand-900 text-slate-600 whitespace-nowrap transition cursor-pointer">Presentes &amp; Artesanato</button>
-                    <button type="button" onclick="applyQuickSearch('timbo')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 hover:bg-brand-100 hover:text-brand-900 text-slate-600 whitespace-nowrap transition cursor-pointer">No Timbó</button>
-                    <button type="button" onclick="applyQuickSearch('jereissati')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 hover:bg-brand-100 hover:text-brand-900 text-slate-600 whitespace-nowrap transition cursor-pointer">No Jereissati</button>
-                </div>
+              
+<!-- SUGESTÕES RÁPIDAS DE BUSCA -->
+<div class="tnb-quick-search flex items-center gap-2 overflow-x-auto overflow-y-hidden pb-2 hide-scrollbar">
+
+    <span class="text-[11px] font-bold text-slate-400 whitespace-nowrap shrink-0 mr-1">
+        <i class="fa-solid fa-wand-magic-sparkles text-brand-500 mr-1"></i>
+        Buscas rápidas:
+    </span>
+
+    <button type="button" onclick="applyQuickSearch('corte barba')"
+        class="shrink-0 px-3 py-2 rounded-full text-xs font-semibold bg-slate-100 hover:bg-brand-100 hover:text-brand-900 text-slate-600 whitespace-nowrap transition cursor-pointer">
+        Corte &amp; Barba
+    </button>
+
+    <button type="button" onclick="applyQuickSearch('pratinho bolo')"
+        class="shrink-0 px-3 py-2 rounded-full text-xs font-semibold bg-slate-100 hover:bg-brand-100 hover:text-brand-900 text-slate-600 whitespace-nowrap transition cursor-pointer">
+        Pratinhos &amp; Bolos
+    </button>
+
+    <button type="button" onclick="applyQuickSearch('desconto')"
+        class="shrink-0 px-3 py-2 rounded-full text-xs font-semibold bg-brand-50 hover:bg-brand-100 text-brand-800 border border-brand-200 whitespace-nowrap transition cursor-pointer">
+        Com Desconto
+    </button>
+
+    <button type="button" onclick="applyQuickSearch('artesanato')"
+        class="shrink-0 px-3 py-2 rounded-full text-xs font-semibold bg-slate-100 hover:bg-brand-100 hover:text-brand-900 text-slate-600 whitespace-nowrap transition cursor-pointer">
+        Presentes &amp; Artesanato
+    </button>
+
+    <button type="button" onclick="applyQuickSearch('timbo')"
+        class="shrink-0 px-3 py-2 rounded-full text-xs font-semibold bg-slate-100 hover:bg-brand-100 hover:text-brand-900 text-slate-600 whitespace-nowrap transition cursor-pointer">
+        No Timbó
+    </button>
+
+    <button type="button" onclick="applyQuickSearch('jereissati')"
+        class="shrink-0 px-3 py-2 rounded-full text-xs font-semibold bg-slate-100 hover:bg-brand-100 hover:text-brand-900 text-slate-600 whitespace-nowrap transition cursor-pointer">
+        No Jereissati
+    </button>
+
+</div>
+
 
                 <!-- FILTRO RÁPIDO POR BAIRRO (Populado automaticamente por REGIONS_CONFIG) -->
                 <div id="neighborhoodFilterBar" class="flex items-center gap-2 overflow-x-auto pb-1 hide-scrollbar pt-1 border-t border-slate-100"></div>
