@@ -2207,36 +2207,76 @@ function toggleRadio() {
                 : 'fa-solid fa-volume-high text-xs';
         }
 
-        function toggleRadioBar() {
-            const bar = document.getElementById('radioBar');
-            const spacer = document.getElementById('radioSpacer');
-            const header = document.querySelector('header.sticky');
-            const button = document.getElementById('radioCollapseBtn');
-            const icon = document.getElementById('radioCollapseIcon');
+      function toggleRadioBar() {
+    const bar = document.getElementById('radioBar');
+    const spacer = document.getElementById('radioSpacer');
+    const header = document.querySelector('header.sticky');
+    const button = document.getElementById('radioCollapseBtn');
+    const icon = document.getElementById('radioCollapseIcon');
 
-            if (!bar || !button || !icon) return;
+    if (!bar || !button || !icon) return;
 
-            const recolhida = bar.classList.toggle('radio-collapsed');
-            document.body.classList.toggle('radio-is-collapsed', recolhida);
+    const recolhida = bar.classList.toggle('radio-collapsed');
+    const isMobile = window.innerWidth <= 640;
 
-            button.setAttribute('aria-expanded', String(!recolhida));
-            button.setAttribute('aria-label', recolhida ? 'Expandir rádio' : 'Recolher rádio');
-            button.title = recolhida ? 'Expandir rádio' : 'Recolher rádio';
+    document.body.classList.toggle('radio-is-collapsed', recolhida);
 
-            icon.className = recolhida
-                ? 'fa-solid fa-chevron-down text-xs'
-                : 'fa-solid fa-chevron-up text-xs';
+    button.setAttribute('aria-expanded', String(!recolhida));
+    button.setAttribute(
+        'aria-label',
+        recolhida ? 'Expandir rádio' : 'Recolher rádio'
+    );
+    button.title = recolhida ? 'Expandir rádio' : 'Recolher rádio';
 
-            const isMobile = window.innerWidth <= 640;
-            const alturaBarra = isMobile && recolhida ? 0 : bar.offsetHeight;
+    icon.className = recolhida
+        ? 'fa-solid fa-chevron-down text-xs'
+        : 'fa-solid fa-chevron-up text-xs';
 
-            if (spacer) {
-                spacer.style.height = `${alturaBarra}px`;
-            }
-            if (header) {
-                header.style.top = `${alturaBarra}px`;
-            }
+    if (isMobile && recolhida) {
+
+        // Transforma a rádio em cápsula flutuante
+        bar.style.position = 'fixed';
+        bar.style.top = 'auto';
+        bar.style.right = '16px';
+        bar.style.bottom = '170px';
+        bar.style.left = 'auto';
+        bar.style.width = 'fit-content';
+        bar.style.height = 'auto';
+        bar.style.zIndex = '60';
+
+        // Libera totalmente o cabeçalho
+        if (spacer) {
+            spacer.style.height = '0px';
         }
+
+        if (header) {
+            header.style.top = '0px';
+        }
+
+    } else {
+
+        // Restaura a rádio ao topo
+        bar.style.position = '';
+        bar.style.top = '';
+        bar.style.right = '';
+        bar.style.bottom = '';
+        bar.style.left = '';
+        bar.style.width = '';
+        bar.style.height = '';
+        bar.style.zIndex = '';
+
+        // Restaura o espaço ocupado pela rádio
+        const alturaBarra = bar.offsetHeight;
+
+        if (spacer) {
+            spacer.style.height = `${alturaBarra}px`;
+        }
+
+        if (header) {
+            header.style.top = `${alturaBarra}px`;
+        }
+    }
+}
 
         /* =========================================================
            CONTROLE CENTRALIZADO DE MODAIS
