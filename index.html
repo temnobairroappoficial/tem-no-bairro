@@ -716,9 +716,7 @@
 
     <!-- CAMPO DE BUSCA -->
     <div class="relative lg:col-span-7">
-
         <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 text-lg"></i>
-
         <input
             type="text"
             id="searchInput"
@@ -726,7 +724,6 @@
             placeholder="Buscar loja, produto, bairro ou serviço (ex: corte, pratinho, bolo)..."
             class="w-full pl-12 pr-12 py-4 bg-white border-2 border-brand-500/40 rounded-2xl text-slate-900 text-base font-medium placeholder:text-slate-400 shadow-sm focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-500/15 focus:border-brand-500 transition-all duration-200"
         >
-
         <button
             type="button"
             id="clearSearch"
@@ -741,18 +738,14 @@
 
     <!-- ORDENAÇÃO POR PROXIMIDADE -->
     <div class="lg:col-span-5 flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-2xl px-3.5 py-2">
-
         <i class="fa-solid fa-route text-brand-600 text-sm flex-shrink-0"></i>
-
         <div class="w-full min-w-0">
-
             <label
                 for="sortProximitySelect"
                 class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500"
             >
                 Ordenar por proximidade
             </label>
-
             <select
                 id="sortProximitySelect"
                 onchange="changeProximitySort(this.value)"
@@ -772,32 +765,26 @@
         <i class="fa-solid fa-wand-magic-sparkles text-brand-500 mr-1"></i>
         Buscas rápidas:
     </span>
-
     <button type="button" onclick="applyQuickSearch('corte barba')"
         class="shrink-0 px-3 py-2 rounded-full text-xs font-semibold bg-slate-100 hover:bg-brand-100 hover:text-brand-900 text-slate-600 whitespace-nowrap transition cursor-pointer">
         Corte &amp; Barba
     </button>
-
     <button type="button" onclick="applyQuickSearch('pratinho bolo')"
         class="shrink-0 px-3 py-2 rounded-full text-xs font-semibold bg-slate-100 hover:bg-brand-100 hover:text-brand-900 text-slate-600 whitespace-nowrap transition cursor-pointer">
         Pratinhos &amp; Bolos
     </button>
-
     <button type="button" onclick="applyQuickSearch('desconto')"
         class="shrink-0 px-3 py-2 rounded-full text-xs font-semibold bg-brand-50 hover:bg-brand-100 text-brand-800 border border-brand-200 whitespace-nowrap transition cursor-pointer">
         Com Desconto
     </button>
-
     <button type="button" onclick="applyQuickSearch('artesanato')"
         class="shrink-0 px-3 py-2 rounded-full text-xs font-semibold bg-slate-100 hover:bg-brand-100 hover:text-brand-900 text-slate-600 whitespace-nowrap transition cursor-pointer">
         Presentes &amp; Artesanato
     </button>
-
     <button type="button" onclick="applyQuickSearch('timbo')"
         class="shrink-0 px-3 py-2 rounded-full text-xs font-semibold bg-slate-100 hover:bg-brand-100 hover:text-brand-900 text-slate-600 whitespace-nowrap transition cursor-pointer">
         No Timbó
     </button>
-
     <button type="button" onclick="applyQuickSearch('jereissati')"
         class="shrink-0 px-3 py-2 rounded-full text-xs font-semibold bg-slate-100 hover:bg-brand-100 hover:text-brand-900 text-slate-600 whitespace-nowrap transition cursor-pointer">
         No Jereissati
