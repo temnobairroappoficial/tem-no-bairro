@@ -710,25 +710,59 @@
             </div>
 
             <div class="bg-white p-5 sm:p-6 rounded-3xl border border-slate-200/90 shadow-sm space-y-4">
-                <!-- BARRA DE BUSCA APRIMORADA + ORDENAÇÃO POR PROXIMIDADE -->
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
-                    <div class="relative lg:col-span-7">
-                        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 text-base"></i>
-                            class="w-full pl-12 pr-12 py-4 bg-white border-2 border-brand-500/40 rounded-2xl text-slate-900 text-base font-medium placeholder:text-slate-400 shadow-sm focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-500/15 focus:border-brand-500 transition-all duration-200"                        
-                        <button type="button" id="clearSearch" onclick="clearSearchInput()" class="hidden absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1 cursor-pointer" title="Limpar busca">
-                            <i class="fa-solid fa-xmark"></i>
-                        </button>
-                    </div>
+              
+<!-- BARRA DE BUSCA APRIMORADA + ORDENAÇÃO POR PROXIMIDADE -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-3">
 
-                    <div class="lg:col-span-5 flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-2xl px-3.5 py-2">
-                        <i class="fa-solid fa-route text-brand-600 text-sm flex-shrink-0"></i>
-                        <div class="w-full min-w-0">
-                            <label for="sortProximitySelect" class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500">Ordenar por proximidade</label>
-                            <!-- Populado automaticamente por REGIONS_CONFIG -->
-                            <select id="sortProximitySelect" onchange="changeProximitySort(this.value)" class="w-full bg-transparent text-xs sm:text-sm font-extrabold text-navy-950 focus:outline-none cursor-pointer truncate"></select>
-                        </div>
-                    </div>
-                </div>
+    <!-- CAMPO DE BUSCA -->
+    <div class="relative lg:col-span-7">
+
+        <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 text-lg"></i>
+
+        <input
+            type="text"
+            id="searchInput"
+            oninput="filterBusinesses()"
+            placeholder="Buscar loja, produto, bairro ou serviço (ex: corte, pratinho, bolo)..."
+            class="w-full pl-12 pr-12 py-4 bg-white border-2 border-brand-500/40 rounded-2xl text-slate-900 text-base font-medium placeholder:text-slate-400 shadow-sm focus:bg-white focus:outline-none focus:ring-4 focus:ring-brand-500/15 focus:border-brand-500 transition-all duration-200"
+        >
+
+        <button
+            type="button"
+            id="clearSearch"
+            onclick="clearSearchInput()"
+            class="hidden absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 p-1 cursor-pointer"
+            title="Limpar busca"
+        >
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+    </div>
+
+    <!-- ORDENAÇÃO POR PROXIMIDADE -->
+    <div class="lg:col-span-5 flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-2xl px-3.5 py-2">
+
+        <i class="fa-solid fa-route text-brand-600 text-sm flex-shrink-0"></i>
+
+        <div class="w-full min-w-0">
+
+            <label
+                for="sortProximitySelect"
+                class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-500"
+            >
+                Ordenar por proximidade
+            </label>
+
+            <select
+                id="sortProximitySelect"
+                onchange="changeProximitySort(this.value)"
+                class="w-full bg-transparent text-xs sm:text-sm font-extrabold text-navy-950 focus:outline-none cursor-pointer truncate"
+            ></select>
+
+        </div>
+    </div>
+
+</div>
 
               
 <!-- SUGESTÕES RÁPIDAS DE BUSCA -->
