@@ -3577,16 +3577,17 @@ async function syncWithGoogleSheets(options = {}) {
             renderBusinesses();
         }
 
-    function selectCategory(categoryName) {
+   function selectCategory(categoryName) {
     currentCategory = categoryName;
 
     document.querySelectorAll('.category-btn').forEach(btn => {
-        btn.className = btn.textContent.includes(categoryName)
-            ? 'category-btn active flex-shrink-0 bg-navy-900 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap shadow-sm transition cursor-pointer'
-            : 'category-btn flex-shrink-0 bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer';
+        const selecionado = btn.textContent.includes(categoryName);
+
+        btn.className = selecionado
+            ? 'category-btn active inline-flex items-center justify-center flex-shrink-0 bg-navy-900 text-white px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap shadow-sm transition cursor-pointer'
+            : 'category-btn inline-flex items-center justify-center flex-shrink-0 bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition cursor-pointer';
     });
-            renderBusinesses();
-        }
+}
 
         function getPartnerAvatarHtml(name) {
             const clean = String(name || 'NB').trim();
