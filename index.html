@@ -4884,6 +4884,27 @@ function handleEditCouponSubmit(e) {
         }
 
         document.addEventListener('DOMContentLoaded', () => {
+                // Ajusta o cabeçalho à altura real da rádio ao abrir o site
+    const radioBarInicial = document.getElementById('radioBar');
+    const radioSpacerInicial = document.getElementById('radioSpacer');
+    const headerInicial = document.querySelector('header.sticky');
+
+    function ajustarAlturaInicialRadio() {
+        if (
+            radioBarInicial &&
+            radioSpacerInicial &&
+            headerInicial &&
+            !radioBarInicial.classList.contains('radio-collapsed')
+        ) {
+            const alturaRadio = radioBarInicial.offsetHeight;
+
+            radioSpacerInicial.style.height = `${alturaRadio}px`;
+            headerInicial.style.top = `${alturaRadio}px`;
+        }
+    }
+
+    requestAnimationFrame(ajustarAlturaInicialRadio);
+    window.addEventListener('resize', ajustarAlturaInicialRadio);
 if (localStorage.getItem('tnb_splash_exibida') === 'true') {
     dismissSplashScreen();
 }
