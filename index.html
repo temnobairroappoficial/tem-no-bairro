@@ -4140,25 +4140,7 @@ async function revokeAdminSession() {
     }
 }
 
-    // Fecha o painel
-    setModalOpen('adminPanelModal', false);
-
-    // Atualiza os conteúdos públicos
-    updateLiveSocialProof();
-    renderDailyCoupons();
-    renderBusinesses();
-    renderProperties();
-
-    if (
-        window.TNB_MOBILIDADE &&
-        typeof window.TNB_MOBILIDADE.setLista === 'function'
-    ) {
-        window.TNB_MOBILIDADE.setLista(mobilityList, {
-            persist: true
-        });
-    }
-}
-
+  
         function switchAdminTab(tab) {
             currentAdminTab = tab;
             document.getElementById('adminBusTabCount').textContent = businesses.length;
