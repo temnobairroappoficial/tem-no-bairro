@@ -4090,6 +4090,7 @@ async function revokeAdminSession() {
     adminSessionToken = '';
 
     if (!token || !SHEETS_API_URL) {
+        setModalOpen('adminPanelModal', false);
         return false;
     }
 
@@ -4113,7 +4114,31 @@ async function revokeAdminSession() {
             );
         }
 
-       
+        setModalOpen('adminPanelModal', false);
+
+        updateLiveSocialProof();
+        renderDailyCoupons();
+        renderBusinesses();
+        renderProperties();
+
+        if (
+            window.TNB_MOBILIDADE &&
+            typeof window.TNB_MOBILIDADE.setLista === 'function'
+        ) {
+            window.TNB_MOBILIDADE.setLista(mobilityList, {
+                persist: true
+            });
+        }
+
+        return true;
+
+    } catch (erro) {
+        console.error('Erro ao encerrar sessão:', erro);
+        setModalOpen('adminPanelModal', false);
+        alert('Não foi possível confirmar o encerramento da sessão no servidor.');
+        return false;
+    }
+}
 
     // Fecha o painel
     setModalOpen('adminPanelModal', false);
