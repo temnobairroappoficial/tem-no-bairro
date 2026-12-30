@@ -19,36 +19,7 @@
     padding-block: 2.25rem;
   }
 
-  /* Categorias e botões de filtro em rolagem lateral limpa */
-  #vitrineComercios .flex.items-center.justify-between.gap-3.overflow-x-auto {
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    overflow-x: auto !important;
-    overflow-y: hidden !important;
-    justify-content: flex-start !important;
-    padding-bottom: 6px;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  #vitrineComercios .flex.items-center.justify-between.gap-3.overflow-x-auto > div {
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    width: max-content !important;
-    flex: 0 0 auto !important;
-  }
-
-  #vitrineComercios .category-btn,
-  #vitrineComercios #openNowBtn,
-  #vitrineComercios #favTabBtn,
-  #neighborhoodFilterBar button,
-  #vitrineComercios button[onclick^="applyQuickSearch"] {
-    flex: 0 0 auto !important;
-    flex-shrink: 0 !important;
-    white-space: nowrap !important;
-  }
-
+  
   /* Barra de bairros em rolagem lateral */
   #neighborhoodFilterBar {
     display: flex !important;
@@ -63,7 +34,34 @@
     padding-bottom: 6px;
     -webkit-overflow-scrolling: touch;
   }
+  /* Filtros principais da vitrine — rolagem horizontal */
+  #vitrineComercios .w-full.overflow-x-auto:has(> .w-max) {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    overflow-y: hidden !important;
+    -webkit-overflow-scrolling: touch;
+  }
 
+  #vitrineComercios .w-full.overflow-x-auto:has(> .w-max) > .w-max {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    width: max-content !important;
+    min-width: 100% !important;
+    gap: 8px !important;
+  }
+
+  #vitrineComercios .category-btn,
+  #vitrineComercios #openNowBtn,
+  #vitrineComercios #favTabBtn {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 0 0 auto !important;
+    white-space: nowrap !important;
+  }
   /* Buscas rápidas em rolagem lateral */
   #vitrineComercios .overflow-x-auto:has(> button[onclick^="applyQuickSearch"]),
   #vitrineComercios .flex.items-center.gap-1\.5.overflow-x-auto {
