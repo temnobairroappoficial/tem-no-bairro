@@ -20,20 +20,7 @@
   }
 
   
-  /* Barra de bairros em rolagem lateral */
-  #neighborhoodFilterBar {
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    align-items: center !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    overflow-x: auto !important;
-    overflow-y: hidden !important;
-    justify-content: flex-start !important;
-    gap: 8px !important;
-    padding-bottom: 6px;
-    -webkit-overflow-scrolling: touch;
-  }
+ 
   /* Filtros principais da vitrine — rolagem horizontal */
   #vitrineComercios .w-full.overflow-x-auto:has(> .w-max) {
     display: block !important;
